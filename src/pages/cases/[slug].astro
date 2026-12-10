@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import CasePage from "../../components/CasePage.astro";
+import { copy } from "../../content/site";
+
+export function getStaticPaths() {
+  return copy.en.cases.map((study) => ({ params: { slug: study.slug }, props: { slug: study.slug } }));
+}
+
+const { slug } = Astro.props;
+const study = copy.en.cases.find((c) => c.slug === slug)!;
+---
+
+<Base
+  lang="en"
+  title={`${study.title} — Tales Henrique`}
+  description={study.summary}
+  enPath={`/cases/${slug}/`}
+  ptPath={`/pt/cases/${slug}/`}
+  ogType="article"
+>
+  <CasePage lang="en" study={study} />
+</Base>

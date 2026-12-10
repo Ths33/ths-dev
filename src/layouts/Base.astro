@@ -1,0 +1,82 @@
+---
+import "../styles/global.css";
+import { copy, prefix, SITE_URL, LINKEDIN_URL, type Lang } from "../content/site";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  enPath: string;
+  ptPath: string;
+  ogType?: "website" | "article";
+}
+
+const { lang, title, description, enPath, ptPath, ogType = "website" } = Astro.props;
+const t = copy[lang];
+const pageTitle = title ?? t.metaTitle;
+const pageDescription = description ?? t.metaDescription;
+const selfPath = lang === "pt" ? ptPath : enPath;
+const otherPath = lang === "pt" ? enPath : ptPath;
+const canonical = new URL(selfPath, SITE_URL).toString();
+const p = prefix(lang);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: t.name,
+  jobTitle: t.jobTitle,
+  url: SITE_URL,
+  sameAs: [LINKEDIN_URL],
+  knowsAbout: [
+    "Forward Deployed Engineering",
+    "LLM agents",
+    "Model Context Protocol",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "BigQuery",
+    "Google Cloud Run",
+  ],
+};
+const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, SITE_URL).toString()} />
+    <link rel="alternate" hreflang="pt-BR" href={new URL(ptPath, SITE_URL).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enPath, SITE_URL).toString()} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={personJson} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href={`${p}/`}>{t.name}</a>
+      <nav aria-label="Main">
+        <a href={`${p}/#cases`}>{t.nav.cases}</a>
+        <a href={`${p}/#experience`}>{t.nav.experience}</a>
+        <a href={`${p}/#contact`}>{t.nav.contact}</a>
+        <a class="lang" href={otherPath} hreflang={lang === "pt" ? "en" : "pt-BR"} lang={lang === "pt" ? "en" : "pt-BR"}>{t.nav.switchLabel}</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{t.footer}</p>
+    </footer>
+  </body>
+</html>
