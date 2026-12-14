@@ -1,0 +1,70 @@
+---
+import { copy, prefix, LINKEDIN_URL, type Lang } from "../content/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const p = prefix(lang);
+---
+
+<p class="eyebrow">{t.hero.eyebrow}</p>
+<h1>{t.hero.headline}</h1>
+<p class="lead">{t.hero.lead}</p>
+<a class="button" href="#cases">{t.hero.cta}</a>
+
+<section id="what">
+  <h2>{t.competenciesTitle}</h2>
+  {
+    t.competencies.map((c) => (
+      <div class="competency">
+        <h3>{c.name}</h3>
+        <p>{c.text}</p>
+      </div>
+    ))
+  }
+</section>
+
+<section id="cases">
+  <h2>{t.casesTitle}</h2>
+  <p class="lead">{t.casesIntro}</p>
+  {
+    t.cases.map((c) => (
+      <article class="card">
+        <h3>
+          <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
+        </h3>
+        <p>{c.summary}</p>
+        <ul class="tags">
+          {c.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+        <a href={`${p}/cases/${c.slug}/`}>{t.readCase}</a>
+      </article>
+    ))
+  }
+</section>
+
+<section id="experience">
+  <h2>{t.experienceTitle}</h2>
+  {
+    t.jobs.map((j) => (
+      <div class="job">
+        <h3>{j.role}</h3>
+        <p class="meta">
+          {j.org} · {j.period}
+        </p>
+        <p>{j.text}</p>
+      </div>
+    ))
+  }
+</section>
+
+<section id="contact">
+  <h2>{t.contactTitle}</h2>
+  <p>{t.contactText}</p>
+  <a class="button" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel}</a>
+</section>
