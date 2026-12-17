@@ -7,63 +7,81 @@ const t = copy[lang];
 const p = prefix(lang);
 const pt = lang === "pt";
 
-const facts: [string, string][] = pt
+const stickers = pt
   ? [
-      ["Base", "São Paulo — remoto BR · CA · EUA"],
-      ["Idiomas", "PT nativo · EN C1 · ES de trabalho"],
-      ["Núcleo", "Python/FastAPI · TypeScript/React · BigQuery · Postgres · GCP"],
+      { label: "MCP", cls: "st-1" },
+      { label: "dias → minutos", cls: "st-2" },
     ]
   : [
-      ["Base", "São Paulo — remote BR · CA · US"],
-      ["Languages", "PT native · EN C1 · ES working"],
-      ["Core", "Python/FastAPI · TypeScript/React · BigQuery · Postgres · GCP"],
+      { label: "MCP", cls: "st-1" },
+      { label: "days → minutes", cls: "st-2" },
     ];
-const method = pt
-  ? ["Problema operacional", "Domínio + modelo de dados", "Sistema em produção", "Uso diário, com guardrails"]
-  : ["Operational problem", "Domain + data model", "Production system", "Daily use, with guardrails"];
-const tones = ["blue", "red", "ochre", "ink", "blue", "red"];
+
+const stats = t.metrics.slice(0, 4);
+const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
+
+const howBlocks = pt
+  ? [
+      {
+        title: "Eu entro no time, não no ticket",
+        text: "Trabalho embutido em times comerciais, de customer success e editoriais. Aprendo o domínio com quem vive o problema, modelo os dados e entrego o sistema que eles usam todo dia.",
+        checks: ["Domínio aprendido com o time, não com o briefing", "Modelo de dados canônico antes da interface", "Uso diário como critério de pronto"],
+        visual: "embed",
+      },
+      {
+        title: "Agentes com guardrails, não com fé",
+        text: "LLM em produção precisa de fronteira: tokens com escopo, aprovação humana onde importa, sandbox e dado que nunca é inventado. O sistema prefere deixar pendente a chutar.",
+        checks: ["OAuth 2.1 e tokens com escopo nos MCPs", "Aprovação humana em ação sensível", "Pendente visível em vez de vínculo inventado"],
+        visual: "guard",
+      },
+    ]
+  : [
+      {
+        title: "I join the team, not the ticket queue",
+        text: "I embed with commercial, customer-success and editorial teams. I learn the domain from the people who live the problem, model the data, and ship the system they use every day.",
+        checks: ["Domain learned from the team, not the brief", "Canonical data model before the interface", "Daily use as the definition of done"],
+        visual: "embed",
+      },
+      {
+        title: "Agents with guardrails, not faith",
+        text: "LLMs in production need boundaries: scoped tokens, human approval where it matters, sandboxes, and data that is never invented. The system would rather stay pending than guess.",
+        checks: ["OAuth 2.1 and scoped tokens on MCP servers", "Human approval on sensitive actions", "Visible pending instead of an invented link"],
+        visual: "guard",
+      },
+    ];
 ---
 
 <section class="hero">
-  <div class="hero-field">
-    <div class="hero-copy">
-      <p class="hero-role">{t.jobTitle} — São Paulo / {pt ? "Remoto" : "Remote"}</p>
-      <h1>{t.hero.headline}</h1>
-      <p class="lead">{t.hero.lead}</p>
-      <div class="hero-actions">
-        <a class="button button-ochre" href="#cases">{t.hero.cta} ↓</a>
-        <a class="button button-outline" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
-      </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 520 560" role="presentation">
-        <path class="art-amoeba" d="M118 38 C 250 -18, 470 42, 492 178 C 512 302, 408 356, 318 408 C 228 460, 176 548, 84 516 C -8 484, 6 336, 34 238 C 58 154, 40 72, 118 38 Z" />
-        <circle class="art-sun" cx="392" cy="150" r="86" />
-        <path class="art-wave" d="M-10 452 C 90 392, 170 512, 270 452 C 370 392, 450 512, 540 440 L 540 570 L -10 570 Z" />
-        <rect class="art-pilotis" x="86" y="250" width="26" height="310" />
-        <rect class="art-pilotis" x="150" y="250" width="26" height="310" />
-        <rect class="art-pilotis" x="214" y="250" width="26" height="310" />
-      </svg>
-    </div>
-    <svg class="marquise" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0 L1440 0 L1440 28 C 1180 118, 960 6, 720 58 C 480 110, 240 8, 0 74 Z" />
-    </svg>
-  </div>
-  <div class="hero-under">
-    <dl class="facts">
-      {facts.map(([k, v]) => (
-        <div class="fact"><dt>{k}</dt><dd>{v}</dd></div>
+  <div class="hero-inner">
+    <p class="hero-hello">
+      <span class="hello-dot" aria-hidden="true"></span>
+      {pt ? "Oi, eu sou o Tales — São Paulo, remoto" : "Hi, I'm Tales — São Paulo, remote"}
+    </p>
+    <div class="hero-title-wrap">
+      <h1 class="hero-title">
+        <span>Forward</span>
+        <span class="hero-title-second">Deployed</span>
+      </h1>
+      {stickers.map((s) => (
+        <span class={`sticker ${s.cls}`} aria-hidden="true">
+          <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L19 12 L12.5 13.5 L15.5 20 L12.8 21.4 L9.8 15 L5 18.5 Z" /></svg>
+          {s.label}
+        </span>
       ))}
-    </dl>
-    <ol class="method" aria-label={pt ? "Método de trabalho" : "Working method"}>
-      {method.map((s) => <li>{s}</li>)}
-    </ol>
+    </div>
+    <p class="hero-lead">{t.hero.headline}</p>
+    <p class="hero-sub">{t.hero.lead}</p>
+    <div class="hero-actions">
+      <a class="pill pill-light" href="#cases">{t.hero.cta} ↓</a>
+      <a class="pill pill-ghost" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
+    </div>
   </div>
 </section>
 
-<section class="tiles" aria-label={pt ? "Números" : "Numbers"}>
-  {t.metrics.map((m, i) => (
-    <div class={`tile tile-${tones[i]}`}>
+<section class="stats" aria-label={pt ? "Números verificados" : "Verified numbers"}>
+  {stats.map((m, i) => (
+    <div class={`stat-card stat-${i}`}>
+      <svg class="stat-glass" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id={`g${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAE4F8"/><stop offset=".55" stop-color="#A599CC"/><stop offset="1" stop-color="#6F689F"/></linearGradient></defs>{i % 2 === 0 ? <path d="M60 8 L104 24 V58 C104 88 86 104 60 114 C34 104 16 88 16 58 V24 Z" fill={`url(#g${i})`} opacity=".9"/> : <circle cx="60" cy="60" r="48" fill={`url(#g${i})`} opacity=".9"/>}<ellipse cx="44" cy="40" rx="18" ry="10" fill="#ffffff" opacity=".55" transform="rotate(-24 44 40)"/></svg>
       <strong>{m.value}</strong>
       <span>{m.label}</span>
     </div>
@@ -71,29 +89,65 @@ const tones = ["blue", "red", "ochre", "ink", "blue", "red"];
 </section>
 
 <section id="what" class="section">
-  <h2 class="section-title title-blue">{t.competenciesTitle}</h2>
-  <div class="competencies">
+  <h2 class="section-title">{t.competenciesTitle}</h2>
+  <div class="cap-grid">
     {t.competencies.map((c, i) => (
-      <div class={`competency comp-${i % 3}`}>
-        <svg class="shape" viewBox="0 0 60 60" aria-hidden="true">
-          {i % 3 === 0 && <circle cx="30" cy="30" r="26" />}
-          {i % 3 === 1 && <path d="M4 56 A26 26 0 0 1 56 56 Z" />}
-          {i % 3 === 2 && <path d="M0 44 C 15 18, 30 70, 45 44 C 52 32, 58 38, 60 44 L60 60 L0 60 Z" />}
-        </svg>
+      <article class={`cap-card tone-${tones[i]}`}>
+        <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
         <h3>{c.name}</h3>
         <p>{c.text}</p>
-      </div>
+      </article>
     ))}
   </div>
 </section>
 
+<section class="section how">
+  {howBlocks.map((b, i) => (
+    <article class={`how-block ${i % 2 ? "how-flip" : ""}`}>
+      <div class={`how-visual visual-${b.visual}`} aria-hidden="true">
+        {b.visual === "embed" ? (
+          <svg viewBox="0 0 420 320">
+            <rect x="36" y="44" width="348" height="232" rx="24" fill="#ffffff" />
+            <circle cx="84" cy="92" r="20" fill="#A599CC" />
+            <rect x="118" y="80" width="170" height="16" rx="8" fill="#282739" />
+            <rect x="118" y="106" width="110" height="12" rx="6" fill="#CFC7E8" />
+            <rect x="64" y="150" width="292" height="34" rx="17" fill="#EAE4F8" />
+            <rect x="64" y="198" width="240" height="34" rx="17" fill="#FFF3D6" />
+            <path d="M300 252 L356 252 L356 196" fill="none" stroke="#ED0414" stroke-width="6" stroke-linecap="round" />
+            <circle cx="356" cy="188" r="10" fill="#ED0414" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 420 320">
+            <rect x="36" y="44" width="348" height="232" rx="24" fill="#171423" />
+            <rect x="64" y="76" width="150" height="40" rx="20" fill="#EAE4F8" />
+            <rect x="64" y="132" width="200" height="40" rx="20" fill="#A599CC" />
+            <rect x="64" y="188" width="120" height="40" rx="20" fill="#ED0414" />
+            <path d="M292 96 h64 M292 152 h64 M292 208 h64" stroke="#6F689F" stroke-width="8" stroke-linecap="round" />
+            <circle cx="356" cy="96" r="9" fill="#ffffff" />
+            <circle cx="356" cy="152" r="9" fill="#ffffff" />
+            <circle cx="356" cy="208" r="9" fill="#ffffff" />
+          </svg>
+        )}
+      </div>
+      <div class="how-copy">
+        <h2>{b.title}</h2>
+        <p>{b.text}</p>
+        <ul class="checks">
+          {b.checks.map((c) => <li>{c}</li>)}
+        </ul>
+        <a class="pill pill-dark" href="#cases">{pt ? "Ver em cases reais" : "See it in real cases"} →</a>
+      </div>
+    </article>
+  ))}
+</section>
+
 <section id="cases" class="section">
-  <h2 class="section-title title-red">{t.casesTitle}</h2>
+  <h2 class="section-title">{t.casesTitle}</h2>
   <p class="section-intro">{t.casesIntro}</p>
-  <div class="cases">
+  <div class="case-grid">
     {t.cases.map((c, i) => (
-      <article class={`case-block case-${tones[i]} ${i % 2 ? "case-shift" : ""}`}>
-        <div class="case-top">
+      <article class={`case-card tone-${tones[i]}`}>
+        <div class="case-head">
           <p class="case-domain">{c.kicker}</p>
           <p class="case-metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></p>
         </div>
@@ -101,39 +155,35 @@ const tones = ["blue", "red", "ochre", "ink", "blue", "red"];
         <p class="case-summary">{c.summary}</p>
         <div class="case-foot">
           <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
-          <a class="read" href={`${p}/cases/${c.slug}/`}>{t.readCase} →</a>
+          <a class="pill pill-small" href={`${p}/cases/${c.slug}/`}>{t.readCase} →</a>
         </div>
-        <svg class="case-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 90 L0 58 C 260 6, 480 96, 720 48 C 960 0, 1180 88, 1440 34 L1440 90 Z" />
-        </svg>
       </article>
     ))}
   </div>
 </section>
 
 <section id="stack" class="section">
-  <h2 class="section-title title-ochre">{t.stackTitle}</h2>
+  <h2 class="section-title">{t.stackTitle}</h2>
   <p class="section-intro">{t.stackIntro}</p>
-  <div class="stack-tiles">
-    {t.stack.map((g, i) => (
-      <div class={`stack-tile stack-${i % 4}`}>
-        <div class="tile-pattern" aria-hidden="true"></div>
+  <div class="stack-grid">
+    {t.stack.map((g) => (
+      <article class="stack-card">
         <h3>{g.name}</h3>
         <ul>
           {g.items.map((item, j) => <li class={j === 0 ? "core" : ""}>{item}</li>)}
         </ul>
-      </div>
+      </article>
     ))}
   </div>
 </section>
 
 <section id="experience" class="section">
-  <h2 class="section-title title-blue">{t.experienceTitle}</h2>
-  <ol class="pilotis">
-    {t.jobs.map((j, i) => (
-      <li class={`job ${i % 2 ? "job-alt" : ""}`}>
-        <p class={`job-period period-${tones[i % tones.length]}`}>{j.period}</p>
-        <div class="job-main">
+  <h2 class="section-title">{t.experienceTitle}</h2>
+  <ol class="jobs">
+    {t.jobs.map((j) => (
+      <li class="job">
+        <p class="job-period">{j.period}</p>
+        <div>
           <h3>{j.role} <span class="job-org">— {j.org}</span></h3>
           <p>{j.text}</p>
         </div>
@@ -143,10 +193,10 @@ const tones = ["blue", "red", "ochre", "ink", "blue", "red"];
 </section>
 
 <section id="more" class="section">
-  <h2 class="section-title title-red">{t.moreTitle}</h2>
+  <h2 class="section-title">{t.moreTitle}</h2>
   <div class="more-grid">
     {t.moreWork.map((w, i) => (
-      <article class={`more-block more-${i % 4}`}>
+      <article class={`more-card tone-${tones[(i + 2) % tones.length]}`}>
         <h3>{w.title}</h3>
         <p>{w.text}</p>
         <ul class="tags">{w.tags.map((tag) => <li>{tag}</li>)}</ul>
@@ -155,14 +205,14 @@ const tones = ["blue", "red", "ochre", "ink", "blue", "red"];
   </div>
 </section>
 
-<section id="contact" class="contact-field">
-  <svg class="contact-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 0 L1440 0 L1440 30 C 1150 96, 900 4, 650 52 C 400 100, 180 10, 0 66 Z" />
-  </svg>
-  <h2>{t.contactTitle}</h2>
-  <p class="contact-lead">{t.contactText}</p>
-  <ul class="contact-links">
-    <li><a href={LINKEDIN_URL} rel="me noopener"><span>{t.linkedinLabel}</span><small>linkedin.com/in/taleshenriquesilva</small><b>↗</b></a></li>
-    <li><a href={GITHUB_URL} rel="me noopener"><span>{t.githubLabel}</span><small>github.com/Ths33</small><b>↗</b></a></li>
-  </ul>
+<section id="contact" class="cta">
+  <div class="cta-inner">
+    <h2>{pt ? "Vamos construir o próximo sistema?" : "Let's build the next system"}</h2>
+    <p>{t.contactText}</p>
+    <div class="hero-actions">
+      <a class="pill pill-light" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel} ↗</a>
+      <a class="pill pill-ghost" href={GITHUB_URL} rel="me noopener">{t.githubLabel} ↗</a>
+    </div>
+    <p class="cta-handles">linkedin.com/in/taleshenriquesilva · github.com/Ths33</p>
+  </div>
 </section>
