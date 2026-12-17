@@ -22,12 +22,23 @@ const notes: [string, string][] = pt
     ];
 
 const steps = pt
-  ? ["Problema operacional", "Domínio + modelo de dados", "Sistema em produção", "Uso diário do time"]
-  : ["Operational problem", "Domain + data model", "Production system", "Daily team use"];
+  ? [
+      "Dado de campanha → scorecard previsto vs. realizado",
+      "Pedido do agente → ferramenta MCP com escopo, sem eval",
+      "Registro do cliente → base canônica, uma fonte só",
+      "Item sem resolução → pendente, nunca inventado",
+    ]
+  : [
+      "Campaign data → planned vs. actual scorecard",
+      "Agent request → scoped MCP tool, no eval",
+      "Client record → canonical store, one source",
+      "Unresolved item → pending, never invented",
+    ];
 const guard = pt
-  ? "guardrails · aprovação humana · rollback"
-  : "guardrails · human approval · rollback";
+  ? "aprovação humana · proveniência · rollback"
+  : "human approval · provenance · rollback";
 const logLabel = pt ? "Caderno de campo — engenharia embarcada" : "Field log — deployed engineering";
+const logMeta = pt ? "São Paulo / remoto · PT · EN · ES" : "São Paulo / remote · PT · EN · ES";
 const notesTitle = pt ? "Notas de margem" : "Margin notes";
 const figLabel = pt ? "Fig. 1 — método de trabalho" : "Fig. 1 — working method";
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -35,9 +46,9 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 <section class="hero">
   <div class="hero-main">
-    <p class="log-label">{logLabel}</p>
     <h1>{t.hero.headline}</h1>
     <p class="lead">{t.hero.lead}</p>
+    <p class="entry-line"><strong>{logLabel}</strong><span>{logMeta}</span></p>
     <div class="hero-actions">
       <a class="button" href="#cases">{t.hero.cta} ↓</a>
       <a class="button button-ghost" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
@@ -76,8 +87,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 <section id="what" class="chapter">
   <header class="chapter-head">
-    <p class="chapter-no">§ 01</p>
-    <h2>{t.competenciesTitle}</h2>
+    <div class="chapter-title-row"><p class="chapter-no">§ 01</p><h2>{t.competenciesTitle}</h2></div>
   </header>
   <div class="competency-index">
     {t.competencies.map((c, i) => (
@@ -94,8 +104,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 <section id="cases" class="chapter">
   <header class="chapter-head">
-    <p class="chapter-no">§ 02</p>
-    <h2>{t.casesTitle}</h2>
+    <div class="chapter-title-row"><p class="chapter-no">§ 02</p><h2>{t.casesTitle}</h2></div>
     <p class="chapter-intro">{t.casesIntro}</p>
   </header>
   <ol class="case-index">
@@ -119,8 +128,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 <section id="stack" class="chapter">
   <header class="chapter-head">
-    <p class="chapter-no">§ 03</p>
-    <h2>{t.stackTitle}</h2>
+    <div class="chapter-title-row"><p class="chapter-no">§ 03</p><h2>{t.stackTitle}</h2></div>
     <p class="chapter-intro">{t.stackIntro}</p>
   </header>
   <div class="stack-index">
@@ -135,8 +143,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 <section id="experience" class="chapter">
   <header class="chapter-head">
-    <p class="chapter-no">§ 04</p>
-    <h2>{t.experienceTitle}</h2>
+    <div class="chapter-title-row"><p class="chapter-no">§ 04</p><h2>{t.experienceTitle}</h2></div>
   </header>
   <ol class="experience-ledger">
     {t.jobs.map((j) => (
@@ -153,8 +160,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 <section id="more" class="chapter">
   <header class="chapter-head">
-    <p class="chapter-no">§ 05</p>
-    <h2>{t.moreTitle}</h2>
+    <div class="chapter-title-row"><p class="chapter-no">§ 05</p><h2>{t.moreTitle}</h2></div>
   </header>
   <div class="more-index">
     {t.moreWork.map((w, i) => (
@@ -172,12 +178,11 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 <section id="contact" class="chapter contact">
   <header class="chapter-head">
-    <p class="chapter-no">§ 06</p>
-    <h2>{t.contactTitle}</h2>
+    <div class="chapter-title-row"><p class="chapter-no">§ 06</p><h2>{t.contactTitle}</h2></div>
   </header>
   <p class="contact-lead">{t.contactText}</p>
-  <div class="hero-actions">
-    <a class="button" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel} ↗</a>
-    <a class="button button-ghost" href={GITHUB_URL} rel="me noopener">{t.githubLabel} ↗</a>
-  </div>
+  <ul class="contact-ledger">
+    <li><a href={LINKEDIN_URL} rel="me noopener"><span class="contact-channel">{t.linkedinLabel}</span><span class="contact-handle">linkedin.com/in/taleshenriquesilva</span><span class="contact-arrow">↗</span></a></li>
+    <li><a href={GITHUB_URL} rel="me noopener"><span class="contact-channel">{t.githubLabel}</span><span class="contact-handle">github.com/Ths33</span><span class="contact-arrow">↗</span></a></li>
+  </ul>
 </section>

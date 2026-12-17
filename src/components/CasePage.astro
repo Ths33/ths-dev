@@ -13,9 +13,9 @@ const entryLabel = lang === "pt" ? `Registro ${num(idx)} / ${num(t.cases.length 
 
 <article class="case-body">
   <header class="case-head">
-    <p class="log-label">{entryLabel} · {study.kicker}</p>
     <h1>{study.title}</h1>
     <p class="lead">{study.summary}</p>
+    <p class="entry-line"><strong>{entryLabel}</strong><span>{study.kicker}</span></p>
     <div class="case-ledger">
       <p class="case-metric"><strong>{study.metric}</strong><span>{study.metricLabel}</span></p>
       <ul class="tags">{study.tags.map((tag) => <li>{tag}</li>)}</ul>

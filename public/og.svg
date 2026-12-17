@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Tales Henrique — Forward Deployed Engineer">
+  <rect width="1200" height="630" fill="#e7eae1"/>
+  <!-- masthead double rule -->
+  <rect x="72" y="64" width="1056" height="5" fill="#171a15"/>
+  <rect x="72" y="76" width="1056" height="1.5" fill="#171a15"/>
+  <text x="72" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" fill="#48503f">Field log — deployed engineering · São Paulo / remote</text>
+  <text x="72" y="238" font-family="Charter, Georgia, serif" font-size="92" font-weight="700" fill="#171a15">Tales Henrique</text>
+  <text x="72" y="312" font-family="Charter, Georgia, serif" font-size="44" fill="#171a15">Forward Deployed Engineer</text>
+  <text x="72" y="372" font-family="Charter, Georgia, serif" font-size="32" font-style="italic" fill="#48503f">Data + AI products, built and operated where teams work.</text>
+  <!-- ledger strip -->
+  <rect x="72" y="448" width="1056" height="4" fill="#171a15"/>
+  <g font-family="Charter, Georgia, serif" fill="#171a15">
+    <text x="72" y="512" font-size="40" font-weight="700">13 years</text>
+    <text x="392" y="512" font-size="40" font-weight="700">2 MCP servers</text>
+    <text x="760" y="512" font-size="40" font-weight="700">116 tests</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="21" fill="#48503f">
+    <text x="72" y="548">web engineering</text>
+    <text x="392" y="548">in production</text>
+    <text x="760" y="548">guarding financial math</text>
+  </g>
+  <g stroke="#b9c1ac" stroke-width="1.5">
+    <line x1="352" y1="464" x2="352" y2="556"/>
+    <line x1="720" y1="464" x2="720" y2="556"/>
+  </g>
+  <rect x="72" y="576" width="1056" height="1.5" fill="#171a15"/>
+  <text x="72" y="606" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22" fill="#9c340f">taleshenrique.dev</text>
+  <text x="1128" y="606" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22" fill="#48503f">Python · TypeScript · BigQuery · GCP</text>
+</svg>

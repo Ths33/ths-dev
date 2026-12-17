@@ -1,14 +1,14 @@
 /* Field deployment log — a printed technical dossier, not a SaaS template.
    Paper + ink, one signal accent, hairlines, square corners, no cards/pills. */
 :root {
-  --paper: #f6f1e7;
-  --paper-deep: #efe7d8;
-  --ink: #1a1712;
-  --muted: #574f42;
-  --line: #d5c9b2;
-  --line-strong: #1a1712;
-  --signal: #a83a14;
-  --signal-fg: #f6f1e7;
+  --paper: #e7eae1;
+  --paper-deep: #dde2d4;
+  --ink: #171a15;
+  --muted: #48503f;
+  --line: #b9c1ac;
+  --line-strong: #171a15;
+  --signal: #9c340f;
+  --signal-fg: #e7eae1;
   --max: 74rem;
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -17,12 +17,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #171410;
-    --paper-deep: #1f1a14;
-    --ink: #f0e8da;
-    --muted: #c4b69c;
-    --line: #3d3527;
-    --line-strong: #f0e8da;
+    --paper: #131613;
+    --paper-deep: #1b1f1b;
+    --ink: #e9ede1;
+    --muted: #b7c0aa;
+    --line: #394033;
+    --line-strong: #e9ede1;
     --signal: #e88a5f;
     --signal-fg: #171410;
   }
@@ -61,13 +61,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outlin
   font-family: var(--serif); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em;
 }
 .brand-role {
-  display: block; font-family: var(--mono); font-size: 0.68rem; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 0.14em; color: var(--signal); margin-top: 0.15rem;
+  display: block; font-family: var(--mono); font-size: 0.75rem; font-weight: 400;
+  letter-spacing: 0.02em; color: var(--signal); margin-top: 0.2rem;
 }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; align-items: center; }
 .site-header nav a {
   color: var(--ink); text-decoration: none;
-  font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+  font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.02em;
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.35rem 0.15rem;
 }
 .site-header nav a:hover { color: var(--signal); text-decoration: underline; }
 .site-header nav a.lang { color: var(--signal); }
@@ -78,9 +79,20 @@ h1 { font-size: clamp(2.4rem, 5.6vw, 4.1rem); letter-spacing: -0.015em; }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
 h3 { font-size: 1.22rem; line-height: 1.3; }
 .lead { font-family: var(--serif); font-size: 1.28rem; line-height: 1.55; color: var(--muted); max-width: 42rem; }
-.log-label, .kicker, .chapter-no, .margin-title {
-  font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase;
-  letter-spacing: 0.14em; color: var(--signal); margin: 0 0 0.9rem;
+.entry-line {
+  display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: baseline;
+  font-family: var(--mono); font-size: 0.8rem; color: var(--muted);
+  border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0; margin: 1.6rem 0 0;
+}
+.entry-line strong { color: var(--signal); font-weight: 700; }
+.kicker {
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.01em;
+  color: var(--muted); margin: 0 0 0.9rem;
+}
+.kicker::before { content: "— "; color: var(--signal); }
+.chapter-no, .margin-title {
+  font-family: var(--mono); font-size: 0.78rem; color: var(--signal); margin: 0 0 0.9rem;
 }
 .index-no { font-family: var(--mono); font-size: 0.85rem; color: var(--signal); margin: 0; }
 .button {
@@ -103,14 +115,12 @@ h3 { font-size: 1.22rem; line-height: 1.3; }
 .note { padding: 0.65rem 0; border-bottom: 1px dotted var(--line); }
 .note:first-of-type { padding-top: 0; }
 .note dt {
-  font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase;
-  letter-spacing: 0.14em; color: var(--muted);
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.03em; color: var(--muted);
 }
 .note dd { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.5; }
 .schematic { margin: 1.6rem 0 0; }
 .schematic figcaption {
-  font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.6rem;
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); margin-bottom: 0.6rem;
 }
 .schematic-steps { list-style: none; margin: 0; padding: 0; }
 .schematic-steps li {
@@ -138,8 +148,10 @@ h3 { font-size: 1.22rem; line-height: 1.3; }
 /* Chapters */
 .chapter { padding-top: 4.2rem; }
 .chapter-head { border-bottom: 1px solid var(--line-strong); padding-bottom: 0.8rem; margin-bottom: 0; }
+.chapter-title-row { display: flex; align-items: baseline; gap: 1rem; }
+.chapter-title-row .chapter-no { margin: 0; }
 .chapter-head h2 { margin: 0; }
-.chapter-no { margin-bottom: 0.4rem; }
+
 .chapter-intro { font-family: var(--serif); font-style: italic; color: var(--muted); margin: 0.6rem 0 0; max-width: 44rem; }
 
 /* Competencies: numbered index rows, two columns */
@@ -183,11 +195,15 @@ h3 { font-size: 1.22rem; line-height: 1.3; }
 }
 .stack-group { padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
 .stack-group h3 {
-  font-family: var(--mono); font-size: 0.76rem; font-weight: 700;
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 0.7rem;
 }
 .stack-group ul { list-style: none; margin: 0; padding: 0; }
-.stack-group li { padding: 0.28rem 0; font-size: 0.95rem; }
+.stack-group li { padding: 0.28rem 0; font-size: 0.92rem; color: var(--muted); }
+.stack-group li:first-child {
+  font-family: var(--serif); font-size: 1.18rem; font-weight: 700; color: var(--ink);
+  padding: 0.1rem 0 0.45rem;
+}
 .stack-group li + li { border-top: 1px dotted var(--line); }
 
 /* Experience: ledger rows, period in the margin */
@@ -212,10 +228,21 @@ h3 { font-size: 1.22rem; line-height: 1.3; }
 
 /* Contact: closing entry */
 .contact-lead { font-family: var(--serif); font-size: 1.35rem; line-height: 1.55; max-width: 46rem; margin: 1.4rem 0 0; }
+.contact-ledger { list-style: none; margin: 1.8rem 0 0; padding: 0; max-width: 46rem; border-top: 1px solid var(--line-strong); }
+.contact-ledger a {
+  display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; align-items: baseline;
+  min-height: 3.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line);
+  color: var(--ink); text-decoration: none;
+}
+.contact-ledger a:hover .contact-channel { color: var(--signal); text-decoration: underline; }
+.contact-channel { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; min-width: 9rem; }
+.contact-handle { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.contact-arrow { margin-left: auto; color: var(--signal); font-family: var(--mono); }
 
 /* Case pages: dossier entry */
 .case-body { max-width: 52rem; padding-top: 3.6rem; }
 .case-head { border-bottom: 3px solid var(--line-strong); padding-bottom: 1.6rem; }
+.case-head .entry-line { margin-top: 1.4rem; }
 .case-head h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
 .case-ledger {
   display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: end;
@@ -248,7 +275,7 @@ h3 { font-size: 1.22rem; line-height: 1.3; }
 }
 .more-cases a { font-family: var(--serif); font-size: 1.12rem; color: var(--ink); text-decoration: none; }
 .more-cases a:hover { color: var(--signal); text-decoration: underline; }
-.more-kicker { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.more-kicker { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--muted); }
 
 .site-footer {
   padding-top: 1.6rem; padding-bottom: 3rem;
