@@ -61,6 +61,25 @@ const enCases: CaseStudy[] = [
     ],
   },
   {
+    slug: "e2e-health-platform",
+    kicker: "Publishing · Quality platform",
+    title: "An autonomous E2E health platform for a high-traffic publisher",
+    summary: "Designed and operated end to end: a Playwright suite with visual evidence, a multi-environment dashboard, and a link monitor that checks both that pages are up and that security-blocked URLs stay blocked. 41 catalogued checks + 11 calculators, running on scheduled Cloud Run jobs.",
+    metric: "41 + 11", metricLabel: "catalogued checks + calculators guarded, with visual evidence per run",
+    tags: ["Playwright", "E2E", "Next.js", "TypeScript", "Cloud Run", "Firestore", "GCS", "Observability", "GCP"],
+    sections: [
+      { heading: "Problem", body: ["Silent regressions in templates, SEO, ads and calculators; no clear answer to whether the site was down or the WAF was blocking the bot; and a WordPress attack surface nobody was watching continuously."] },
+      { heading: "Domain", body: ["A high-traffic financial-media publisher: reader templates, ads, AMP, cookies, newsletter and financial calculators, where a broken page is immediately visible to readers and advertisers."] },
+      { heading: "System", body: [
+        "A Playwright suite of 41 catalogued checks plus 11 calculators/simulators, each run producing evidence: screenshot, SEO snapshot and console capture. Calculators are verified through a block test contract with an AI judge.",
+        "A Next.js dashboard across production, staging and homologation: runs, coverage, library, admin, monitor and shareable run links, behind Google auth with viewer, tester and super-admin roles.",
+        "A dedicated HTTP link monitor with a dual probe (reader/cache view vs. origin) and ok/unstable/error states, plus security expectations: URLs that must not return 200, probed without any bypass.",
+      ]},
+      { heading: "Production", body: ["GCP Cloud Run: one service for the dashboard and two scheduled jobs (daily suite, hourly monitor), Firestore and GCS for artifacts with signed URLs, Secret Manager, Docker multi-stage builds and Slack alerts only when state changes."] },
+      { heading: "Result", body: ["Quality runs autonomously on a schedule with evidence a team can open, instead of depending on someone remembering to test.", "Security perimeter regressions surface as monitor errors, not as surprises. Numbers here are catalog numbers only: no invented uptime or savings claims."] },
+    ],
+  },
+  {
     slug: "orbit-campaign-attribution",
     kicker: "Media · Data platform",
     title: "Orbit: attributing content to campaigns without inventing data",
@@ -187,6 +206,25 @@ const ptCases: CaseStudy[] = [
     ],
   },
   {
+    slug: "e2e-health-platform",
+    kicker: "Publishing · Plataforma de qualidade",
+    title: "Uma plataforma autônoma de saúde E2E para um publisher de alto tráfego",
+    summary: "Desenhada e operada de ponta a ponta: suíte Playwright com evidência visual, dashboard multi-ambiente e um monitor de links que checa tanto se as páginas estão no ar quanto se as URLs bloqueadas por segurança continuam bloqueadas. 41 checks catalogados + 11 calculadoras, rodando em jobs agendados no Cloud Run.",
+    metric: "41 + 11", metricLabel: "checks catalogados + calculadoras protegidos, com evidência visual por execução",
+    tags: ["Playwright", "E2E", "Next.js", "TypeScript", "Cloud Run", "Firestore", "GCS", "Observabilidade", "GCP"],
+    sections: [
+      { heading: "Problema", body: ["Regressões silenciosas em templates, SEO, ads e calculadoras; nenhuma resposta clara para saber se o site caiu ou se o WAF barrou o bot; e uma superfície de ataque WordPress que ninguém observava de forma contínua."] },
+      { heading: "Domínio", body: ["Um publisher de mídia financeira de alto tráfego: templates de leitura, ads, AMP, cookies, newsletter e calculadoras financeiras, onde uma página quebrada é visível na hora para leitores e anunciantes."] },
+      { heading: "Sistema", body: [
+        "Uma suíte Playwright com 41 checks catalogados mais 11 calculadoras/simuladores, cada execução gerando evidência: screenshot, snapshot de SEO e captura de console. As calculadoras são verificadas por um contrato de teste de bloco com juiz de IA.",
+        "Um dashboard Next.js em produção, staging e homologação: execuções, cobertura, biblioteca, admin, monitor e links compartilháveis de execução, atrás de auth Google com papéis viewer, tester e super-admin.",
+        "Um monitor HTTP de links dedicado, com probe duplo (visão do leitor/cache vs. origem) e estados ok/unstable/error, mais expectativas de segurança: URLs que não podem responder 200, testadas sem nenhum bypass.",
+      ]},
+      { heading: "Produção", body: ["GCP Cloud Run: um serviço para o dashboard e dois jobs agendados (suíte diária, monitor de hora em hora), Firestore e GCS para artefatos com URLs assinadas, Secret Manager, builds Docker multi-stage e alertas no Slack só quando o estado muda."] },
+      { heading: "Resultado", body: ["A qualidade roda de forma autônoma, agendada, com evidência que o time abre, em vez de depender de alguém lembrar de testar.", "Regressão no perímetro de segurança aparece como erro do monitor, não como surpresa. Os números aqui são só de catálogo: nada de uptime ou economia inventados."] },
+    ],
+  },
+  {
     slug: "orbit-campaign-attribution",
     kicker: "Mídia · Plataforma de dados",
     title: "Orbit: atribuir conteúdo a campanhas sem inventar dado",
@@ -303,10 +341,10 @@ export const copy: Record<Lang, SiteCopy> = {
       diagramCaption: "How I work: operational problem → domain + data model → production system → daily use, with guardrails and human approval where it matters.",
     },
     metrics: [
-      { value: "13 anos", label: "entregando sistemas web, de dados e IA, 2013 → hoje" },
-      { value: "0", label: "fatos de cliente inventados — agentes propõem, pessoas confirmam e fecham" },
-      { value: "Minutos", label: "onboarding de cliente, antes dias: da transcrição da call ao formulário validado" },
-      { value: "1 comando", label: "dos fatos confirmados do cliente ao site provisionado: repo, worker, builds" },
+      { value: "13 years", label: "shipping web, data and AI systems, 2013 → today" },
+      { value: "0", label: "invented client facts — agents propose, people confirm and close" },
+      { value: "Minutes", label: "client onboarding, down from days: call transcript to validated form" },
+      { value: "1 command", label: "from confirmed client facts to a provisioned site: repo, worker, builds" },
     ],
     competenciesTitle: "What I do",
     competencies: [
@@ -365,7 +403,7 @@ export const copy: Record<Lang, SiteCopy> = {
     metaTitle: "Tales Henrique — Forward Deployed Engineer | Full-Stack + Dados + IA Aplicada",
     metaDescription:
       "Tales Henrique, Forward Deployed Engineer com 13 anos entregando produtos de dados + IA em produção: plataformas canônicas de dados, agentes LLM human-in-the-loop, MCP, Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP. São Paulo / remoto. Inglês C1, português nativo.",
-    nav: { cases: "Cases", stack: "Stack", experience: "Experiência", contact: "Contato", switchLabel: "English" },
+    nav: { cases: "Casos", stack: "Tecnologias", experience: "Experiência", contact: "Contato", switchLabel: "English" },
     hero: {
       eyebrow: "Forward Deployed Engineer · São Paulo / Remoto",
       headline: "Construo e opero produtos de dados + IA onde os times realmente trabalham.",
@@ -376,12 +414,10 @@ export const copy: Record<Lang, SiteCopy> = {
       diagramCaption: "Como eu trabalho: problema operacional → domínio + modelo de dados → sistema em produção → uso diário, com guardrails e aprovação humana onde importa.",
     },
     metrics: [
-      { value: "13 anos", label: "engenharia web, 2013 → hoje" },
-      { value: "2", label: "servidores MCP em produção" },
-      { value: "116", label: "testes protegendo a matemática financeira" },
-      { value: "Dezenas de ms", label: "scorecards de campanha em produção" },
-      { value: "24/7", label: "assistente do time sobre base canônica via MCP" },
-      { value: "~10", label: "calculadoras legadas reconstruídas na nova lei" },
+      { value: "13 anos", label: "entregando sistemas web, de dados e IA, 2013 → hoje" },
+      { value: "0", label: "fatos de cliente inventados — agentes propõem, pessoas confirmam e fecham" },
+      { value: "Minutos", label: "onboarding de cliente, antes dias: da transcrição da call ao formulário validado" },
+      { value: "1 comando", label: "dos fatos confirmados do cliente ao site provisionado: repo, worker, builds" },
     ],
     competenciesTitle: "O que eu faço",
     competencies: [
@@ -392,12 +428,12 @@ export const copy: Record<Lang, SiteCopy> = {
       { name: "Plataformas de dados", text: "BigQuery e Postgres/pgvector, modelagem de dados de múltiplas fontes e atribuição multi-canal que nunca inventa um vínculo: quando a taxonomia falha, o item fica pendente e visível." },
       { name: "Cloud e operação", text: "GCP Cloud Run com Cloud SQL, Scheduler e Workload Identity Federation; AWS ECS e Cloudflare. Cutovers de schema com rollback e backup, jobs agendados de dados, releases de segurança (escopos OAuth, CSRF, CSP), E2E com Playwright e runbooks." },
     ],
-    casesTitle: "Cases",
+    casesTitle: "Casos",
     casesIntro: "Prova antes de filosofia: cada case segue problema, domínio, sistema, produção, resultado. Só resultados verificados — número de rigor fica dentro do case, onde ele pertence.",
-    readCase: "Ler o case",
-    backToCases: "Todos os cases",
+    readCase: "Ler o caso",
+    backToCases: "Todos os casos",
     cases: ptCases,
-    stackTitle: "Stack",
+    stackTitle: "Tecnologias",
     stackIntro: "O primeiro item de cada grupo é o núcleo diário; o resto é profundidade de trabalho atrás dele.",
     stack: [
       { name: "Linguagens", items: ["Python", "TypeScript/JavaScript", "PHP", "SQL", "Bash"] },
@@ -422,7 +458,7 @@ export const copy: Record<Lang, SiteCopy> = {
     ],
     moreTitle: "Mais trabalho",
     moreWork: [
-      { title: "Calculadora de ROI com IA", text: "Calculadora de geração de leads com geocodificação e output estruturado GPT para uma agência americana.", tags: ["GPT", "Geocodificação", "Lead gen"] },
+      { title: "Calculadora de ROI com IA", text: "Calculadora de geração de leads com geocodificação e output estruturado GPT para uma agência americana.", tags: ["GPT", "Geocodificação", "Geração de leads"] },
       { title: "Provisionamento idempotente de sites", text: "Uma operação dos fatos confirmados do cliente até repo, Worker e Builds na Cloudflare — retry retomável, nunca duplicado.", tags: ["Provisionamento", "GitHub", "Cloudflare"] },
       { title: "WordPress de alta performance", text: "Builds Bedrock/Composer e landing pages focadas em Core Web Vitals e conversão.", tags: ["WordPress", "CWV", "Conversão"] },
       { title: "E-commerce e front-ends de produto", text: "VTEX B2B/B2C, WooCommerce e interfaces React/Vue/GraphQL.", tags: ["React", "VTEX", "GraphQL"] },

@@ -10,7 +10,7 @@ const others = t.cases.filter((c) => c.slug !== study.slug).slice(0, 3);
 const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
 
 const L = pt ? {
-  back: "Todos os cases",
+  back: "Todos os casos",
   guarantees: [
     { v: "0", l: "fatos inventados, saída de IA entra como menção a confirmar" },
     { v: "1", l: "registro de operações para UI, jobs e agentes, uma superfície auditada" },
@@ -322,7 +322,7 @@ const L = pt ? {
     <h2>{t.casesTitle}</h2>
     <ul>
       {others.map((c) => (
-        <li class={`more-case tone-${tones[t.cases.indexOf(c)]}`}>
+        <li class={`more-case tone-${tones[t.cases.indexOf(c) % tones.length]}`}>
           <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
           <span>{c.kicker} · {c.metric}</span>
         </li>

@@ -1,6 +1,7 @@
 ---
 import { copy, prefix, type Lang, type CaseStudy } from "../content/site";
 import OsotPage from "./OsotPage.astro";
+import QaPage from "./QaPage.astro";
 
 interface Props { lang: Lang; study: CaseStudy; }
 const { lang, study } = Astro.props;
@@ -9,11 +10,13 @@ const p = prefix(lang);
 const idx = t.cases.findIndex((c) => c.slug === study.slug);
 const others = t.cases.filter((c) => c.slug !== study.slug).slice(0, 3);
 const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
-const tone = tones[idx] ?? "lav";
+const tone = tones[idx % tones.length] ?? "lav";
 ---
 
 {study.slug === "osot-agent-platform" ? (
   <OsotPage lang={lang} study={study} />
+) : study.slug === "e2e-health-platform" ? (
+  <QaPage lang={lang} study={study} />
 ) : (
 <article class="case-page">
   <header class="case-hero">
@@ -40,11 +43,20 @@ const tone = tones[idx] ?? "lav";
       </section>
     ))}
   </div>
+  {study.slug === "martech-measurement-stack" && (
+    <div class="pg-banner tone-cream pg-banner-case">
+      <div>
+        <h2>{lang === "pt" ? "Veja funcionando" : "See it working"}</h2>
+        <p>{lang === "pt" ? "Playground interativo: dispare o funil, alterne o consentimento e veja os payloads de dataLayer, GA4 e Meta CAPI com deduplicação." : "Interactive playground: fire the funnel, flip consent, and see the dataLayer, GA4 and Meta CAPI payloads with deduplication."}</p>
+      </div>
+      <a class="pill pill-dark" href={`${p}/playground/tracking/`}>{lang === "pt" ? "Abrir a demonstração" : "Open the playground"} →</a>
+    </div>
+  )}
   <nav class="more-cases" aria-label={t.casesTitle}>
     <h2>{t.casesTitle}</h2>
     <ul>
       {others.map((c) => (
-        <li class={`more-case tone-${tones[t.cases.indexOf(c)]}`}>
+        <li class={`more-case tone-${tones[t.cases.indexOf(c) % tones.length]}`}>
           <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
           <span>{c.kicker} · {c.metric}</span>
         </li>

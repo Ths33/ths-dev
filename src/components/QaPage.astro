@@ -1,0 +1,287 @@
+---
+import { copy, prefix, type Lang, type CaseStudy } from "../content/site";
+
+interface Props { lang: Lang; study: CaseStudy; }
+const { lang, study } = Astro.props;
+const t = copy[lang];
+const p = prefix(lang);
+const pt = lang === "pt";
+const others = t.cases.filter((c) => c.slug !== study.slug).slice(0, 3);
+const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
+
+const L = pt ? {
+  back: "Todos os casos",
+  guarantees: [
+    { v: "41 + 11", l: "checks catalogados + calculadoras, número de catálogo, sem métrica inventada" },
+    { v: "2 jobs", l: "suíte diária e monitor de hora em hora, autônomos no Cloud Run" },
+    { v: "≠ 200", l: "URLs de segurança que não podem responder, testadas sem bypass" },
+  ],
+  introTitle: "O problema, em linguagem de recrutador",
+  intro: [
+    "Num publisher de alto tráfego, regressão silenciosa custa leitor e anunciante: template quebra, SEO some, ad não renderiza, calculadora erra. E quando algo falha, a primeira pergunta é sempre a mesma: o site caiu ou o WAF barrou o bot? Sem sistema, a resposta depende de quem está acordado.",
+    "Desenhei e opero a plataforma autônoma de qualidade desse publisher: suíte Playwright com evidência visual, dashboard multi-ambiente para o time ver e disparar sem SSH, e um monitor de links que vigia disponibilidade e perímetro de segurança ao mesmo tempo. Do zero operacional até release contínua, com alerta só quando o estado muda.",
+  ],
+  topoTitle: "Topologia de produção",
+  topoText: "Um serviço para pessoas, dois jobs para o trabalho pesado. O dashboard nunca executa browser: ele dispara jobs no Cloud Run, que escalam a zero entre execuções. Artefatos e histórico vivem em Firestore e GCS, com URLs assinadas para a evidência.",
+  topoActors: ["Time no dashboard", "Agendador diário 9h", "Agendador de hora em hora", "Alertas no Slack"],
+  topoSteps: [
+    { h: "Borda", b: "DNS na Cloudflare, load balancer global na frente do dashboard. Egress com IP fixo via NAT, para o WAF reconhecer o tráfego de teste legítimo." },
+    { h: "Cloud Run: serviço + 2 jobs", b: "Serviço Next.js para o dashboard; job da suíte Playwright e job do monitor HTTP separados, cada um com sua imagem e seu agendamento." },
+    { h: "Dados e segredos", b: "Firestore para execuções e estado, GCS para screenshots e artefatos com URLs assinadas, Secret Manager para credenciais. SQLite só em dev, atrás da mesma fábrica de storage." },
+    { h: "Alvo", b: "O site do publisher em produção, homologação e staging. O bypass de WAF vale só para tráfego first-party identificado; o probe de segurança não usa bypass nenhum." },
+  ],
+  suiteTitle: "Execução da suíte E2E, passo a passo",
+  suiteText: "Cada check produz evidência antes de produzir veredito: screenshot, snapshot de SEO e console. Quem abre um alerta vê a página como o leitor viu, não um stack trace.",
+  suiteSteps: [
+    { h: "Disparo", b: "Agendador às 9h ou pessoa no dashboard. A execução nasce registrada como queued, com escopo e ambiente." },
+    { h: "Job Playwright", b: "Workers rodam os checks do catálogo: templates, SEO, ads, AMP, cookies, newsletter e as 11 calculadoras pelo contrato de teste de bloco, com juiz de IA onde o veredito é semântico." },
+    { h: "Evidência incremental", b: "Cada check grava seu resultado e artefatos conforme termina, nada de esperar o fim para saber o que quebrou." },
+    { h: "Totais e share", b: "A execução fecha com totais por estado e um link compartilhável que abre no Slack sem login, seletivo por execução." },
+  ],
+  monTitle: "Monitor de links: no ar, instável ou bloqueado",
+  monText: "O monitor é um job HTTP dedicado, não um browser: barato o bastante para rodar de hora em hora sobre o catálogo inteiro, montado a partir de sitemaps e caminhos curados. Ele responde duas perguntas diferentes com o mesmo probe.",
+  monSteps: [
+    { h: "Catálogo", b: "Duas expectativas: must-up (feeds, sitemaps e páginas que precisam responder) e blocked (URLs de segurança que não podem responder 200)." },
+    { h: "Probe duplo", b: "Cada URL must-up é vista como o leitor vê, pelo cache, e direto na origem. As duas visões juntas separam queda real de problema de borda." },
+    { h: "Estados", b: "Ok quando as duas visões concordam; unstable quando o leitor está bem e a origem falha; error quando nem o leitor chega. Sem estado binário mentiroso." },
+    { h: "Blocklist de segurança", b: "URLs sensíveis do WordPress são testadas sem token e sem cookie: se responderem 200, é erro de perímetro, não sucesso. Perímetro de segurança não é link no ar." },
+    { h: "Alerta em mudança", b: "Slack só quando o estado muda na rodada automática, com progresso ao vivo no dashboard. Alerta que repete vira ruído que ninguém lê." },
+  ],
+  monoTitle: "Monorepo: três pacotes, responsabilidades claras",
+  monoSteps: [
+    { h: "Shared", b: "Catálogo de checks, fábrica de storage, política de auth e o monitor: o contrato que dashboard, suíte e monitor compartilham, para ninguém reinventar regra." },
+    { h: "Suíte Playwright", b: "Specs e reporter que produzem evidência incremental e gravam no mesmo storage que o dashboard lê." },
+    { h: "Dashboard Next.js", b: "Interface e API: execuções, cobertura, biblioteca, admin, monitor e share, com auth Google no app e papéis viewer, tester e super-admin." },
+  ],
+  decTitle: "Decisões de arquitetura",
+  decHead: ["Tema", "Escolha", "Por quê"],
+  decRows: [
+    ["Storage", "Fábrica Firestore/SQLite", "Mesma API para dashboard, suíte e monitor; dev barato, produção gerenciada"],
+    ["Runner", "Cloud Run Job, não spawn no serviço", "Escala a zero; nenhum browser na borda HTTP"],
+    ["Auth", "Google no app, sem IAP", "Papéis próprios e share público seletivo por execução"],
+    ["Monitor", "Job HTTP separado", "Barato contra abrir browser; probe duplo cache vs. origem"],
+    ["Blocklist", "Esperar bloqueado ≠ 200", "Perímetro de segurança é uma expectativa, não um link no ar"],
+    ["Ad apoiado", "Pular matéria patrocinada no check de ads", "Teste alinhado à política do CMS elimina falso positivo"],
+    ["Bun", "Descartado após spike medido (ADR)", "Suíte é browser-bound; manter Node/pnpm com critério explícito"],
+  ],
+  honestyTitle: "Gate de honestidade",
+  honesty: "Os números desta página são de catálogo e de código: 41 checks, 11 calculadoras, dois jobs, release contínua. Não há percentual de uptime, tempo economizado ou bugs por semana aqui, porque não há evidência medida para isso. Publicação é via gcloud local; não afirmo deploy automático a cada push. Case bom não precisa de número inventado.",
+  stackTitle: "Tecnologias",
+  stackText: "TypeScript em monorepo pnpm: Playwright, Next.js 15, Firestore, GCS, Cloud Run (serviço + jobs), Cloud Scheduler, Auth.js, Docker multi-stage, Artifact Registry e Secret Manager. Docs vivos e wiki de operação, porque plataforma de qualidade sem runbook vira mais um sistema que só uma pessoa entende.",
+  outcomeTitle: "Resultado",
+  outcomes: [
+    "Qualidade autônoma e agendada, com evidência visual que o time abre em vez de reproduzir na mão.",
+    "A pergunta site caiu ou WAF barrou tem resposta em estado próprio: ok, unstable ou error.",
+    "Perímetro de segurança vigiado de hora em hora: URL bloqueada respondendo 200 vira erro, não surpresa.",
+    "Time dispara e acompanha sem SSH, em três ambientes, com papéis e share seletivo.",
+  ],
+} : {
+  back: "All cases",
+  guarantees: [
+    { v: "41 + 11", l: "catalogued checks + calculators, catalog numbers, no invented metrics" },
+    { v: "2 jobs", l: "daily suite and hourly monitor, autonomous on Cloud Run" },
+    { v: "≠ 200", l: "security URLs that must not respond, probed with no bypass" },
+  ],
+  introTitle: "The problem, in recruiter language",
+  intro: [
+    "At a high-traffic publisher, a silent regression costs readers and advertisers: a template breaks, SEO vanishes, an ad stops rendering, a calculator goes wrong. And when something fails, the first question is always the same: is the site down, or did the WAF block the bot? Without a system, the answer depends on who is awake.",
+    "I designed and operate this publisher's autonomous quality platform: a Playwright suite with visual evidence, a multi-environment dashboard so the team can see and trigger runs without SSH, and a link monitor that watches availability and the security perimeter at the same time. From zero operations to continuous releases, alerting only when state changes.",
+  ],
+  topoTitle: "Production topology",
+  topoText: "One service for people, two jobs for the heavy work. The dashboard never runs a browser: it triggers Cloud Run jobs that scale to zero between runs. Artifacts and history live in Firestore and GCS, with signed URLs for the evidence.",
+  topoActors: ["Team in the dashboard", "Daily 9h scheduler", "Hourly scheduler", "Slack alerts"],
+  topoSteps: [
+    { h: "Edge", b: "Cloudflare DNS, a global load balancer in front of the dashboard. Fixed-IP egress through NAT, so the WAF can recognize legitimate test traffic." },
+    { h: "Cloud Run: service + 2 jobs", b: "A Next.js service for the dashboard; separate suite and monitor jobs, each with its own image and schedule." },
+    { h: "Data and secrets", b: "Firestore for runs and state, GCS for screenshots and artifacts with signed URLs, Secret Manager for credentials. SQLite in dev only, behind the same storage factory." },
+    { h: "Target", b: "The publisher's site in production, homologation and staging. The WAF bypass applies only to identified first-party traffic; the security probe uses no bypass at all." },
+  ],
+  suiteTitle: "An E2E suite run, step by step",
+  suiteText: "Every check produces evidence before it produces a verdict: screenshot, SEO snapshot and console. Whoever opens an alert sees the page as the reader saw it, not a stack trace.",
+  suiteSteps: [
+    { h: "Trigger", b: "The 9h scheduler or a person in the dashboard. The run is recorded as queued, with scope and environment." },
+    { h: "Playwright job", b: "Workers run the catalogued checks: templates, SEO, ads, AMP, cookies, newsletter and the 11 calculators through the block test contract, with an AI judge where the verdict is semantic." },
+    { h: "Incremental evidence", b: "Each check writes its result and artifacts as it finishes; nobody waits for the end to learn what broke." },
+    { h: "Totals and share", b: "The run closes with totals per state and a shareable link that opens in Slack without login, selective per run." },
+  ],
+  monTitle: "Link monitor: up, unstable, or blocked",
+  monText: "The monitor is a dedicated HTTP job, not a browser: cheap enough to run hourly over the whole catalog, built from sitemaps and curated paths. It answers two different questions with the same probe.",
+  monSteps: [
+    { h: "Catalog", b: "Two expectations: must-up (feeds, sitemaps and pages that must respond) and blocked (security URLs that must not return 200)." },
+    { h: "Dual probe", b: "Every must-up URL is seen as the reader sees it, through cache, and straight at the origin. Together they separate a real outage from an edge problem." },
+    { h: "States", b: "Ok when both views agree; unstable when the reader is fine and the origin fails; error when even the reader cannot get through. No lying binary state." },
+    { h: "Security blocklist", b: "Sensitive WordPress URLs are probed with no token and no cookie: if they return 200, that is a perimeter error, not a success. A security perimeter is not a link being up." },
+    { h: "Alert on change", b: "Slack only when state changes on the automatic run, with live progress in the dashboard. A repeating alert becomes noise nobody reads." },
+  ],
+  monoTitle: "Monorepo: three packages, clear responsibilities",
+  monoSteps: [
+    { h: "Shared", b: "Check catalog, storage factory, auth policy and the monitor: the contract dashboard, suite and monitor share, so nobody reinvents a rule." },
+    { h: "Playwright suite", b: "Specs and a reporter that produce incremental evidence and write to the same storage the dashboard reads." },
+    { h: "Next.js dashboard", b: "UI and API: runs, coverage, library, admin, monitor and share, with Google auth in the app and viewer, tester and super-admin roles." },
+  ],
+  decTitle: "Architecture decisions",
+  decHead: ["Topic", "Choice", "Why"],
+  decRows: [
+    ["Storage", "Firestore/SQLite factory", "Same API for dashboard, suite and monitor; cheap dev, managed production"],
+    ["Runner", "Cloud Run Job, not spawn in the service", "Scales to zero; no browser on the HTTP edge"],
+    ["Auth", "Google in the app, no IAP", "Own roles and selective public share per run"],
+    ["Monitor", "Separate HTTP job", "Cheap versus opening a browser; dual cache vs. origin probe"],
+    ["Blocklist", "Expect blocked ≠ 200", "A security perimeter is an expectation, not a link being up"],
+    ["Sponsored ads", "Skip sponsored posts in the ads check", "A test aligned to CMS policy removes the false positive"],
+    ["Bun", "Rejected after a measured spike (ADR)", "The suite is browser-bound; keep Node/pnpm with an explicit criterion"],
+  ],
+  honestyTitle: "Honesty gate",
+  honesty: "The numbers on this page are catalog and code numbers: 41 checks, 11 calculators, two jobs, continuous releases. There is no uptime percentage, time saved or bugs-per-week claim here, because there is no measured evidence for one. Publishing runs through local gcloud; I do not claim deploy on every push. A good case does not need an invented number.",
+  stackTitle: "Stack",
+  stackText: "TypeScript in a pnpm monorepo: Playwright, Next.js 15, Firestore, GCS, Cloud Run (service + jobs), Cloud Scheduler, Auth.js, multi-stage Docker, Artifact Registry and Secret Manager. Living docs and an operations wiki, because a quality platform without a runbook becomes one more system only one person understands.",
+  outcomeTitle: "Outcome",
+  outcomes: [
+    "Autonomous, scheduled quality with visual evidence the team opens instead of reproducing by hand.",
+    "Site down or WAF blocked gets its own state as an answer: ok, unstable or error.",
+    "The security perimeter watched hourly: a blocked URL returning 200 becomes an error, not a surprise.",
+    "The team triggers and follows runs without SSH, across three environments, with roles and selective sharing.",
+  ],
+};
+---
+
+<article class="case-page osot-page">
+  <header class="case-hero">
+    <div class="case-hero-inner">
+      <a class="back-pill" href={`${p}/#cases`}>← {L.back}</a>
+      <p class="case-domain case-domain-dark">{study.kicker}</p>
+      <h1>{study.title}</h1>
+      <p class="case-lead">{study.summary}</p>
+      <div class="osot-guarantees">
+        {L.guarantees.map((g) => (
+          <div class="osot-guarantee"><strong>{g.v}</strong><span>{g.l}</span></div>
+        ))}
+      </div>
+      <ul class="tags tags-dark">{study.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+  </header>
+
+  <div class="osot-body">
+    <section class="osot-section">
+      <h2>{L.introTitle}</h2>
+      {L.intro.map((para) => <p>{para}</p>)}
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.topoTitle}</h2>
+      <p>{L.topoText}</p>
+      <div class="flow" data-flow>
+        <ul class="flow-actors">{L.topoActors.map((a) => <li>{a}</li>)}</ul>
+        <ol class="flow-steps">
+          {L.topoSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.suiteTitle}</h2>
+      <p>{L.suiteText}</p>
+      <div class="flow" data-flow>
+        <ol class="flow-steps">
+          {L.suiteSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.monTitle}</h2>
+      <p>{L.monText}</p>
+      <div class="flow" data-flow>
+        <ol class="flow-steps">
+          {L.monSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.monoTitle}</h2>
+      <div class="flow" data-flow>
+        <ol class="flow-steps flow-steps-row">
+          {L.monoSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.decTitle}</h2>
+      <div class="osot-table-wrap">
+        <table class="osot-table">
+          <thead><tr>{L.decHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {L.decRows.map((row) => (
+              <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.honestyTitle}</h2>
+      <p class="osot-note">{L.honesty}</p>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.stackTitle}</h2>
+      <p>{L.stackText}</p>
+    </section>
+
+    <section class="osot-section osot-outcome">
+      <h2>{L.outcomeTitle}</h2>
+      <ul class="checks">
+        {L.outcomes.map((o) => <li>{o}</li>)}
+      </ul>
+    </section>
+  </div>
+
+  <nav class="more-cases" aria-label={t.casesTitle}>
+    <h2>{t.casesTitle}</h2>
+    <ul>
+      {others.map((c) => (
+        <li class={`more-case tone-${tones[t.cases.indexOf(c) % tones.length]}`}>
+          <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
+          <span>{c.kicker} · {c.metric}</span>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</article>
+
+<script>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const flows = document.querySelectorAll("[data-flow]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add("inview"); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.15 });
+    flows.forEach((f) => io.observe(f));
+  } else {
+    flows.forEach((f) => f.classList.add("inview"));
+  }
+  if (!reduced) {
+    flows.forEach((flow) => {
+      const steps = flow.querySelectorAll(".flow-step");
+      if (steps.length < 2) return;
+      let i = 0;
+      setInterval(() => {
+        if (!flow.classList.contains("inview")) return;
+        steps.forEach((s, j) => s.classList.toggle("active", j === i));
+        i = (i + 1) % steps.length;
+      }, 1600);
+    });
+  }
+</script>
