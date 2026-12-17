@@ -8,14 +8,8 @@ const p = prefix(lang);
 const pt = lang === "pt";
 
 const stickers = pt
-  ? [
-      { label: "13 anos em tech · Tech Lead", cls: "st-1" },
-      { label: "dias → minutos", cls: "st-2" },
-    ]
-  : [
-      { label: "13 yrs in tech · Tech Lead", cls: "st-1" },
-      { label: "days → minutes", cls: "st-2" },
-    ];
+  ? [{ label: "13 anos em tech · Tech Lead", cls: "st-1" }]
+  : [{ label: "13 yrs in tech · Tech Lead", cls: "st-1" }];
 
 const stats = t.metrics.slice(0, 4);
 const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
@@ -53,10 +47,6 @@ const howBlocks = pt
 
 <section class="hero">
   <div class="hero-inner">
-    <p class="hero-hello">
-      <span class="hello-dot" aria-hidden="true"></span>
-      {pt ? "São Paulo, remoto — Brasil / Canadá / EUA" : "São Paulo, remote — Brazil / Canada / US"}
-    </p>
     <div class="hero-title-wrap">
       <h1 class="hero-title">
         <span>Tales</span>
@@ -74,14 +64,14 @@ const howBlocks = pt
     <p class="hero-sub">{t.hero.lead}</p>
     <p class="hero-langs">{pt ? "Português nativo · Inglês C1 Advanced (EF SET 69/100) · Espanhol de trabalho · Remoto Brasil / Canadá / EUA" : "Portuguese native · English C1 Advanced (EF SET 69/100) · Spanish working knowledge · Remote Brazil / Canada / US"}</p>
     <div class="hero-actions">
-      <a class="pill pill-light" href="#cases">{t.hero.cta} ↓</a>
+      <a class="pill pill-light" href={`${p}/cases/`}>{t.hero.cta} →</a>
       <a class="pill pill-ghost" href={`${p}/cv/`}>{pt ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
       <a class="pill pill-ghost" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
     </div>
   </div>
 </section>
 
-<section class="stats" aria-label={pt ? "Números verificados" : "Verified numbers"}>
+<section class="stats" aria-label={pt ? "Carreira em números" : "Career in numbers"}>
   {stats.map((m, i) => (
     <div class={`stat-card stat-${i}`}>
       <svg class="stat-glass" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id={`g${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAE4F8"/><stop offset=".55" stop-color="#A599CC"/><stop offset="1" stop-color="#6F689F"/></linearGradient></defs>{i % 2 === 0 ? <path d="M60 8 L104 24 V58 C104 88 86 104 60 114 C34 104 16 88 16 58 V24 Z" fill={`url(#g${i})`} opacity=".9"/> : <circle cx="60" cy="60" r="48" fill={`url(#g${i})`} opacity=".9"/>}<ellipse cx="44" cy="40" rx="18" ry="10" fill="#ffffff" opacity=".55" transform="rotate(-24 44 40)"/></svg>
@@ -110,6 +100,7 @@ const howBlocks = pt
       </article>
     ))}
   </div>
+  <p class="page-cta-row"><a class="pill pill-dark" href={`${p}/cases/`}>{pt ? "Todos os casos" : "All cases"} →</a></p>
 </section>
 
 <section class="section how">
@@ -146,7 +137,7 @@ const howBlocks = pt
         <ul class="checks">
           {b.checks.map((c) => <li>{c}</li>)}
         </ul>
-        <a class="pill pill-dark" href="#cases">{pt ? "Ver em casos reais" : "See it in real cases"} →</a>
+        <a class="pill pill-dark" href={`${p}/cases/`}>{pt ? "Ver em casos reais" : "See it in real cases"} →</a>
       </div>
     </article>
   ))}
@@ -179,12 +170,13 @@ const howBlocks = pt
       <li class="job">
         <p class="job-period">{j.period}</p>
         <div>
-          <h3>{j.role} <span class="job-org">— {j.org}</span></h3>
+          <h3>{j.role} <span class="job-org">· {j.org}</span></h3>
           <p>{j.text}</p>
         </div>
       </li>
     ))}
   </ol>
+  <p class="page-cta-row"><a class="pill pill-dark" href={`${p}/experience/`}>{pt ? "Trajetória completa" : "Full trajectory"} →</a></p>
 </section>
 
 <section id="stack" class="section">
@@ -200,6 +192,7 @@ const howBlocks = pt
       </article>
     ))}
   </div>
+  <p class="page-cta-row"><a class="pill pill-dark" href={`${p}/stack/`}>{pt ? "Tecnologias e competências" : "Stack and competencies"} →</a></p>
 </section>
 
 <section id="more" class="section">
@@ -224,6 +217,6 @@ const howBlocks = pt
       <a class="pill pill-ghost" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel} ↗</a>
       <a class="pill pill-ghost" href={GITHUB_URL} rel="me noopener">{t.githubLabel} ↗</a>
     </div>
-    <p class="cta-handles">linkedin.com/in/taleshenriquesilva · github.com/Ths33</p>
+    <p class="cta-handles"><a href={`${p}/contact/`}>{t.nav.contact} →</a> · linkedin.com/in/taleshenriquesilva · github.com/Ths33</p>
   </div>
 </section>

@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { copy, SITE_URL, CONTENT_UPDATED } from "../content/site";
 
 export const GET: APIRoute = () => {
-  const paths = ["/", "/pt/", "/cv/", "/pt/cv/", "/playground/tracking/", "/pt/playground/tracking/"];
+  const paths = ["/", "/pt/", "/cases/", "/pt/cases/", "/experience/", "/pt/experience/", "/stack/", "/pt/stack/", "/contact/", "/pt/contact/", "/cv/", "/pt/cv/", "/playground/tracking/", "/pt/playground/tracking/"];
   for (const c of copy.en.cases) {
     paths.push(`/cases/${c.slug}/`, `/pt/cases/${c.slug}/`);
   }
