@@ -565,3 +565,38 @@ body.menu-open .site-header{position:fixed;transform:none;visibility:visible;bac
 @media print{
   .hero-inner,.case-hero-inner{padding-top:2rem}
 }
+
+/* Phase 8b: button system, no lateral scroll, stat spacing (mobile) */
+/* Buttons: one scale — primary 52px, small/back/header 48px, same padding/radius */
+.pill{min-height:52px;padding:.8rem 1.75rem;line-height:1.25;text-align:center;max-width:100%}
+.pill-small,.back-pill,.header-cv{min-height:48px;padding:.65rem 1.35rem;line-height:1.25}
+.pill,.back-pill{overflow-wrap:anywhere}
+.hero-actions{gap:.85rem}
+@media (max-width:48rem){
+  .hero-actions{flex-direction:column;align-items:stretch;max-width:22rem;margin-left:auto;margin-right:auto}
+  .hero-actions .pill{width:100%}
+  .cv-actions{margin-left:0;margin-right:0}
+  .page-cta-row .pill,.pg-case-link .pill{width:min(100%,22rem)}
+  .case-foot .pill-small{width:100%}
+}
+/* Lateral scroll root cause: single-column grids sized to widest child
+   (osot/qa table min-width:44rem) because grid items default min-width:auto.
+   Pin columns to minmax(0,1fr) and let items shrink; table scrolls in its wrap. */
+html,body{overflow-x:clip}
+.osot-body,.case-sections,.cv-body,.flow-steps,.checks,.pg-log{grid-template-columns:minmax(0,1fr)}
+.osot-body>*,.case-sections>*,.cv-body>*,.flow-step>*,.job>*,.case-section>*,
+.how-block>*,.pg-grid>*,.contact-grid>*,.case-grid>*,.stack-grid>*,.cap-grid>*,
+.more-grid>*,.osot-cards>*,.osot-guarantees>*,.more-cases li,.stats>*{min-width:0}
+.osot-table-wrap{max-width:100%}
+.flow-actors li,.tags li{max-width:100%;overflow-wrap:break-word}
+img,svg,video{max-width:100%}
+h1,h2,h3,p,li{overflow-wrap:break-word}
+@media (max-width:48rem){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.25rem}
+  .hero-inner{padding-bottom:3rem}
+  .stat-glass{width:3.5rem;height:3.5rem;right:-.75rem;top:-.75rem}
+  .flow{padding:1.15rem}
+  .flow-step{grid-template-columns:2.6rem minmax(0,1fr)}
+  .case-section{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr)}
+}
