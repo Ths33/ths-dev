@@ -77,14 +77,14 @@ const ogAlt = lang === "pt"
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7eae1" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131613" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#d6d2c8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171a21" />
     <script type="application/ld+json" set:html={personJson} />
   </head>
   <body>
     <a class="skip" href="#main">{skipLabel}</a>
     <header class="site-header">
-      <a class="brand" href={`${p}/`}>{t.name}<span class="brand-role">{t.jobTitle}</span></a>
+      <a class="brand" href={`${p}/`}><span><span class="brand-name">{t.name}</span><span class="brand-role">{t.jobTitle} · São Paulo / Remote</span></span></a>
       <nav aria-label={navLabel}>
         <a href={`${p}/#cases`}>{t.nav.cases}</a>
         <a href={`${p}/#stack`}>{t.nav.stack}</a>
