@@ -78,6 +78,9 @@ const head = {
           <div>
             <h3>{j.role} <span class="job-org">· {j.org}</span></h3>
             <p>{j.text}</p>
+            <ul class="job-bullets">
+              {j.bullets.map((b) => <li>{b}</li>)}
+            </ul>
           </div>
         </li>
       ))}

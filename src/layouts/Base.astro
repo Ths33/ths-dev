@@ -223,6 +223,7 @@ const navItems = [
   { href: `${p}/stack/`, label: t.nav.stack },
   { href: `${p}/contact/`, label: t.nav.contact },
 ];
+const mobileNavItems = [{ href: `${p}/`, label: lang === "pt" ? "Início" : "Home" }, ...navItems];
 const isActive = (href: string) => selfPath === href || (href === `${p}/cases/` && selfPath.startsWith(`${p}/cases/`));
 const ogAlt = lang === "pt"
   ? "Tales Henrique — Forward Deployed Engineer. Dados + IA em produção."
@@ -293,39 +294,37 @@ const ogAlt = lang === "pt"
           <span class="menu-btn-lines" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
-      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-        <div class="mobile-menu-scroll">
-          <nav aria-label={navLabel}>
-            {navItems.map((item) => (
-              <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}><span>{item.label}</span><span class="chev" aria-hidden="true">›</span></a>
-            ))}
-          </nav>
+    </header>
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <div class="mobile-menu-scroll">
+        <nav aria-label={navLabel}>
+          {mobileNavItems.map((item) => (
+            <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}><span>{item.label}</span><span class="chev" aria-hidden="true">›</span></a>
+          ))}
+        </nav>
+      </div>
+      <div class="mobile-menu-footer">
+        <div class="mobile-lang" role="group" aria-label={lang === "pt" ? "Idioma" : "Language"}>
+          {lang === "en" ? (
+            <span class="mobile-flag is-current" aria-current="true" role="img" aria-label="English (current language)" set:html={flagUs} />
+          ) : (
+            <a class="mobile-flag" href={enPath} hreflang="en" lang="en" aria-label="Ver em inglês (English)" set:html={flagUs} />
+          )}
+          {lang === "pt" ? (
+            <span class="mobile-flag is-current" aria-current="true" role="img" aria-label="Português (idioma atual)" set:html={flagBr} />
+          ) : (
+            <a class="mobile-flag" href={ptPath} hreflang="pt-BR" lang="pt-BR" aria-label="View in Portuguese (Português)" set:html={flagBr} />
+          )}
         </div>
-        <div class="mobile-menu-footer">
-          <div class="mobile-lang">
-            <p>{lang === "pt" ? "Idioma" : "Language"}</p>
-            <div class="mobile-lang-options">
-              {lang === "en" ? (
-                <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagUs} /> English</span>
-              ) : (
-                <a class="mobile-lang-option" href={enPath} hreflang="en" lang="en"><span class="flag" set:html={flagUs} /> English</a>
-              )}
-              {lang === "pt" ? (
-                <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagBr} /> Português</span>
-              ) : (
-                <a class="mobile-lang-option" href={ptPath} hreflang="pt-BR" lang="pt-BR"><span class="flag" set:html={flagBr} /> Português</a>
-              )}
-            </div>
-          </div>
-          <a class="mobile-menu-cta" href={`${p}/cv/`}>{lang === "pt" ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
-          <div class="mobile-menu-socials">
-            <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>
-            <a href={GITHUB_URL} rel="me noopener">GitHub</a>
-          </div>
+        <a class="mobile-menu-cta" href={`${p}/cv/`}>{lang === "pt" ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
+        <div class="mobile-menu-socials">
+          <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>
+          <a href={GITHUB_URL} rel="me noopener">GitHub</a>
         </div>
       </div>
-      <noscript><style>@media (max-width:56rem){.menu-btn{display:none !important}.mobile-menu{display:flex !important;position:static;opacity:1;visibility:visible;transform:none}}</style></noscript>
-    </header>
+    </div>
+    <noscript><style>@media (max-width:56rem){.site-header{position:static;background:var(--night)}.menu-btn{display:none !important}.mobile-menu{display:flex !important;position:static;opacity:1;visibility:visible;transform:none}}</style></noscript>
+
     <main id="main">
       <slot />
     </main>
@@ -335,8 +334,43 @@ const ogAlt = lang === "pt"
     </footer>
     <script>
       const header = document.querySelector<HTMLElement>("[data-header]");
-      const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 24);
-      onScroll();
+      // Header: absolute over the hero at the top. Past the hero it becomes a
+      // fixed bar that slides in with a short delay; scrolling down hides it,
+      // scrolling up brings it back. Menu open pins it visible.
+      let lastY = window.scrollY;
+      let revealTimer: number | undefined;
+      let ticking = false;
+      const menuIsOpen = () => document.body.classList.contains("menu-open");
+      const updateHeader = () => {
+        ticking = false;
+        if (!header) return;
+        const y = window.scrollY;
+        const threshold = Math.max(420, window.innerHeight * 0.65);
+        if (menuIsOpen()) {
+          window.clearTimeout(revealTimer);
+          header.classList.add("is-fixed", "is-visible");
+        } else if (y <= threshold) {
+          window.clearTimeout(revealTimer);
+          header.classList.remove("is-fixed", "is-visible", "scrolled");
+        } else {
+          header.classList.add("is-fixed", "scrolled");
+          const goingDown = y > lastY + 4;
+          const goingUp = y < lastY - 4;
+          if (goingUp) {
+            window.clearTimeout(revealTimer);
+            header.classList.add("is-visible");
+          } else if (goingDown && !header.classList.contains("is-visible")) {
+            // delayed reveal after crossing into fixed territory
+            window.clearTimeout(revealTimer);
+            revealTimer = window.setTimeout(() => header.classList.add("is-visible"), 450);
+          } else if (goingDown && y - lastY > 60) {
+            header.classList.remove("is-visible");
+          }
+        }
+        lastY = y;
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateHeader); } };
+      updateHeader();
       window.addEventListener("scroll", onScroll, { passive: true });
       const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
       const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
@@ -346,6 +380,7 @@ const ogAlt = lang === "pt"
           btn.setAttribute("aria-expanded", String(open));
           btn.setAttribute("aria-label", open ? (btn.dataset.labelClose ?? "") : (btn.dataset.labelOpen ?? ""));
           document.body.classList.toggle("menu-open", open);
+          if (open) header?.classList.add("is-fixed", "is-visible"); else updateHeader();
           if (open) {
             menu.hidden = false;
             requestAnimationFrame(() => { menu.classList.add("open"); focusables()[0]?.focus(); });

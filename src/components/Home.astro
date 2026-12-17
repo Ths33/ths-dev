@@ -81,7 +81,7 @@ const howBlocks = pt
   ))}
 </section>
 
-<section id="cases" class="section">
+<section class="section">
   <h2 class="section-title">{t.casesTitle}</h2>
   <p class="section-intro">{t.casesIntro}</p>
   <div class="case-grid">
@@ -143,16 +143,22 @@ const howBlocks = pt
   ))}
 </section>
 
-<section id="what" class="section">
+<section class="section">
   <h2 class="section-title">{t.competenciesTitle}</h2>
-  <div class="cap-grid">
+  <div class="cap-grid" data-deck role="region" aria-roledescription="carousel" aria-label={t.competenciesTitle}>
     {t.competencies.map((c, i) => (
-      <article class={`cap-card tone-${tones[i % tones.length]}`}>
+      <article class={`cap-card tone-${tones[i % tones.length]}`} data-deck-card>
         <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
         <h3>{c.name}</h3>
         <p>{c.text}</p>
       </article>
     ))}
+  </div>
+  <div class="deck-controls" data-deck-controls hidden>
+    <button type="button" class="deck-btn" data-deck-prev aria-label={pt ? "Card anterior" : "Previous card"}>←</button>
+    <div class="deck-dots" data-deck-dots aria-hidden="true"></div>
+    <span class="deck-counter" data-deck-counter aria-live="polite"></span>
+    <button type="button" class="deck-btn" data-deck-next aria-label={pt ? "Próximo card" : "Next card"}>→</button>
   </div>
   <div class="pg-banner tone-cream">
     <div>
@@ -163,7 +169,7 @@ const howBlocks = pt
   </div>
 </section>
 
-<section id="experience" class="section">
+<section class="section">
   <h2 class="section-title">{t.experienceTitle}</h2>
   <ol class="jobs">
     {t.jobs.map((j) => (
@@ -179,7 +185,7 @@ const howBlocks = pt
   <p class="page-cta-row"><a class="pill pill-dark" href={`${p}/experience/`}>{pt ? "Trajetória completa" : "Full trajectory"} →</a></p>
 </section>
 
-<section id="stack" class="section">
+<section class="section">
   <h2 class="section-title">{t.stackTitle}</h2>
   <p class="section-intro">{t.stackIntro}</p>
   <div class="stack-grid">
@@ -195,7 +201,7 @@ const howBlocks = pt
   <p class="page-cta-row"><a class="pill pill-dark" href={`${p}/stack/`}>{pt ? "Tecnologias e competências" : "Stack and competencies"} →</a></p>
 </section>
 
-<section id="more" class="section">
+<section class="section">
   <h2 class="section-title">{t.moreTitle}</h2>
   <div class="more-grid">
     {t.moreWork.map((w, i) => (
@@ -208,7 +214,7 @@ const howBlocks = pt
   </div>
 </section>
 
-<section id="contact" class="cta">
+<section class="cta">
   <div class="cta-inner">
     <h2>{pt ? "Vamos construir o próximo sistema?" : "Let's build the next system"}</h2>
     <p>{t.contactText}</p>
@@ -220,3 +226,99 @@ const howBlocks = pt
     <p class="cta-handles"><a href={`${p}/contact/`}>{t.nav.contact} →</a> · linkedin.com/in/taleshenriquesilva · github.com/Ths33</p>
   </div>
 </section>
+
+<script>
+  const deck = document.querySelector<HTMLElement>("[data-deck]");
+  const controls = document.querySelector<HTMLElement>("[data-deck-controls]");
+  const mq = window.matchMedia("(max-width: 56rem)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (deck && controls) {
+    const cards = Array.from(deck.querySelectorAll<HTMLElement>("[data-deck-card]"));
+    const dotsWrap = controls.querySelector<HTMLElement>("[data-deck-dots]");
+    const counter = controls.querySelector<HTMLElement>("[data-deck-counter]");
+    let order = cards.map((_, i) => i);
+    let enabled = false;
+    const dots = cards.map(() => { const d = document.createElement("span"); dotsWrap?.appendChild(d); return d; });
+    const render = () => {
+      order.forEach((cardIdx, pos) => {
+        const card = cards[cardIdx];
+        card.style.zIndex = String(cards.length - pos);
+        card.style.transform = pos === 0 ? "" : `translateY(${pos * 14}px) scale(${1 - pos * 0.04})`;
+        card.style.opacity = pos > 2 ? "0" : "1";
+        card.style.pointerEvents = pos === 0 ? "auto" : "none";
+        card.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+      });
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === order[0]));
+      if (counter) counter.textContent = `${order[0] + 1} / ${cards.length}`;
+    };
+    const cycle = (dir: 1 | -1) => {
+      const top = cards[order[0]];
+      top.style.transition = "transform .22s ease, opacity .22s ease";
+      top.style.transform = `translateX(${dir * -110}%) rotate(${dir * -6}deg)`;
+      top.style.opacity = "0";
+      window.setTimeout(() => {
+        top.style.transition = "";
+        order = dir === 1 ? [...order.slice(1), order[0]] : [order[order.length - 1], ...order.slice(0, -1)];
+        render();
+      }, 220);
+    };
+    const measure = () => {
+      if (!enabled) return;
+      deck.style.height = `${Math.max(...cards.map((c) => c.scrollHeight)) + 32}px`;
+    };
+    const setEnabled = () => {
+      enabled = mq.matches && !reduced.matches;
+      deck.classList.toggle("deck-on", enabled);
+      controls.hidden = !enabled;
+      if (enabled) { render(); measure(); }
+      else {
+        deck.style.height = "";
+        cards.forEach((c) => { c.style.cssText = ""; c.removeAttribute("aria-hidden"); });
+      }
+    };
+    controls.querySelector("[data-deck-next]")?.addEventListener("click", () => cycle(1));
+    controls.querySelector("[data-deck-prev]")?.addEventListener("click", () => cycle(-1));
+    deck.addEventListener("keydown", (e) => {
+      if (!enabled) return;
+      if (e.key === "ArrowRight") cycle(1);
+      if (e.key === "ArrowLeft") cycle(-1);
+    });
+    deck.tabIndex = 0;
+    // drag / swipe on the top card; vertical scroll stays with the page
+    let startX = 0, startY = 0, dx = 0, dragging = false, horizontal = false;
+    deck.addEventListener("pointerdown", (e) => {
+      if (!enabled) return;
+      const top = cards[order[0]];
+      if (!(e.target instanceof Element) || !top.contains(e.target)) return;
+      startX = e.clientX; startY = e.clientY; dx = 0; dragging = true; horizontal = false;
+    });
+    deck.addEventListener("pointermove", (e) => {
+      if (!dragging || !enabled) return;
+      const mx = e.clientX - startX, my = e.clientY - startY;
+      if (!horizontal) {
+        if (Math.abs(my) > 10 && Math.abs(my) >= Math.abs(mx)) { dragging = false; return; }
+        if (Math.abs(mx) > 10) { horizontal = true; deck.setPointerCapture(e.pointerId); }
+        else return;
+      }
+      dx = mx;
+      const top = cards[order[0]];
+      top.style.transition = "none";
+      top.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      const top = cards[order[0]];
+      top.style.transition = "";
+      if (horizontal && Math.abs(dx) > 70) cycle(dx < 0 ? 1 : -1);
+      else render();
+      dx = 0; horizontal = false;
+    };
+    deck.addEventListener("pointerup", endDrag);
+    deck.addEventListener("pointercancel", endDrag);
+    mq.addEventListener("change", setEnabled);
+    reduced.addEventListener("change", setEnabled);
+    window.addEventListener("resize", measure);
+    setEnabled();
+  }
+</script>
