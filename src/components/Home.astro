@@ -9,11 +9,11 @@ const pt = lang === "pt";
 
 const stickers = pt
   ? [
-      { label: "MCP", cls: "st-1" },
+      { label: "13 anos · Tech Lead", cls: "st-1" },
       { label: "dias → minutos", cls: "st-2" },
     ]
   : [
-      { label: "MCP", cls: "st-1" },
+      { label: "13 yrs · Tech Lead", cls: "st-1" },
       { label: "days → minutes", cls: "st-2" },
     ];
 
@@ -30,8 +30,8 @@ const howBlocks = pt
       },
       {
         title: "Agentes com guardrails, não com fé",
-        text: "LLM em produção precisa de fronteira: tokens com escopo, aprovação humana onde importa, sandbox e dado que nunca é inventado. O sistema prefere deixar pendente a chutar.",
-        checks: ["OAuth 2.1 e tokens com escopo nos MCPs", "Aprovação humana em ação sensível", "Pendente visível em vez de vínculo inventado"],
+        text: "LLM em produção precisa de fronteira: proveniência, confirmação humana, tokens com escopo e dado que nunca é inventado. O sistema prefere deixar pendente a chutar — e o agente nunca fecha o que ele mesmo estruturou.",
+        checks: ["Proveniência em todo fato; menção a confirmar, não verdade", "Só pessoa fecha; conflito bloqueia", "OAuth 2.1, escopos e provisionamento idempotente"],
         visual: "guard",
       },
     ]
@@ -44,8 +44,8 @@ const howBlocks = pt
       },
       {
         title: "Agents with guardrails, not faith",
-        text: "LLMs in production need boundaries: scoped tokens, human approval where it matters, sandboxes, and data that is never invented. The system would rather stay pending than guess.",
-        checks: ["OAuth 2.1 and scoped tokens on MCP servers", "Human approval on sensitive actions", "Visible pending instead of an invented link"],
+        text: "LLMs in production need boundaries: provenance, human confirmation, scoped tokens, and data that is never invented. The system would rather stay pending than guess — and the agent never closes what it structured.",
+        checks: ["Provenance on every fact; a mention to confirm, not truth", "Only a person closes; conflicts block", "OAuth 2.1, scopes and idempotent provisioning"],
         visual: "guard",
       },
     ];
@@ -55,7 +55,7 @@ const howBlocks = pt
   <div class="hero-inner">
     <p class="hero-hello">
       <span class="hello-dot" aria-hidden="true"></span>
-      {pt ? "Oi, eu sou o Tales — São Paulo, remoto" : "Hi, I'm Tales — São Paulo, remote"}
+      {pt ? "Tales Henrique · Forward Deployed Engineer — São Paulo, remoto" : "Tales Henrique · Forward Deployed Engineer — São Paulo, remote"}
     </p>
     <div class="hero-title-wrap">
       <h1 class="hero-title">
@@ -71,6 +71,7 @@ const howBlocks = pt
     </div>
     <p class="hero-lead">{t.hero.headline}</p>
     <p class="hero-sub">{t.hero.lead}</p>
+    <p class="hero-langs">{pt ? "Português nativo · Inglês C1 Advanced (EF SET 69/100) · Espanhol de trabalho · Remoto Brasil / Canadá / EUA" : "Portuguese native · English C1 Advanced (EF SET 69/100) · Spanish working knowledge · Remote Brazil / Canada / US"}</p>
     <div class="hero-actions">
       <a class="pill pill-light" href="#cases">{t.hero.cta} ↓</a>
       <a class="pill pill-ghost" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
@@ -88,14 +89,22 @@ const howBlocks = pt
   ))}
 </section>
 
-<section id="what" class="section">
-  <h2 class="section-title">{t.competenciesTitle}</h2>
-  <div class="cap-grid">
-    {t.competencies.map((c, i) => (
-      <article class={`cap-card tone-${tones[i]}`}>
-        <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-        <h3>{c.name}</h3>
-        <p>{c.text}</p>
+<section id="cases" class="section">
+  <h2 class="section-title">{t.casesTitle}</h2>
+  <p class="section-intro">{t.casesIntro}</p>
+  <div class="case-grid">
+    {t.cases.map((c, i) => (
+      <article class={`case-card tone-${tones[i]}`}>
+        <div class="case-head">
+          <p class="case-domain">{c.kicker}</p>
+          <p class="case-metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></p>
+        </div>
+        <h3><a href={`${p}/cases/${c.slug}/`}>{c.title}</a></h3>
+        <p class="case-summary">{c.summary}</p>
+        <div class="case-foot">
+          <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
+          <a class="pill pill-small" href={`${p}/cases/${c.slug}/`}>{t.readCase} →</a>
+        </div>
       </article>
     ))}
   </div>
@@ -141,37 +150,14 @@ const howBlocks = pt
   ))}
 </section>
 
-<section id="cases" class="section">
-  <h2 class="section-title">{t.casesTitle}</h2>
-  <p class="section-intro">{t.casesIntro}</p>
-  <div class="case-grid">
-    {t.cases.map((c, i) => (
-      <article class={`case-card tone-${tones[i]}`}>
-        <div class="case-head">
-          <p class="case-domain">{c.kicker}</p>
-          <p class="case-metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></p>
-        </div>
-        <h3><a href={`${p}/cases/${c.slug}/`}>{c.title}</a></h3>
-        <p class="case-summary">{c.summary}</p>
-        <div class="case-foot">
-          <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
-          <a class="pill pill-small" href={`${p}/cases/${c.slug}/`}>{t.readCase} →</a>
-        </div>
-      </article>
-    ))}
-  </div>
-</section>
-
-<section id="stack" class="section">
-  <h2 class="section-title">{t.stackTitle}</h2>
-  <p class="section-intro">{t.stackIntro}</p>
-  <div class="stack-grid">
-    {t.stack.map((g) => (
-      <article class="stack-card">
-        <h3>{g.name}</h3>
-        <ul>
-          {g.items.map((item, j) => <li class={j === 0 ? "core" : ""}>{item}</li>)}
-        </ul>
+<section id="what" class="section">
+  <h2 class="section-title">{t.competenciesTitle}</h2>
+  <div class="cap-grid">
+    {t.competencies.map((c, i) => (
+      <article class={`cap-card tone-${tones[i]}`}>
+        <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        <h3>{c.name}</h3>
+        <p>{c.text}</p>
       </article>
     ))}
   </div>
@@ -190,6 +176,21 @@ const howBlocks = pt
       </li>
     ))}
   </ol>
+</section>
+
+<section id="stack" class="section">
+  <h2 class="section-title">{t.stackTitle}</h2>
+  <p class="section-intro">{t.stackIntro}</p>
+  <div class="stack-grid">
+    {t.stack.map((g) => (
+      <article class="stack-card">
+        <h3>{g.name}</h3>
+        <ul>
+          {g.items.map((item, j) => <li class={j === 0 ? "core" : ""}>{item}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
 </section>
 
 <section id="more" class="section">

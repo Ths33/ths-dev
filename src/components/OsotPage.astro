@@ -1,0 +1,364 @@
+---
+import { copy, prefix, type Lang, type CaseStudy } from "../content/site";
+
+interface Props { lang: Lang; study: CaseStudy; }
+const { lang, study } = Astro.props;
+const t = copy[lang];
+const p = prefix(lang);
+const pt = lang === "pt";
+const others = t.cases.filter((c) => c.slug !== study.slug).slice(0, 3);
+const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
+
+const L = pt ? {
+  back: "Todos os cases",
+  guarantees: [
+    { v: "0", l: "fatos inventados, saída de IA entra como menção a confirmar" },
+    { v: "1", l: "registro de operações para UI, jobs e agentes, uma superfície auditada" },
+    { v: "Dias → minutos", l: "onboarding validado, com pessoa fechando, nunca o assistente" },
+  ],
+  introTitle: "O problema, em linguagem de recrutador",
+  intro: [
+    "Uma agência de marketing roda sobre dado de cliente: telefone, domínio, serviços vendidos, acessos, histórico. Esse dado vivia em calls, planilhas e ferramentas separadas, e cada automação nova copiava um pedaço para outro lugar. Onboarding levava dias, e nenhum assistente de IA tinha uma fonte confiável para ler.",
+    "A resposta óbvia de 2026 seria plugar um LLM direto no banco. A resposta certa foi o contrário: construir a plataforma canônica primeiro, com proveniência e confirmação humana, e só então deixar agentes trabalharem sobre ela, sem poder inventar fato, sem poder fechar o que estruturaram, e com toda escrita atribuída a uma pessoa.",
+  ],
+  archTitle: "Arquitetura: todo mundo escreve pela mesma porta",
+  archText: "Pessoas na interface, assistentes de IA via MCP, bots e jobs do servidor não têm caminhos separados para o dado. Todos chamam operações de um único registro: contrato tipado, checagem de escopo, handler, Postgres. É isso que torna a plataforma auditável, não existe escrita por fora.",
+  actors: ["Pessoas na UI", "Assistentes de IA (MCP)", "Bots / contas de serviço", "Jobs do servidor"],
+  archSteps: [
+    { h: "Registro de operações", b: "Cada ação é uma operação nomeada com contrato Zod: entrada validada, escopo exigido, nome de ferramenta MCP derivado do mesmo contrato. REST e MCP expõem as mesmas operações." },
+    { h: "Handlers + políticas", b: "Regras de domínio e políticas (quem pode confirmar, o que bloqueia, o que é mascarado) vivem num núcleo só, testado, não espalhadas por cada front." },
+    { h: "Postgres: log + projeções", b: "O log append-only guarda fatos e histórico com proveniência; projeções derivam a visão atual. Processo de cada frente fica nas tabelas dela, nunca como cópia de fato." },
+  ],
+  tableTitle: "Fato, processo e conhecimento, três coisas, três lugares",
+  tableHead: ["", "Fato → log do OSOT", "Processo → tabelas da frente", "Conhecimento → SOPs"],
+  tableRows: [
+    ["Pergunta", "O que é verdade sobre este cliente, e quem disse?", "Onde está o nosso trabalho para este cliente?", "Como a empresa faz isso?"],
+    ["Exemplos", "Telefone, domínio, hospedagem, serviços vendidos, acesso concedido", "Etapa da jornada, site provisionado, execuções de tracking, entregas de alerta", "Procedimentos versionados em Markdown"],
+    ["Regra", "Nunca guardar status de pipeline como fato", "Nunca manter uma segunda cópia de um fato", "Nunca misturar SOP com dado de cliente"],
+  ],
+  factTitle: "Ciclo de vida de um fato",
+  factText: "Nada entra como verdade. Informação nova, venha de call, e-mail, venda ou assistente, entra como menção a confirmar, com fonte e autor. Só confirmação humana promove a fato atual; contestação devolve para resolução, e conflito aberto bloqueia o fechamento do onboarding.",
+  factSteps: [
+    { h: "Fonte", b: "Call, e-mail, venda, CRM, formulário, ou a estruturação feita pelo assistente da pessoa." },
+    { h: "Menção a confirmar", b: "log.entry.add registra o valor proposto com proveniência: quem disse, de onde veio, quando." },
+    { h: "Confirmar ou contestar", b: "topic.confirm promove; topic.dispute marca conflito. Quatro olhos onde importa: quem propõe não é quem valida." },
+    { h: "Fato atual + histórico", b: "client.view.now lê o estado confirmado; o log inteiro permanece auditável, nada é sobrescrito." },
+  ],
+  onboardTitle: "Onboarding: da venda ao cliente ativo",
+  onboardText: "O fluxo que antes levava dias de vai-e-vem manual. Repare onde a IA está, e onde ela não pode estar: ela estrutura, a pessoa valida e fecha. As etapas da jornada só avançam quando entradas reais pousam no log, não quando alguém arrasta um card.",
+  onboardSteps: [
+    { h: "Venda registrada", b: "onboarding.sale.record cria o cliente pendente de call; dados de cartão são removidos, serviços e cobrança ficam a confirmar para o financeiro." },
+    { h: "Call de onboarding", b: "A transcrição é anexada ao caso. A call é processo; todo valor que importa vai para o log." },
+    { h: "Assistente estrutura", b: "O assistente de IA da própria pessoa lê a transcrição via MCP e posta resumo + menções. Sem LLM no servidor: a inteligência é do assistente, a governança é da plataforma." },
+    { h: "Pessoa valida", b: "Confirma ou contesta cada tópico com evidência. Conflito no OSOT sempre bloqueia." },
+    { h: "Valida e fecha", b: "onboarding.case.complete é operação de pessoa. O assistente nunca fecha o próprio trabalho." },
+    { h: "Cliente ativo", b: "Frentes destravam, o time é alertado no chat e, se o site já existe, o snapshot de fatos confirmados é atualizado no repo." },
+  ],
+  provTitle: "Provisionamento e publicação de site: Git → Cloudflare",
+  provText: "Site de cliente novo não é um projeto manual de setup: é uma operação. Um comando no chat do time ou via MCP dispara um worker retomável que cria o repositório a partir de template, conecta a Cloudflare e deixa o pipeline de publicação pronto. Depois, publicar é push na main.",
+  provSteps: [
+    { h: "Comando", b: "webdev.site.provision (MCP/REST) ou /new-site no chat do time, com escopo de time web, gestor ou admin. A linha na fila é idempotente: pedir duas vezes não cria dois sites." },
+    { h: "Repositório", b: "Repo privado gerado do template Astro, marcado com o id do cliente, retry adota o mesmo repo em vez de criar outro. Repo nunca é apagado nem sobrescrito." },
+    { h: "Worker", b: "Worker placeholder na Cloudflare com endereço workers.dev; nunca toma o nome de outro projeto. Conflito de nome pede outro slug, não força." },
+    { h: "Arquivos + snapshot", b: "Configuração do Worker, dados mínimos do cliente e um snapshot .osot/ só com fatos confirmados, sem acesso, sem cobrança, sem dinheiro." },
+    { h: "Acesso do time", b: "Time de desenvolvimento ganha push no repo. Quem constrói entra pelo Git, não por credencial compartilhada." },
+    { h: "Builds conectados", b: "Workers Builds ligado na main, variáveis públicas vindas do OSOT e segredo de e-mail configurado. Primeiro deploy é página em breve, noindex." },
+    { h: "Publicar = push", b: "O conteúdo é construído localmente a partir dos fatos do repo, commitado e empurrado para a main; o build publica o site Astro no Worker, em preview ou domínio próprio." },
+  ],
+  provNote: "Modelo de falha: etapa concluída fica concluída e o retry continua de onde parou. Conexão faltando vira estado explícito com nova tentativa periódica; outros erros têm backoff e teto de tentativas. Nada de estado meio-criado silencioso.",
+  flowTitle: "Workflows: evento vira alerta, sem perder nem duplicar",
+  flowSteps: [
+    { h: "Evento de domínio", b: "Venda registrada, onboarding concluído, cancelamento, fatos do sistema, não cliques." },
+    { h: "Política", b: "Regras decidem quem é avisado, onde e com que texto. Enfileiramento transacional: o alerta nasce junto com a mudança, ou não nasce." },
+    { h: "Entrega", b: "Worker entrega com registro de tentativas; falha não some, fica visível e reprocessável." },
+    { h: "Chat do time", b: "Alerta chega onde o time já está, com link para o cliente, não numa caixa de entrada que ninguém abre." },
+  ],
+  secTitle: "Modelo de segurança do MCP",
+  secCards: [
+    { h: "OAuth 2.1 próprio", b: "Servidor de autorização próprio com PKCE e consentimento por pessoa. Escopos mínimos: osot:read para leitura, osot:log para escrita, e consulta paga exige escopo de escrita." },
+    { h: "Identidade sempre humana", b: "Assistente age como a pessoa que consentiu, ou conta de serviço confiável agindo por ela. Não existe identidade de IA solta escrevendo dado de cliente." },
+    { h: "Anti prompt-injection", b: "Conteúdo não confiável volta ao assistente dentro de um frame marcado com nonce, para instrução escondida em dado de cliente não virar comando." },
+    { h: "Papéis, quatro olhos, máscara", b: "Papéis por frente, validação por segunda pessoa onde importa e mascaramento financeiro: quem não precisa ver valor, não vê." },
+    { h: "Slots de acesso e ativos", b: "Acessos, ativos e pedidos do cliente são estruturas próprias com dono e estado, não texto solto em campo de observação." },
+    { h: "Proveniência total", b: "Toda escrita carrega autor, fonte e operação. Auditar quem disse o quê é uma consulta, não uma investigação." },
+  ],
+  integTitle: "Integrações e produtos pós-go-live",
+  integ: [
+    { h: "CRM somente leitura", b: "Conversas do GoHighLevel sincronizam para dentro, vinculadas ao cliente; o que não vincula cai numa caixa de entrada para resolução humana. A plataforma lê o CRM, não escreve nele." },
+    { h: "Tracking semanal", b: "Visibilidade de busca medida toda semana via SerpAPI, virando score por cliente na mesma base de fatos." },
+    { h: "QC de crawler", b: "Relatórios de crawl (Screaming Frog) viram insights acionáveis dentro da plataforma, não PDFs esquecidos." },
+    { h: "SSO e chat do time", b: "Login único Slack/Google, alertas e comandos no chat onde a operação já acontece." },
+  ],
+  stackTitle: "Stack e barra de qualidade",
+  stackText: "Fastify + Postgres 17 + front-ends React (Vite, TanStack, Mantine), contratos Zod de ponta a ponta, i18n en/pt-BR/es, E2E com Playwright. O desenvolvimento usa agentes especializados (arquitetura, backend, frontend, QA, revisão, segurança), mas a barra de pronto é humana: revisão e gate de segurança aprovam antes de mergear, o mesmo princípio da plataforma, aplicado ao próprio código.",
+  outcomeTitle: "Resultado",
+  outcomes: [
+    "Onboarding de cliente de dias para minutos, com validação humana, velocidade sem abrir mão de controle.",
+    "Agentes de IA trabalhando sobre dado de cliente sem poder inventá-lo, fechá-lo ou agir sem identidade.",
+    "Site novo provisionado por comando e publicado por push, lendo dos mesmos fatos confirmados que o resto da operação.",
+    "Uma plataforma interna multi-frente em produção diária, onboarding, tracking, crawler, dashboard, não uma demo.",
+  ],
+} : {
+  back: "All cases",
+  guarantees: [
+    { v: "0", l: "invented facts, AI output lands as a mention to confirm" },
+    { v: "1", l: "operations registry for UI, jobs and agents, one audited surface" },
+    { v: "Days → minutes", l: "validated onboarding, closed by a person, never the assistant" },
+  ],
+  introTitle: "The problem, in recruiter language",
+  intro: [
+    "A marketing agency runs on client data: phone, domain, services sold, access, history. That data lived in calls, spreadsheets and separate tools, and every new automation copied a piece of it somewhere else. Onboarding took days, and no AI assistant had a trusted source to read from.",
+    "The obvious 2026 answer would be plugging an LLM straight into the database. The right answer was the opposite: build the canonical platform first, with provenance and human confirmation, and only then let agents work on top of it, unable to invent facts, unable to close what they structured, with every write attributed to a person.",
+  ],
+  archTitle: "Architecture: everyone writes through the same door",
+  archText: "People in the UI, AI assistants over MCP, bots and server jobs do not get separate paths to the data. They all call operations from a single registry: typed contract, scope check, handler, Postgres. That is what makes the platform auditable, there is no write path around it.",
+  actors: ["People in the UI", "AI assistants (MCP)", "Bots / service accounts", "Server jobs"],
+  archSteps: [
+    { h: "Operations registry", b: "Every action is a named operation with a Zod contract: validated input, required scope, MCP tool name derived from the same contract. REST and MCP expose the same operations." },
+    { h: "Handlers + policies", b: "Domain rules and policies (who may confirm, what blocks, what gets masked) live in one tested core, not scattered across each front." },
+    { h: "Postgres: log + projections", b: "The append-only log holds facts and history with provenance; projections derive the current view. Each front's process stays in its own tables, never as a copy of a fact." },
+  ],
+  tableTitle: "Fact, process and knowledge, three things, three places",
+  tableHead: ["", "Fact → OSOT log", "Process → front's tables", "Knowledge → SOPs"],
+  tableRows: [
+    ["Question", "What is true about this client, and who said so?", "Where does our work for this client stand?", "How does the company do this?"],
+    ["Examples", "Phone, domain, hosting, services sold, access granted", "Journey stage, provisioned site, tracking runs, alert deliveries", "Versioned Markdown procedures"],
+    ["Rule", "Never store pipeline status as a fact", "Never keep a second copy of a fact", "Never mix SOPs with client data"],
+  ],
+  factTitle: "Lifecycle of a fact",
+  factText: "Nothing enters as truth. New information, from a call, email, sale or assistant, lands as a mention to confirm, with source and author. Only human confirmation promotes it to a current fact; disputing sends it back for resolution, and an open conflict blocks onboarding from closing.",
+  factSteps: [
+    { h: "Source", b: "Call, email, sale, CRM, form, or the structuring done by the person's own assistant." },
+    { h: "Mention to confirm", b: "log.entry.add records the proposed value with provenance: who said it, where it came from, when." },
+    { h: "Confirm or dispute", b: "topic.confirm promotes; topic.dispute flags a conflict. Four eyes where it matters: who proposes is not who validates." },
+    { h: "Current fact + history", b: "client.view.now reads the confirmed state; the full log stays auditable, nothing is overwritten." },
+  ],
+  onboardTitle: "Onboarding: from sale to active client",
+  onboardText: "The flow that used to take days of manual back-and-forth. Notice where the AI is, and where it cannot be: it structures, the person validates and closes. Journey stages move only when real log entries land, not when someone drags a card.",
+  onboardSteps: [
+    { h: "Sale recorded", b: "onboarding.sale.record creates the client pending the call; card numbers are stripped, services and billing stay to-confirm for finance." },
+    { h: "Onboarding call", b: "The transcript is attached to the case. The call is process; every value that matters goes to the log." },
+    { h: "Assistant structures", b: "The person's own AI assistant reads the transcript through MCP and posts summary + mentions. No LLM on the server: the intelligence is the assistant's, the governance is the platform's." },
+    { h: "Person validates", b: "Confirms or disputes each topic with evidence. A conflict in OSOT always blocks." },
+    { h: "Validate and close", b: "onboarding.case.complete is a person-only operation. The assistant never closes its own work." },
+    { h: "Client active", b: "Workstreams unlock, the team is alerted in chat, and if the site already exists its confirmed-facts snapshot is refreshed in the repo." },
+  ],
+  provTitle: "Site provisioning and publishing: Git → Cloudflare",
+  provText: "A new client site is not a manual setup project: it is an operation. One command in the team chat or over MCP starts a resume-safe worker that creates the repository from a template, wires Cloudflare and leaves the publishing pipeline ready. After that, publishing is a push to main.",
+  provSteps: [
+    { h: "Command", b: "webdev.site.provision (MCP/REST) or /new-site in the team chat, scoped to the web team, a manager or an admin. The queue row is idempotent: asking twice does not create two sites." },
+    { h: "Repository", b: "Private repo generated from the Astro template, marked with the client id, a retry adopts the same repo instead of creating another. Repos are never deleted or overwritten." },
+    { h: "Worker", b: "Placeholder Cloudflare Worker with a workers.dev address; it never takes over another project's name. A name conflict asks for another slug instead of forcing it." },
+    { h: "Files + snapshot", b: "Worker configuration, minimal client data and a .osot/ snapshot with confirmed facts only, no access, no billing, no money." },
+    { h: "Team access", b: "The development team gets push access to the repo. Builders come in through Git, not shared credentials." },
+    { h: "Builds wired", b: "Workers Builds connected on main, public variables from OSOT and the email secret configured. First deploy is a coming-soon page, noindex." },
+    { h: "Publish = push", b: "Content is built locally from the facts in the repo, committed and pushed to main; the build publishes the Astro site to the Worker, on preview or the custom domain." },
+  ],
+  provNote: "Failure model: finished steps stay finished and a retry continues where it stopped. A missing connection becomes an explicit state with periodic retry; other errors back off with an attempt ceiling. No silent half-created state.",
+  flowTitle: "Workflows: events become alerts, never lost or duplicated",
+  flowSteps: [
+    { h: "Domain event", b: "Sale recorded, onboarding completed, cancellation, system facts, not clicks." },
+    { h: "Policy", b: "Rules decide who is notified, where and with what wording. Transactional enqueue: the alert is born with the change, or not at all." },
+    { h: "Delivery", b: "A worker delivers with an attempt record; a failure does not vanish, it stays visible and reprocessable." },
+    { h: "Team chat", b: "The alert lands where the team already is, linked to the client, not in an inbox nobody opens." },
+  ],
+  secTitle: "MCP security model",
+  secCards: [
+    { h: "Own OAuth 2.1 server", b: "Authorization server with PKCE and per-person consent. Least-privilege scopes: osot:read to read, osot:log to write, and paid queries require the write scope." },
+    { h: "Always a human identity", b: "An assistant acts as the person who consented, or a trusted service account acting for them. There is no free-floating AI identity writing client data." },
+    { h: "Anti prompt-injection", b: "Untrusted content returns to the assistant inside a nonce-marked frame, so instructions hidden in client data cannot become commands." },
+    { h: "Roles, four eyes, masking", b: "Per-front roles, second-person validation where it matters, and finance masking: who does not need to see a value does not see it." },
+    { h: "Access, asset and request slots", b: "Client access, assets and requests are structured records with owner and state, not loose text in a notes field." },
+    { h: "Full provenance", b: "Every write carries author, source and operation. Auditing who said what is a query, not an investigation." },
+  ],
+  integTitle: "Integrations and post-live products",
+  integ: [
+    { h: "Read-only CRM sync", b: "GoHighLevel conversations sync in, linked to the client; anything unlinked lands in an inbox for human resolution. The platform reads the CRM, never writes to it." },
+    { h: "Weekly tracking", b: "Search visibility measured weekly via SerpAPI, becoming a per-client score on the same fact base." },
+    { h: "Crawler QC", b: "Crawl reports (Screaming Frog) become actionable insights inside the platform, not forgotten PDFs." },
+    { h: "SSO and team chat", b: "Slack/Google single sign-on, alerts and commands in the chat where operations already happen." },
+  ],
+  stackTitle: "Stack and quality bar",
+  stackText: "Fastify + Postgres 17 + React front ends (Vite, TanStack, Mantine), Zod contracts end to end, i18n en/pt-BR/es, Playwright E2E. Development uses specialized agents (architecture, backend, frontend, QA, review, security), but the done bar is human: reviewer and security gates approve before merge, the platform's own principle, applied to its codebase.",
+  outcomeTitle: "Outcome",
+  outcomes: [
+    "Client onboarding from days to minutes, with human validation, speed without giving up control.",
+    "AI agents working on client data without being able to invent it, close it, or act without an identity.",
+    "A new site provisioned by command and published by push, reading from the same confirmed facts as the rest of operations.",
+    "A multi-front internal platform in daily production, onboarding, tracking, crawler, dashboard, not a demo.",
+  ],
+};
+---
+
+<article class="case-page osot-page">
+  <header class="case-hero">
+    <div class="case-hero-inner">
+      <a class="back-pill" href={`${p}/#cases`}>← {L.back}</a>
+      <p class="case-domain case-domain-dark">{study.kicker}</p>
+      <h1>{study.title}</h1>
+      <p class="case-lead">{study.summary}</p>
+      <div class="osot-guarantees">
+        {L.guarantees.map((g) => (
+          <div class="osot-guarantee"><strong>{g.v}</strong><span>{g.l}</span></div>
+        ))}
+      </div>
+      <ul class="tags tags-dark">{study.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+  </header>
+
+  <div class="osot-body">
+    <section class="osot-section">
+      <h2>{L.introTitle}</h2>
+      {L.intro.map((para) => <p>{para}</p>)}
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.archTitle}</h2>
+      <p>{L.archText}</p>
+      <div class="flow" data-flow>
+        <ul class="flow-actors">{L.actors.map((a) => <li>{a}</li>)}</ul>
+        <ol class="flow-steps">
+          {L.archSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.tableTitle}</h2>
+      <div class="osot-table-wrap">
+        <table class="osot-table">
+          <thead><tr>{L.tableHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {L.tableRows.map((row) => (
+              <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td><td>{row[3]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.factTitle}</h2>
+      <p>{L.factText}</p>
+      <div class="flow" data-flow>
+        <ol class="flow-steps flow-steps-row">
+          {L.factSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.onboardTitle}</h2>
+      <p>{L.onboardText}</p>
+      <div class="flow" data-flow>
+        <ol class="flow-steps">
+          {L.onboardSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.provTitle}</h2>
+      <p>{L.provText}</p>
+      <div class="flow" data-flow>
+        <ol class="flow-steps">
+          {L.provSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <p class="osot-note">{L.provNote}</p>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.flowTitle}</h2>
+      <div class="flow" data-flow>
+        <ol class="flow-steps flow-steps-row">
+          {L.flowSteps.map((s, i) => (
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">{i + 1}</span><div><h3>{s.h}</h3><p>{s.b}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.secTitle}</h2>
+      <div class="osot-cards">
+        {L.secCards.map((c, i) => (
+          <article class={`osot-card tone-${tones[i % tones.length]}`}><h3>{c.h}</h3><p>{c.b}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.integTitle}</h2>
+      <div class="osot-cards osot-cards-2">
+        {L.integ.map((c, i) => (
+          <article class={`osot-card tone-${tones[(i + 2) % tones.length]}`}><h3>{c.h}</h3><p>{c.b}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.stackTitle}</h2>
+      <p>{L.stackText}</p>
+    </section>
+
+    <section class="osot-section osot-outcome">
+      <h2>{L.outcomeTitle}</h2>
+      <ul class="checks">
+        {L.outcomes.map((o) => <li>{o}</li>)}
+      </ul>
+    </section>
+  </div>
+
+  <nav class="more-cases" aria-label={t.casesTitle}>
+    <h2>{t.casesTitle}</h2>
+    <ul>
+      {others.map((c) => (
+        <li class={`more-case tone-${tones[t.cases.indexOf(c)]}`}>
+          <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
+          <span>{c.kicker} · {c.metric}</span>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</article>
+
+<script>
+  // Animated flows: reveal on scroll and cycle the active step.
+  // Static content is fully readable without JS; reduced motion disables cycling.
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const flows = document.querySelectorAll("[data-flow]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("inview");
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.15 });
+    flows.forEach((f) => io.observe(f));
+  } else {
+    flows.forEach((f) => f.classList.add("inview"));
+  }
+  if (!reduced) {
+    flows.forEach((flow) => {
+      const steps = flow.querySelectorAll(".flow-step");
+      if (steps.length < 2) return;
+      let i = 0;
+      setInterval(() => {
+        if (!flow.classList.contains("inview")) return;
+        steps.forEach((s, j) => s.classList.toggle("active", j === i));
+        i = (i + 1) % steps.length;
+      }, 1600);
+    });
+  }
+</script>

@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Tales Henrique — Forward Deployed Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="tales. — Tales Henrique, Forward Deployed Engineer">
   <rect width="1200" height="630" fill="#0C0B11"/>
-  <text x="600" y="92" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">tales<tspan fill="#ED0414">.</tspan></text>
-  <g transform="rotate(-8 330 185)"><rect x="262" y="162" width="136" height="46" rx="23" fill="#A599CC"/><text x="330" y="193" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0C0B11">MCP</text></g>
-  <g transform="rotate(6 880 265)"><rect x="742" y="242" width="276" height="46" rx="23" fill="#ED0414"/><text x="880" y="273" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">days → minutes</text></g>
-  <text x="600" y="285" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="138" font-weight="650" letter-spacing="-4" fill="#ffffff">Forward</text>
-  <text x="600" y="418" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="138" font-weight="650" letter-spacing="-4" fill="#EAE4F8">Deployed</text>
-  <text x="600" y="492" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="31" fill="#BDB5D6">Data + AI products in production</text>
-  <text x="600" y="542" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#8E86AD">Python · TypeScript · MCP · BigQuery · GCP — taleshenrique.dev</text>
+  <circle cx="1060" cy="70" r="180" fill="#282739"/>
+  <circle cx="1060" cy="70" r="110" fill="#3A3654"/>
+  <text x="90" y="150" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#ffffff">tales<tspan fill="#ED0414">.</tspan></text>
+  <g transform="rotate(-6 880 150)"><rect x="770" y="126" width="220" height="48" rx="24" fill="#A599CC"/><text x="880" y="158" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0C0B11">13 yrs · Tech Lead</text></g>
+  <text x="90" y="300" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="650" letter-spacing="-3" fill="#ffffff">Forward</text>
+  <text x="90" y="402" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="650" letter-spacing="-3" fill="#EAE4F8">Deployed</text>
+  <text x="90" y="478" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#D9D2EE">Tales Henrique — data + AI products in production</text>
+  <text x="90" y="532" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#8E86AD">Python · TypeScript · MCP · BigQuery · GCP — taleshenrique.dev</text>
+  <g transform="rotate(5 980 520)"><rect x="845" y="496" width="270" height="48" rx="24" fill="#ED0414"/><text x="980" y="528" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">days → minutes</text></g>
 </svg>
