@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { copy, prefix, SITE_URL, LINKEDIN_URL, type Lang } from "../content/site";
+import { copy, prefix, SITE_URL, LINKEDIN_URL, GITHUB_URL, type Lang } from "../content/site";
 
 interface Props {
   lang: Lang;
@@ -26,12 +26,15 @@ const person = {
   name: t.name,
   jobTitle: t.jobTitle,
   url: SITE_URL,
-  sameAs: [LINKEDIN_URL],
+  sameAs: [LINKEDIN_URL, GITHUB_URL],
   knowsAbout: [
     "Forward Deployed Engineering",
     "LLM agents",
     "Model Context Protocol",
+    "Python",
+    "FastAPI",
     "TypeScript",
+    "React",
     "Node.js",
     "PostgreSQL",
     "BigQuery",
@@ -67,6 +70,7 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
       <a class="brand" href={`${p}/`}>{t.name}</a>
       <nav aria-label="Main">
         <a href={`${p}/#cases`}>{t.nav.cases}</a>
+        <a href={`${p}/#stack`}>{t.nav.stack}</a>
         <a href={`${p}/#experience`}>{t.nav.experience}</a>
         <a href={`${p}/#contact`}>{t.nav.contact}</a>
         <a class="lang" href={otherPath} hreflang={lang === "pt" ? "en" : "pt-BR"} lang={lang === "pt" ? "en" : "pt-BR"}>{t.nav.switchLabel}</a>
@@ -77,6 +81,7 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
     </main>
     <footer class="site-footer">
       <p>{t.footer}</p>
+      <p class="footer-links"><a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a> · <a href={GITHUB_URL} rel="me noopener">GitHub</a></p>
     </footer>
   </body>
 </html>
