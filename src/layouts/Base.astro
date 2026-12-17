@@ -62,12 +62,14 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
     <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171410" />
     <script type="application/ld+json" set:html={personJson} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href={`${p}/`}>{t.name}</a>
+      <a class="brand" href={`${p}/`}>{t.name}<span class="brand-role">{t.jobTitle}</span></a>
       <nav aria-label="Main">
         <a href={`${p}/#cases`}>{t.nav.cases}</a>
         <a href={`${p}/#stack`}>{t.nav.stack}</a>

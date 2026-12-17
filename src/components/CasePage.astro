@@ -5,28 +5,41 @@ interface Props { lang: Lang; study: CaseStudy; }
 const { lang, study } = Astro.props;
 const t = copy[lang];
 const p = prefix(lang);
+const idx = t.cases.findIndex((c) => c.slug === study.slug);
 const others = t.cases.filter((c) => c.slug !== study.slug).slice(0, 3);
+const num = (i: number) => String(i + 1).padStart(2, "0");
+const entryLabel = lang === "pt" ? `Registro ${num(idx)} / ${num(t.cases.length - 1)}` : `Entry ${num(idx)} / ${num(t.cases.length - 1)}`;
 ---
 
 <article class="case-body">
-  <p class="eyebrow">{study.kicker}</p>
-  <h1>{study.title}</h1>
-  <p class="lead">{study.summary}</p>
-  <p class="case-metric case-metric-large"><strong>{study.metric}</strong><span>{study.metricLabel}</span></p>
-  <ul class="tags">{study.tags.map((tag) => <li>{tag}</li>)}</ul>
-  {study.sections.map((s) => (
-    <section>
-      <h2>{s.heading}</h2>
-      {s.body.map((para) => <p>{para}</p>)}
+  <header class="case-head">
+    <p class="log-label">{entryLabel} · {study.kicker}</p>
+    <h1>{study.title}</h1>
+    <p class="lead">{study.summary}</p>
+    <div class="case-ledger">
+      <p class="case-metric"><strong>{study.metric}</strong><span>{study.metricLabel}</span></p>
+      <ul class="tags">{study.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+  </header>
+  {study.sections.map((s, i) => (
+    <section class="case-section">
+      <h2><span class="index-no">{num(i)}</span> {s.heading}</h2>
+      <div class="case-prose">
+        {s.body.map((para) => <p>{para}</p>)}
+      </div>
     </section>
   ))}
   <a class="back" href={`${p}/#cases`}>← {t.backToCases}</a>
   <nav class="more-cases" aria-label={t.casesTitle}>
-    <h2>{t.casesTitle}</h2>
-    <ul>
+    <p class="chapter-no">{t.casesTitle}</p>
+    <ol>
       {others.map((c) => (
-        <li><a href={`${p}/cases/${c.slug}/`}>{c.title}</a></li>
+        <li>
+          <span class="index-no">{num(t.cases.indexOf(c))}</span>
+          <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
+          <span class="more-kicker">{c.kicker}</span>
+        </li>
       ))}
-    </ul>
+    </ol>
   </nav>
 </article>
