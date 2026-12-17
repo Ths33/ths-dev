@@ -7,148 +7,132 @@ const t = copy[lang];
 const p = prefix(lang);
 const pt = lang === "pt";
 
-const notes: [string, string][] = pt
+const facts: [string, string][] = pt
   ? [
-      ["Base", "São Paulo, Brasil — remoto (BR · CA · EUA)"],
-      ["Idiomas", "Português nativo · Inglês C1 · Espanhol de trabalho"],
+      ["Base", "São Paulo — remoto BR · CA · EUA"],
+      ["Idiomas", "PT nativo · EN C1 · ES de trabalho"],
       ["Núcleo", "Python/FastAPI · TypeScript/React · BigQuery · Postgres · GCP"],
-      ["Método", "Embutido no time, dono do resultado, não do ticket"],
     ]
   : [
-      ["Base", "São Paulo, Brazil — remote (BR · CA · US)"],
-      ["Languages", "Portuguese native · English C1 · Spanish working"],
-      ["Core stack", "Python/FastAPI · TypeScript/React · BigQuery · Postgres · GCP"],
-      ["Method", "Embedded with the team, owns the outcome, not the ticket"],
+      ["Base", "São Paulo — remote BR · CA · US"],
+      ["Languages", "PT native · EN C1 · ES working"],
+      ["Core", "Python/FastAPI · TypeScript/React · BigQuery · Postgres · GCP"],
     ];
-
-const steps = pt
-  ? [
-      "Dado de campanha → scorecard previsto vs. realizado",
-      "Pedido do agente → ferramenta MCP com escopo, sem eval",
-      "Registro do cliente → base canônica, uma fonte só",
-      "Item sem resolução → pendente, nunca inventado",
-    ]
-  : [
-      "Campaign data → planned vs. actual scorecard",
-      "Agent request → scoped MCP tool, no eval",
-      "Client record → canonical store, one source",
-      "Unresolved item → pending, never invented",
-    ];
-const guard = pt
-  ? "aprovação humana · proveniência · rollback"
-  : "human approval · provenance · rollback";
-const logLabel = pt ? "Caderno de campo — engenharia embarcada" : "Field log — deployed engineering";
-const logMeta = pt ? "São Paulo / remoto · PT · EN · ES" : "São Paulo / remote · PT · EN · ES";
-const notesTitle = pt ? "Notas de margem" : "Margin notes";
-const figLabel = pt ? "Fig. 1 — método de trabalho" : "Fig. 1 — working method";
-const num = (i: number) => String(i + 1).padStart(2, "0");
+const method = pt
+  ? ["Problema operacional", "Domínio + modelo de dados", "Sistema em produção", "Uso diário, com guardrails"]
+  : ["Operational problem", "Domain + data model", "Production system", "Daily use, with guardrails"];
+const tones = ["blue", "red", "ochre", "ink", "blue", "red"];
 ---
 
 <section class="hero">
-  <div class="hero-main">
-    <h1>{t.hero.headline}</h1>
-    <p class="lead">{t.hero.lead}</p>
-    <p class="entry-line"><strong>{logLabel}</strong><span>{logMeta}</span></p>
-    <div class="hero-actions">
-      <a class="button" href="#cases">{t.hero.cta} ↓</a>
-      <a class="button button-ghost" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
+  <div class="hero-field">
+    <div class="hero-copy">
+      <p class="hero-role">{t.jobTitle} — São Paulo / {pt ? "Remoto" : "Remote"}</p>
+      <h1>{t.hero.headline}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="hero-actions">
+        <a class="button button-ochre" href="#cases">{t.hero.cta} ↓</a>
+        <a class="button button-outline" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
+      </div>
     </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 560" role="presentation">
+        <path class="art-amoeba" d="M118 38 C 250 -18, 470 42, 492 178 C 512 302, 408 356, 318 408 C 228 460, 176 548, 84 516 C -8 484, 6 336, 34 238 C 58 154, 40 72, 118 38 Z" />
+        <circle class="art-sun" cx="392" cy="150" r="86" />
+        <path class="art-wave" d="M-10 452 C 90 392, 170 512, 270 452 C 370 392, 450 512, 540 440 L 540 570 L -10 570 Z" />
+        <rect class="art-pilotis" x="86" y="250" width="26" height="310" />
+        <rect class="art-pilotis" x="150" y="250" width="26" height="310" />
+        <rect class="art-pilotis" x="214" y="250" width="26" height="310" />
+      </svg>
+    </div>
+    <svg class="marquise" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L1440 0 L1440 28 C 1180 118, 960 6, 720 58 C 480 110, 240 8, 0 74 Z" />
+    </svg>
   </div>
-  <aside class="margin-notes" aria-label={notesTitle}>
-    <p class="margin-title">{notesTitle}</p>
-    <dl>
-      {notes.map(([k, v]) => (
-        <div class="note">
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
+  <div class="hero-under">
+    <dl class="facts">
+      {facts.map(([k, v]) => (
+        <div class="fact"><dt>{k}</dt><dd>{v}</dd></div>
       ))}
     </dl>
-    <figure class="schematic">
-      <figcaption>{figLabel}</figcaption>
-      <ol class="schematic-steps">
-        {steps.map((s, i) => (
-          <li><span class="step-no">{num(i)}</span><span>{s}</span></li>
-        ))}
-      </ol>
-      <p class="schematic-guard">↳ {guard}</p>
-    </figure>
-  </aside>
+    <ol class="method" aria-label={pt ? "Método de trabalho" : "Working method"}>
+      {method.map((s) => <li>{s}</li>)}
+    </ol>
+  </div>
 </section>
 
-<section class="ledger" aria-label={pt ? "Números" : "Numbers"}>
-  {t.metrics.map((m) => (
-    <div class="ledger-cell">
+<section class="tiles" aria-label={pt ? "Números" : "Numbers"}>
+  {t.metrics.map((m, i) => (
+    <div class={`tile tile-${tones[i]}`}>
       <strong>{m.value}</strong>
       <span>{m.label}</span>
     </div>
   ))}
 </section>
 
-<section id="what" class="chapter">
-  <header class="chapter-head">
-    <div class="chapter-title-row"><p class="chapter-no">§ 01</p><h2>{t.competenciesTitle}</h2></div>
-  </header>
-  <div class="competency-index">
+<section id="what" class="section">
+  <h2 class="section-title title-blue">{t.competenciesTitle}</h2>
+  <div class="competencies">
     {t.competencies.map((c, i) => (
-      <div class="competency">
-        <p class="index-no">{num(i)}</p>
-        <div>
-          <h3>{c.name}</h3>
-          <p>{c.text}</p>
-        </div>
+      <div class={`competency comp-${i % 3}`}>
+        <svg class="shape" viewBox="0 0 60 60" aria-hidden="true">
+          {i % 3 === 0 && <circle cx="30" cy="30" r="26" />}
+          {i % 3 === 1 && <path d="M4 56 A26 26 0 0 1 56 56 Z" />}
+          {i % 3 === 2 && <path d="M0 44 C 15 18, 30 70, 45 44 C 52 32, 58 38, 60 44 L60 60 L0 60 Z" />}
+        </svg>
+        <h3>{c.name}</h3>
+        <p>{c.text}</p>
       </div>
     ))}
   </div>
 </section>
 
-<section id="cases" class="chapter">
-  <header class="chapter-head">
-    <div class="chapter-title-row"><p class="chapter-no">§ 02</p><h2>{t.casesTitle}</h2></div>
-    <p class="chapter-intro">{t.casesIntro}</p>
-  </header>
-  <ol class="case-index">
+<section id="cases" class="section">
+  <h2 class="section-title title-red">{t.casesTitle}</h2>
+  <p class="section-intro">{t.casesIntro}</p>
+  <div class="cases">
     {t.cases.map((c, i) => (
-      <li class="case-row">
-        <p class="index-no case-no">{num(i)}</p>
-        <div class="case-main">
-          <p class="kicker">{c.kicker}</p>
-          <h3><a href={`${p}/cases/${c.slug}/`}>{c.title}</a></h3>
-          <p class="case-summary">{c.summary}</p>
-          <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
-        </div>
-        <div class="case-figure">
+      <article class={`case-block case-${tones[i]} ${i % 2 ? "case-shift" : ""}`}>
+        <div class="case-top">
+          <p class="case-domain">{c.kicker}</p>
           <p class="case-metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></p>
+        </div>
+        <h3><a href={`${p}/cases/${c.slug}/`}>{c.title}</a></h3>
+        <p class="case-summary">{c.summary}</p>
+        <div class="case-foot">
+          <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
           <a class="read" href={`${p}/cases/${c.slug}/`}>{t.readCase} →</a>
         </div>
-      </li>
+        <svg class="case-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 90 L0 58 C 260 6, 480 96, 720 48 C 960 0, 1180 88, 1440 34 L1440 90 Z" />
+        </svg>
+      </article>
     ))}
-  </ol>
+  </div>
 </section>
 
-<section id="stack" class="chapter">
-  <header class="chapter-head">
-    <div class="chapter-title-row"><p class="chapter-no">§ 03</p><h2>{t.stackTitle}</h2></div>
-    <p class="chapter-intro">{t.stackIntro}</p>
-  </header>
-  <div class="stack-index">
-    {t.stack.map((g) => (
-      <div class="stack-group">
+<section id="stack" class="section">
+  <h2 class="section-title title-ochre">{t.stackTitle}</h2>
+  <p class="section-intro">{t.stackIntro}</p>
+  <div class="stack-tiles">
+    {t.stack.map((g, i) => (
+      <div class={`stack-tile stack-${i % 4}`}>
+        <div class="tile-pattern" aria-hidden="true"></div>
         <h3>{g.name}</h3>
-        <ul>{g.items.map((item) => <li>{item}</li>)}</ul>
+        <ul>
+          {g.items.map((item, j) => <li class={j === 0 ? "core" : ""}>{item}</li>)}
+        </ul>
       </div>
     ))}
   </div>
 </section>
 
-<section id="experience" class="chapter">
-  <header class="chapter-head">
-    <div class="chapter-title-row"><p class="chapter-no">§ 04</p><h2>{t.experienceTitle}</h2></div>
-  </header>
-  <ol class="experience-ledger">
-    {t.jobs.map((j) => (
-      <li class="job">
-        <p class="job-period">{j.period}</p>
+<section id="experience" class="section">
+  <h2 class="section-title title-blue">{t.experienceTitle}</h2>
+  <ol class="pilotis">
+    {t.jobs.map((j, i) => (
+      <li class={`job ${i % 2 ? "job-alt" : ""}`}>
+        <p class={`job-period period-${tones[i % tones.length]}`}>{j.period}</p>
         <div class="job-main">
           <h3>{j.role} <span class="job-org">— {j.org}</span></h3>
           <p>{j.text}</p>
@@ -158,31 +142,27 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
   </ol>
 </section>
 
-<section id="more" class="chapter">
-  <header class="chapter-head">
-    <div class="chapter-title-row"><p class="chapter-no">§ 05</p><h2>{t.moreTitle}</h2></div>
-  </header>
-  <div class="more-index">
+<section id="more" class="section">
+  <h2 class="section-title title-red">{t.moreTitle}</h2>
+  <div class="more-grid">
     {t.moreWork.map((w, i) => (
-      <article class="more-row">
-        <p class="index-no">{num(i)}</p>
-        <div>
-          <h3>{w.title}</h3>
-          <p>{w.text}</p>
-          <ul class="tags">{w.tags.map((tag) => <li>{tag}</li>)}</ul>
-        </div>
+      <article class={`more-block more-${i % 4}`}>
+        <h3>{w.title}</h3>
+        <p>{w.text}</p>
+        <ul class="tags">{w.tags.map((tag) => <li>{tag}</li>)}</ul>
       </article>
     ))}
   </div>
 </section>
 
-<section id="contact" class="chapter contact">
-  <header class="chapter-head">
-    <div class="chapter-title-row"><p class="chapter-no">§ 06</p><h2>{t.contactTitle}</h2></div>
-  </header>
+<section id="contact" class="contact-field">
+  <svg class="contact-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 L1440 0 L1440 30 C 1150 96, 900 4, 650 52 C 400 100, 180 10, 0 66 Z" />
+  </svg>
+  <h2>{t.contactTitle}</h2>
   <p class="contact-lead">{t.contactText}</p>
-  <ul class="contact-ledger">
-    <li><a href={LINKEDIN_URL} rel="me noopener"><span class="contact-channel">{t.linkedinLabel}</span><span class="contact-handle">linkedin.com/in/taleshenriquesilva</span><span class="contact-arrow">↗</span></a></li>
-    <li><a href={GITHUB_URL} rel="me noopener"><span class="contact-channel">{t.githubLabel}</span><span class="contact-handle">github.com/Ths33</span><span class="contact-arrow">↗</span></a></li>
+  <ul class="contact-links">
+    <li><a href={LINKEDIN_URL} rel="me noopener"><span>{t.linkedinLabel}</span><small>linkedin.com/in/taleshenriquesilva</small><b>↗</b></a></li>
+    <li><a href={GITHUB_URL} rel="me noopener"><span>{t.githubLabel}</span><small>github.com/Ths33</small><b>↗</b></a></li>
   </ul>
 </section>

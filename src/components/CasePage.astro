@@ -7,39 +7,48 @@ const t = copy[lang];
 const p = prefix(lang);
 const idx = t.cases.findIndex((c) => c.slug === study.slug);
 const others = t.cases.filter((c) => c.slug !== study.slug).slice(0, 3);
-const num = (i: number) => String(i + 1).padStart(2, "0");
-const entryLabel = lang === "pt" ? `Registro ${num(idx)} / ${num(t.cases.length - 1)}` : `Entry ${num(idx)} / ${num(t.cases.length - 1)}`;
+const tones = ["blue", "red", "ochre", "ink", "blue", "red"];
+const tone = tones[idx] ?? "blue";
 ---
 
 <article class="case-body">
-  <header class="case-head">
+  <header class={`case-hero case-${tone}`}>
+    <p class="case-domain">{study.kicker}</p>
     <h1>{study.title}</h1>
     <p class="lead">{study.summary}</p>
-    <p class="entry-line"><strong>{entryLabel}</strong><span>{study.kicker}</span></p>
-    <div class="case-ledger">
+    <div class="case-hero-foot">
       <p class="case-metric"><strong>{study.metric}</strong><span>{study.metricLabel}</span></p>
       <ul class="tags">{study.tags.map((tag) => <li>{tag}</li>)}</ul>
     </div>
+    <svg class="case-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 90 L0 58 C 260 6, 480 96, 720 48 C 960 0, 1180 88, 1440 34 L1440 90 Z" />
+    </svg>
   </header>
-  {study.sections.map((s, i) => (
-    <section class="case-section">
-      <h2><span class="index-no">{num(i)}</span> {s.heading}</h2>
-      <div class="case-prose">
-        {s.body.map((para) => <p>{para}</p>)}
-      </div>
-    </section>
-  ))}
+  <div class="case-sections">
+    {study.sections.map((s, i) => (
+      <section class={`case-section sec-${i % 3}`}>
+        <svg class="shape" viewBox="0 0 60 60" aria-hidden="true">
+          {i % 3 === 0 && <circle cx="30" cy="30" r="26" />}
+          {i % 3 === 1 && <path d="M4 56 A26 26 0 0 1 56 56 Z" />}
+          {i % 3 === 2 && <path d="M0 44 C 15 18, 30 70, 45 44 C 52 32, 58 38, 60 44 L60 60 L0 60 Z" />}
+        </svg>
+        <div>
+          <h2>{s.heading}</h2>
+          {s.body.map((para) => <p>{para}</p>)}
+        </div>
+      </section>
+    ))}
+  </div>
   <a class="back" href={`${p}/#cases`}>← {t.backToCases}</a>
   <nav class="more-cases" aria-label={t.casesTitle}>
-    <p class="chapter-no">{t.casesTitle}</p>
-    <ol>
+    <h2>{t.casesTitle}</h2>
+    <ul>
       {others.map((c) => (
-        <li>
-          <span class="index-no">{num(t.cases.indexOf(c))}</span>
+        <li class={`more-case tone-${tones[t.cases.indexOf(c)]}`}>
           <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
-          <span class="more-kicker">{c.kicker}</span>
+          <span>{c.kicker}</span>
         </li>
       ))}
-    </ol>
+    </ul>
   </nav>
 </article>

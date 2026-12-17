@@ -1,29 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Tales Henrique — Forward Deployed Engineer">
-  <rect width="1200" height="630" fill="#e7eae1"/>
-  <!-- masthead double rule -->
-  <rect x="72" y="64" width="1056" height="5" fill="#171a15"/>
-  <rect x="72" y="76" width="1056" height="1.5" fill="#171a15"/>
-  <text x="72" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" fill="#48503f">Field log — deployed engineering · São Paulo / remote</text>
-  <text x="72" y="238" font-family="Charter, Georgia, serif" font-size="92" font-weight="700" fill="#171a15">Tales Henrique</text>
-  <text x="72" y="312" font-family="Charter, Georgia, serif" font-size="44" fill="#171a15">Forward Deployed Engineer</text>
-  <text x="72" y="372" font-family="Charter, Georgia, serif" font-size="32" font-style="italic" fill="#48503f">Data + AI products, built and operated where teams work.</text>
-  <!-- ledger strip -->
-  <rect x="72" y="448" width="1056" height="4" fill="#171a15"/>
-  <g font-family="Charter, Georgia, serif" fill="#171a15">
-    <text x="72" y="512" font-size="40" font-weight="700">13 years</text>
-    <text x="392" y="512" font-size="40" font-weight="700">2 MCP servers</text>
-    <text x="760" y="512" font-size="40" font-weight="700">116 tests</text>
-  </g>
-  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="21" fill="#48503f">
-    <text x="72" y="548">web engineering</text>
-    <text x="392" y="548">in production</text>
-    <text x="760" y="548">guarding financial math</text>
-  </g>
-  <g stroke="#b9c1ac" stroke-width="1.5">
-    <line x1="352" y1="464" x2="352" y2="556"/>
-    <line x1="720" y1="464" x2="720" y2="556"/>
-  </g>
-  <rect x="72" y="576" width="1056" height="1.5" fill="#171a15"/>
-  <text x="72" y="606" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22" fill="#9c340f">taleshenrique.dev</text>
-  <text x="1128" y="606" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22" fill="#48503f">Python · TypeScript · BigQuery · GCP</text>
+  <rect width="1200" height="630" fill="#1c379e"/>
+  <path d="M760 40 C 900 -10, 1140 60, 1160 210 C 1178 340, 1040 400, 950 460 C 860 520, 800 610, 700 570 C 600 530, 620 380, 660 270 C 690 186, 670 80, 760 40 Z" fill="#d99a16"/>
+  <circle cx="1020" cy="170" r="92" fill="#b91f14"/>
+  <rect x="800" y="300" width="30" height="330" fill="#f5f3ec"/>
+  <rect x="880" y="300" width="30" height="330" fill="#f5f3ec"/>
+  <rect x="960" y="300" width="30" height="330" fill="#f5f3ec"/>
+  <path d="M0 630 L0 540 C 220 470, 420 600, 640 540 C 860 480, 1040 590, 1200 520 L1200 630 Z" fill="#d6d2c8"/>
+  <text x="72" y="130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="900" font-size="34" fill="#d99a16">Forward Deployed Engineer — São Paulo / Remote</text>
+  <text x="68" y="268" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="-3" fill="#f5f3ec">TALES</text>
+  <text x="68" y="386" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="-3" fill="#f5f3ec">HENRIQUE</text>
+  <text x="72" y="470" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="36" fill="#f5f3ec">Data + AI products in production</text>
+  <text x="72" y="522" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="26" fill="#f5f3ec">Python/FastAPI · TypeScript/React · MCP · BigQuery · GCP</text>
 </svg>
