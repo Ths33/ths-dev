@@ -96,7 +96,7 @@ const enCases: CaseStudy[] = [
     kicker: "Agency operations · Customer operations",
     title: "LLM agents for client onboarding, lead qualification and customer success",
     summary: "Agents embedded in agency operations: call transcripts become validated onboarding, leads are captured and qualified, and client-health signals turn into assigned customer-success tasks.",
-    metric: "Days → minutes", metricLabel: "onboarding form, from call transcript to validated data",
+    metric: "Call → form", metricLabel: "validated onboarding from the transcript, no manual back-and-forth",
     tags: ["LLM agents", "Anthropic", "Google Places", "Monday.com", "HubSpot", "Automation"],
     sections: [
       { heading: "Problem", body: ["Onboarding, lead qualification and client-health follow-up were manual, slow and dependent on who happened to notice. The operational knowledge was in calls and in people's heads, not in systems."] },
@@ -215,7 +215,7 @@ const ptCases: CaseStudy[] = [
     kicker: "Operação de agência · Clientes",
     title: "Agentes LLM para onboarding, qualificação de leads e customer success",
     summary: "Agentes embutidos na operação da agência: transcrições de call viram onboarding validado, leads são captados e qualificados, e sinais de saúde do cliente viram tarefas de customer success atribuídas.",
-    metric: "Dias → minutos", metricLabel: "formulário de onboarding, da transcrição ao dado validado",
+    metric: "Call → formulário", metricLabel: "onboarding validado a partir da transcrição, sem vai-e-vem manual",
     tags: ["Agentes LLM", "Anthropic", "Google Places", "Monday.com", "HubSpot", "Automação"],
     sections: [
       { heading: "Problema", body: ["Onboarding, qualificação de leads e acompanhamento da saúde do cliente eram manuais, lentos e dependentes de quem percebesse. O conhecimento operacional estava nas calls e na cabeça das pessoas, não em sistemas."] },
@@ -291,7 +291,7 @@ export const copy: Record<Lang, SiteCopy> = {
       { value: "2", label: "MCP servers in production" },
       { value: "116", label: "tests guarding financial math" },
       { value: "Tens of ms", label: "campaign scorecards in production" },
-      { value: "Days → minutes", label: "client onboarding with LLM" },
+      { value: "24/7", label: "team assistant on canonical data via MCP" },
       { value: "~10", label: "legacy calculators rebuilt under new tax law" },
     ],
     competenciesTitle: "What I do",
@@ -309,7 +309,7 @@ export const copy: Record<Lang, SiteCopy> = {
     backToCases: "All cases",
     cases: enCases,
     stackTitle: "Stack",
-    stackIntro: "What I reach for in production, grouped the way I actually use it.",
+    stackIntro: "First item in each group is the daily core; the rest is working depth behind it.",
     stack: [
       { name: "Languages", items: ["Python", "TypeScript/JavaScript", "PHP", "SQL", "Bash"] },
       { name: "Backend / APIs", items: ["FastAPI", "SQLAlchemy", "Alembic", "Node/Hono", "WordPress (Bedrock, REST, Gutenberg/ACF)"] },
@@ -366,7 +366,7 @@ export const copy: Record<Lang, SiteCopy> = {
       { value: "2", label: "servidores MCP em produção" },
       { value: "116", label: "testes protegendo a matemática financeira" },
       { value: "Dezenas de ms", label: "scorecards de campanha em produção" },
-      { value: "Dias → minutos", label: "onboarding de cliente com LLM" },
+      { value: "24/7", label: "assistente do time sobre base canônica via MCP" },
       { value: "~10", label: "calculadoras legadas reconstruídas na nova lei" },
     ],
     competenciesTitle: "O que eu faço",
@@ -384,7 +384,7 @@ export const copy: Record<Lang, SiteCopy> = {
     backToCases: "Todos os cases",
     cases: ptCases,
     stackTitle: "Stack",
-    stackIntro: "O que eu uso em produção, agrupado do jeito que realmente trabalho.",
+    stackIntro: "O primeiro item de cada grupo é o núcleo diário; o resto é profundidade de trabalho atrás dele.",
     stack: [
       { name: "Linguagens", items: ["Python", "TypeScript/JavaScript", "PHP", "SQL", "Bash"] },
       { name: "Backend / APIs", items: ["FastAPI", "SQLAlchemy", "Alembic", "Node/Hono", "WordPress (Bedrock, REST, Gutenberg/ACF)"] },

@@ -42,6 +42,12 @@ const person = {
   ],
 };
 const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
+const skipLabel = lang === "pt" ? "Pular para o conteúdo" : "Skip to content";
+const navLabel = lang === "pt" ? "Navegação principal" : "Main navigation";
+const ogImage = new URL("/og.svg", SITE_URL).toString();
+const ogAlt = lang === "pt"
+  ? "Tales Henrique — Forward Deployed Engineer. Dados + IA em produção."
+  : "Tales Henrique — Forward Deployed Engineer. Data + AI in production.";
 ---
 
 <!doctype html>
@@ -61,16 +67,25 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171410" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7eae1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131613" />
     <script type="application/ld+json" set:html={personJson} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{skipLabel}</a>
     <header class="site-header">
       <a class="brand" href={`${p}/`}>{t.name}<span class="brand-role">{t.jobTitle}</span></a>
-      <nav aria-label="Main">
+      <nav aria-label={navLabel}>
         <a href={`${p}/#cases`}>{t.nav.cases}</a>
         <a href={`${p}/#stack`}>{t.nav.stack}</a>
         <a href={`${p}/#experience`}>{t.nav.experience}</a>
