@@ -33,7 +33,7 @@ export const GITHUB_URL = "https://github.com/Ths33";
 const enCases: CaseStudy[] = [
   {
     slug: "orbit-campaign-attribution",
-    kicker: "InvestNews · Data platform",
+    kicker: "Media · Data platform",
     title: "Orbit: attributing content to campaigns without inventing data",
     summary: "An internal platform built with a commercial team to compare planned vs. actual editorial campaigns across YouTube, Instagram, TikTok, LinkedIn, email and ads. Co-built with another engineer.",
     metric: "Tens of ms", metricLabel: "scorecard latency in production, down from seconds",
@@ -51,7 +51,7 @@ const enCases: CaseStudy[] = [
   },
   {
     slug: "mcp-financial-calculators",
-    kicker: "InvestNews · MCP + agents",
+    kicker: "Financial media · MCP + agents",
     title: "An MCP server that lets LLM agents build financial calculators as data",
     summary: "A custom Model Context Protocol server with OAuth 2.1 and a safe expression DSL, plus the rebuild of about ten legacy calculators under Brazilian tax law Lei 15.270/2025.",
     metric: "116 tests", metricLabel: "characterization suite guarding the math, plus PHP↔JS parity",
@@ -73,7 +73,7 @@ const enCases: CaseStudy[] = [
   },
   {
     slug: "osot-agent-platform",
-    kicker: "Blue Crocus · Internal platform",
+    kicker: "Agency operations · Internal platform",
     title: "OSOT: a canonical client data platform with agents on top",
     summary: "One source of truth for a marketing agency's clients, exposed through an API, an export contract and an MCP server to a 24/7 team assistant and a gated site pipeline.",
     metric: "Days → minutes", metricLabel: "client onboarding, from manual process to validated form",
@@ -93,7 +93,7 @@ const enCases: CaseStudy[] = [
   },
   {
     slug: "llm-client-operations",
-    kicker: "Blue Crocus · Customer operations",
+    kicker: "Agency operations · Customer operations",
     title: "LLM agents for client onboarding, lead qualification and customer success",
     summary: "Agents embedded in agency operations: call transcripts become validated onboarding, leads are captured and qualified, and client-health signals turn into assigned customer-success tasks.",
     metric: "Days → minutes", metricLabel: "onboarding form, from call transcript to validated data",
@@ -112,7 +112,7 @@ const enCases: CaseStudy[] = [
   },
   {
     slug: "martech-measurement-stack",
-    kicker: "Olly Olly · Blue Crocus · Boulder SEO",
+    kicker: "Marketing services · Measurement",
     title: "A MarTech measurement stack: server-side tracking and attribution that holds up",
     summary: "End-to-end measurement for US agencies: server-side GTM, Meta Ads CAPI, HubSpot CRM and cross-domain attribution, tied to marketing decisions instead of vanity dashboards.",
     metric: "End to end", metricLabel: "from ad click to CRM, across domains and platforms",
@@ -131,7 +131,7 @@ const enCases: CaseStudy[] = [
   },
   {
     slug: "high-traffic-publishing",
-    kicker: "Grupo Suno · InvestNews",
+    kicker: "Publishing · High traffic",
     title: "High-traffic publishing platforms: performance, delivery and editorial alignment",
     summary: "Tech Lead for a high-traffic news portal and FDE for a financial publisher: Core Web Vitals, continuous delivery, and engineering aligned with SEO and editorial teams.",
     metric: "High traffic", metricLabel: "news portal operated with continuous delivery",
@@ -140,8 +140,8 @@ const enCases: CaseStudy[] = [
       { heading: "Problem", body: ["Publishing lives on speed and search visibility, but engineering, SEO and editorial often optimize against each other. Performance work has to ship without breaking the newsroom's day."] },
       { heading: "Domain", body: ["Brazilian financial publishing: high-traffic portals, editorial campaigns and reader-facing financial tools."] },
       { heading: "System", body: [
-        "As Tech Lead at Grupo Suno, I led the portal's engineering across Core Web Vitals, performance, continuous delivery and Google Web Stories, aligning engineering, SEO and editorial priorities.",
-        "At InvestNews the same discipline carries into data products: Orbit for editorial campaigns and the MCP calculator platform for reader-facing financial tools.",
+        "As a tech lead in high-traffic publishing, I led portal engineering across Core Web Vitals, performance and continuous delivery, aligning engineering, SEO and editorial priorities in one backlog.",
+        "The same discipline carries into data products for editorial teams: campaign attribution for the commercial operation and agent tooling for reader-facing financial tools.",
       ]},
       { heading: "Production", body: ["Continuous delivery on a portal where downtime and slow pages are immediately visible to readers and advertisers."] },
       { heading: "Result", body: ["A publishing platform operated as a product: performance, delivery cadence and editorial needs in the same backlog.", "The bridge from front-end performance work to today's data and AI products."] },
@@ -152,7 +152,7 @@ const enCases: CaseStudy[] = [
 const ptCases: CaseStudy[] = [
   {
     slug: "orbit-campaign-attribution",
-    kicker: "InvestNews · Plataforma de dados",
+    kicker: "Mídia · Plataforma de dados",
     title: "Orbit: atribuir conteúdo a campanhas sem inventar dado",
     summary: "Plataforma interna construída com um time comercial para comparar campanhas editoriais previsto vs. realizado entre YouTube, Instagram, TikTok, LinkedIn, e-mail e ads. Co-construída com outro engenheiro.",
     metric: "Dezenas de ms", metricLabel: "latência do scorecard em produção, antes segundos",
@@ -170,7 +170,7 @@ const ptCases: CaseStudy[] = [
   },
   {
     slug: "mcp-financial-calculators",
-    kicker: "InvestNews · MCP + agentes",
+    kicker: "Mídia financeira · MCP + agentes",
     title: "Um servidor MCP para agentes LLM construírem calculadoras financeiras como dado",
     summary: "Um servidor Model Context Protocol customizado, com OAuth 2.1 e uma DSL de expressões segura, mais a reconstrução de cerca de dez calculadoras legadas conforme a Lei 15.270/2025.",
     metric: "116 testes", metricLabel: "suíte de caracterização protegendo a matemática, mais paridade PHP↔JS",
@@ -192,7 +192,7 @@ const ptCases: CaseStudy[] = [
   },
   {
     slug: "osot-agent-platform",
-    kicker: "Blue Crocus · Plataforma interna",
+    kicker: "Operação de agência · Plataforma interna",
     title: "OSOT: plataforma canônica de dados de clientes com agentes por cima",
     summary: "Uma fonte única da verdade para os clientes de uma agência de marketing, exposta por API, contrato de export e servidor MCP a um assistente 24/7 do time e a um pipeline de sites com gates.",
     metric: "Dias → minutos", metricLabel: "onboarding de cliente, de processo manual a formulário validado",
@@ -212,7 +212,7 @@ const ptCases: CaseStudy[] = [
   },
   {
     slug: "llm-client-operations",
-    kicker: "Blue Crocus · Operação com clientes",
+    kicker: "Operação de agência · Clientes",
     title: "Agentes LLM para onboarding, qualificação de leads e customer success",
     summary: "Agentes embutidos na operação da agência: transcrições de call viram onboarding validado, leads são captados e qualificados, e sinais de saúde do cliente viram tarefas de customer success atribuídas.",
     metric: "Dias → minutos", metricLabel: "formulário de onboarding, da transcrição ao dado validado",
@@ -231,7 +231,7 @@ const ptCases: CaseStudy[] = [
   },
   {
     slug: "martech-measurement-stack",
-    kicker: "Olly Olly · Blue Crocus · Boulder SEO",
+    kicker: "Serviços de marketing · Mensuração",
     title: "Stack de mensuração MarTech: tracking server-side e atribuição que se sustenta",
     summary: "Mensuração ponta a ponta para agências americanas: GTM server-side, Meta Ads CAPI, HubSpot CRM e atribuição cross-domain, ligada a decisões de marketing em vez de dashboards de vaidade.",
     metric: "Ponta a ponta", metricLabel: "do clique no anúncio ao CRM, entre domínios e plataformas",
@@ -250,7 +250,7 @@ const ptCases: CaseStudy[] = [
   },
   {
     slug: "high-traffic-publishing",
-    kicker: "Grupo Suno · InvestNews",
+    kicker: "Publishing · Alto tráfego",
     title: "Plataformas de publishing de alto tráfego: performance, entrega e alinhamento editorial",
     summary: "Tech Lead de um portal de notícias de alto tráfego e FDE de um publisher financeiro: Core Web Vitals, entrega contínua e engenharia alinhada com SEO e redação.",
     metric: "Alto tráfego", metricLabel: "portal de notícias operado com entrega contínua",
@@ -259,8 +259,8 @@ const ptCases: CaseStudy[] = [
       { heading: "Problema", body: ["Publishing vive de velocidade e visibilidade em busca, mas engenharia, SEO e redação frequentemente otimizam um contra o outro. O trabalho de performance precisa sair sem quebrar o dia da redação."] },
       { heading: "Domínio", body: ["Publishing financeiro brasileiro: portais de alto tráfego, campanhas editoriais e ferramentas financeiras para o leitor."] },
       { heading: "Sistema", body: [
-        "Como Tech Lead no Grupo Suno, liderei a engenharia do portal em Core Web Vitals, performance, entrega contínua e Google Web Stories, alinhando prioridades de engenharia, SEO e redação.",
-        "Na InvestNews, a mesma disciplina continua nos produtos de dados: o Orbit para campanhas editoriais e a plataforma de calculadoras via MCP para as ferramentas financeiras do leitor.",
+        "Como tech lead em publishing de alto tráfego, liderei a engenharia do portal em Core Web Vitals, performance e entrega contínua, alinhando prioridades de engenharia, SEO e redação no mesmo backlog.",
+        "A mesma disciplina continua nos produtos de dados para times editoriais: atribuição de campanhas para a operação comercial e ferramentas de agentes para os produtos financeiros do leitor.",
       ]},
       { heading: "Produção", body: ["Entrega contínua em um portal onde downtime e página lenta são visíveis na hora para leitores e anunciantes."] },
       { heading: "Resultado", body: ["Uma plataforma de publishing operada como produto: performance, cadência de entrega e necessidades editoriais no mesmo backlog.", "A ponte do trabalho de performance front-end até os produtos de dados e IA de hoje."] },
@@ -290,7 +290,7 @@ export const copy: Record<Lang, SiteCopy> = {
       { value: "13 years", label: "web engineering, 2013 → today" },
       { value: "2", label: "MCP servers in production" },
       { value: "116", label: "tests guarding financial math" },
-      { value: "Tens of ms", label: "Orbit scorecards in production" },
+      { value: "Tens of ms", label: "campaign scorecards in production" },
       { value: "Days → minutes", label: "client onboarding with LLM" },
       { value: "~10", label: "legacy calculators rebuilt under new tax law" },
     ],
@@ -321,11 +321,11 @@ export const copy: Record<Lang, SiteCopy> = {
     ],
     experienceTitle: "Experience",
     jobs: [
-      { role: "Forward Deployed Engineer, AI Applications", org: "InvestNews", period: "Apr 2025 – Present · São Paulo / Remote", text: "Orbit editorial campaign platform (planned vs. actual, multi-channel attribution, Postgres + BigQuery + Cloud Run) and an OAuth 2.1 MCP server for financial calculators as data. Production cutovers and security releases." },
-      { role: "Tech Lead, AI Application Engineering (Freelance, in parallel)", org: "Blue Crocus Solutions", period: "Jan 2026 – Present · Canada / Remote", text: "LLM onboarding (days → minutes), lead capture and qualification pipeline, client-health agents, end-to-end MarTech tracking, high-performance WordPress." },
-      { role: "Senior WordPress Developer", org: "Olly Olly", period: "Dec 2024 – Jan 2026 · Austin, USA / Remote", text: "Meta Ads CAPI, HubSpot, GTM and custom REST APIs for attribution; Gutenberg rebuild with Playwright E2E; AI ROI calculator for lead generation." },
-      { role: "Full Stack Developer (SEO Focus)", org: "Boulder SEO Marketing", period: "Sep 2023 – Dec 2024 · Colorado, USA / Remote", text: "Custom WordPress optimized for Core Web Vitals, schema.org and technical SEO; HubSpot, GA4 and GTM integrations tied to marketing decisions." },
-      { role: "Tech Lead", org: "Grupo Suno", period: "Oct 2022 – May 2023 · São Paulo / Hybrid", text: "High-traffic news portal: Core Web Vitals, performance, continuous delivery, Google Web Stories; engineering, SEO and editorial alignment." },
+      { role: "Forward Deployed Engineer, AI Applications", org: "InvestNews", period: "Apr 2025 – Present · São Paulo / Remote", text: "Data and AI products for editorial and reader-facing finance: multi-channel attribution, agent tooling with guardrails, production cutovers and security releases." },
+      { role: "Tech Lead, AI Application Engineering (Freelance, in parallel)", org: "Blue Crocus Solutions", period: "Jan 2026 – Present · Canada / Remote", text: "LLM systems for client operations, agent pipelines, end-to-end MarTech measurement and high-performance WordPress." },
+      { role: "Senior WordPress Developer", org: "Olly Olly", period: "Dec 2024 – Jan 2026 · Austin, USA / Remote", text: "Server-side measurement and attribution systems, CRM integrations, Gutenberg rebuilds with E2E validation." },
+      { role: "Full Stack Developer (SEO Focus)", org: "Boulder SEO Marketing", period: "Sep 2023 – Dec 2024 · Colorado, USA / Remote", text: "Custom WordPress optimized for Core Web Vitals and technical SEO; measurement integrations tied to marketing decisions." },
+      { role: "Tech Lead", org: "Grupo Suno", period: "Oct 2022 – May 2023 · São Paulo / Hybrid", text: "High-traffic digital publishing: Core Web Vitals, performance, continuous delivery; engineering, SEO and editorial alignment." },
       { role: "Full-Stack Developer", org: "Bydrec, Inc.", period: "Mar 2022 – Aug 2022 · San Francisco, USA / Remote", text: "React, Vue, Node, PHP and GraphQL product work." },
       { role: "Full Stack Developer", org: "Agência 2B Digital", period: "Oct 2021 – May 2022 · São Paulo / Hybrid", text: "React + VTEX B2B/B2C e-commerce." },
       { role: "Full Stack Developer", org: "DOC", period: "Feb 2021 – Jan 2022 · Rio de Janeiro / Remote", text: "WordPress + WooCommerce builds." },
@@ -334,7 +334,7 @@ export const copy: Record<Lang, SiteCopy> = {
     moreTitle: "More work",
     moreWork: [
       { title: "AI ROI calculator", text: "Lead-generation calculator with geocoding and structured GPT output for a US agency.", tags: ["GPT", "Geocoding", "Lead gen"] },
-      { title: "Gated site pipeline (FLOW)", text: "Sandboxed agent pipeline from canonical client data to a live Astro site, with human approval gates.", tags: ["Agents", "Astro", "Cloudflare"] },
+      { title: "Gated site pipeline", text: "Sandboxed agent pipeline from canonical client data to a live Astro site, with human approval gates.", tags: ["Agents", "Astro", "Cloudflare"] },
       { title: "High-performance WordPress", text: "Bedrock/Composer builds and landing pages focused on Core Web Vitals and conversion.", tags: ["WordPress", "CWV", "Conversion"] },
       { title: "E-commerce & product front ends", text: "VTEX B2B/B2C, WooCommerce, and React/Vue/GraphQL product interfaces.", tags: ["React", "VTEX", "GraphQL"] },
     ],
@@ -365,7 +365,7 @@ export const copy: Record<Lang, SiteCopy> = {
       { value: "13 anos", label: "engenharia web, 2013 → hoje" },
       { value: "2", label: "servidores MCP em produção" },
       { value: "116", label: "testes protegendo a matemática financeira" },
-      { value: "Dezenas de ms", label: "scorecards do Orbit em produção" },
+      { value: "Dezenas de ms", label: "scorecards de campanha em produção" },
       { value: "Dias → minutos", label: "onboarding de cliente com LLM" },
       { value: "~10", label: "calculadoras legadas reconstruídas na nova lei" },
     ],
@@ -396,11 +396,11 @@ export const copy: Record<Lang, SiteCopy> = {
     ],
     experienceTitle: "Experiência",
     jobs: [
-      { role: "Forward Deployed Engineer, AI Applications", org: "InvestNews", period: "abr 2025 – presente · São Paulo / Remoto", text: "Plataforma Orbit de campanhas editoriais (previsto vs. realizado, atribuição multi-canal, Postgres + BigQuery + Cloud Run) e servidor MCP com OAuth 2.1 para calculadoras financeiras como dado. Cutovers em produção e releases de segurança." },
-      { role: "Tech Lead, AI Application Engineering (Freelance, em paralelo)", org: "Blue Crocus Solutions", period: "jan 2026 – presente · Canadá / Remoto", text: "Onboarding com LLM (dias → minutos), pipeline de captação e qualificação de leads, agentes de saúde do cliente, tracking MarTech ponta a ponta, WordPress de alta performance." },
-      { role: "Senior WordPress Developer", org: "Olly Olly", period: "dez 2024 – jan 2026 · Austin, EUA / Remoto", text: "Meta Ads CAPI, HubSpot, GTM e APIs REST customizadas para atribuição; reconstrução em Gutenberg com E2E Playwright; calculadora de ROI com IA para geração de leads." },
-      { role: "Full Stack Developer (foco em SEO)", org: "Boulder SEO Marketing", period: "set 2023 – dez 2024 · Colorado, EUA / Remoto", text: "WordPress customizado otimizado para Core Web Vitals, schema.org e SEO técnico; integrações HubSpot, GA4 e GTM ligadas a decisões de marketing." },
-      { role: "Tech Lead", org: "Grupo Suno", period: "out 2022 – mai 2023 · São Paulo / Híbrido", text: "Portal de notícias de alto tráfego: Core Web Vitals, performance, entrega contínua, Google Web Stories; alinhamento de engenharia, SEO e redação." },
+      { role: "Forward Deployed Engineer, AI Applications", org: "InvestNews", period: "abr 2025 – presente · São Paulo / Remoto", text: "Produtos de dados e IA para editorial e finanças do leitor: atribuição multi-canal, ferramentas de agentes com guardrails, cutovers em produção e releases de segurança." },
+      { role: "Tech Lead, AI Application Engineering (Freelance, em paralelo)", org: "Blue Crocus Solutions", period: "jan 2026 – presente · Canadá / Remoto", text: "Sistemas LLM para operação com clientes, pipelines de agentes, mensuração MarTech ponta a ponta e WordPress de alta performance." },
+      { role: "Senior WordPress Developer", org: "Olly Olly", period: "dez 2024 – jan 2026 · Austin, EUA / Remoto", text: "Sistemas de mensuração server-side e atribuição, integrações com CRM, reconstruções em Gutenberg com validação E2E." },
+      { role: "Full Stack Developer (foco em SEO)", org: "Boulder SEO Marketing", period: "set 2023 – dez 2024 · Colorado, EUA / Remoto", text: "WordPress customizado otimizado para Core Web Vitals e SEO técnico; integrações de mensuração ligadas a decisões de marketing." },
+      { role: "Tech Lead", org: "Grupo Suno", period: "out 2022 – mai 2023 · São Paulo / Híbrido", text: "Publishing digital de alto tráfego: Core Web Vitals, performance, entrega contínua; alinhamento de engenharia, SEO e redação." },
       { role: "Full-Stack Developer", org: "Bydrec, Inc.", period: "mar 2022 – ago 2022 · São Francisco, EUA / Remoto", text: "Produto em React, Vue, Node, PHP e GraphQL." },
       { role: "Full Stack Developer", org: "Agência 2B Digital", period: "out 2021 – mai 2022 · São Paulo / Híbrido", text: "E-commerce B2B/B2C em React + VTEX." },
       { role: "Full Stack Developer", org: "DOC", period: "fev 2021 – jan 2022 · Rio de Janeiro / Remoto", text: "Sites WordPress + WooCommerce." },
@@ -409,7 +409,7 @@ export const copy: Record<Lang, SiteCopy> = {
     moreTitle: "Mais trabalho",
     moreWork: [
       { title: "Calculadora de ROI com IA", text: "Calculadora de geração de leads com geocodificação e output estruturado GPT para uma agência americana.", tags: ["GPT", "Geocodificação", "Lead gen"] },
-      { title: "Pipeline de sites com gates (FLOW)", text: "Pipeline de agentes em sandbox, da base canônica de clientes até um site Astro no ar, com gates de aprovação humana.", tags: ["Agentes", "Astro", "Cloudflare"] },
+      { title: "Pipeline de sites com gates", text: "Pipeline de agentes em sandbox, da base canônica de clientes até um site Astro no ar, com gates de aprovação humana.", tags: ["Agentes", "Astro", "Cloudflare"] },
       { title: "WordPress de alta performance", text: "Builds Bedrock/Composer e landing pages focadas em Core Web Vitals e conversão.", tags: ["WordPress", "CWV", "Conversão"] },
       { title: "E-commerce e front-ends de produto", text: "VTEX B2B/B2C, WooCommerce e interfaces React/Vue/GraphQL.", tags: ["React", "VTEX", "GraphQL"] },
     ],
