@@ -1,5 +1,6 @@
 ---
 import { copy, prefix, type Lang, type CaseStudy } from "../content/site";
+import OsotPage from "./OsotPage.astro";
 
 interface Props { lang: Lang; study: CaseStudy; }
 const { lang, study } = Astro.props;
@@ -11,6 +12,9 @@ const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
 const tone = tones[idx] ?? "lav";
 ---
 
+{study.slug === "osot-agent-platform" ? (
+  <OsotPage lang={lang} study={study} />
+) : (
 <article class="case-page">
   <header class="case-hero">
     <div class="case-hero-inner">
@@ -48,3 +52,4 @@ const tone = tones[idx] ?? "lav";
     </ul>
   </nav>
 </article>
+)}

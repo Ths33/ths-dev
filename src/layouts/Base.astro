@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { copy, prefix, SITE_URL, LINKEDIN_URL, GITHUB_URL, type Lang } from "../content/site";
+import { copy, prefix, SITE_URL, LINKEDIN_URL, GITHUB_URL, type Lang, type CaseStudy } from "../content/site";
 
 interface Props {
   lang: Lang;
@@ -9,9 +9,10 @@ interface Props {
   enPath: string;
   ptPath: string;
   ogType?: "website" | "article";
+  study?: CaseStudy;
 }
 
-const { lang, title, description, enPath, ptPath, ogType = "website" } = Astro.props;
+const { lang, title, description, enPath, ptPath, ogType = "website", study } = Astro.props;
 const t = copy[lang];
 const pageTitle = title ?? t.metaTitle;
 const pageDescription = description ?? t.metaDescription;
@@ -20,17 +21,28 @@ const otherPath = lang === "pt" ? enPath : ptPath;
 const canonical = new URL(selfPath, SITE_URL).toString();
 const p = prefix(lang);
 
+const personId = `${SITE_URL}/#person`;
+const websiteId = `${SITE_URL}/#website`;
 const person = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: t.name,
   jobTitle: t.jobTitle,
+  description: t.metaDescription,
   url: SITE_URL,
   sameAs: [LINKEDIN_URL, GITHUB_URL],
+  address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressCountry: "BR" },
+  knowsLanguage: ["pt-BR", "en", "es"],
   knowsAbout: [
     "Forward Deployed Engineering",
+    "Applied AI",
     "LLM agents",
-    "Model Context Protocol",
+    "Human-in-the-loop systems",
+    "Model Context Protocol (MCP)",
+    "Canonical data platforms",
+    "Data provenance",
+    "Idempotent provisioning",
+    "Customer-facing engineering",
     "Python",
     "FastAPI",
     "TypeScript",
@@ -38,10 +50,78 @@ const person = {
     "Node.js",
     "PostgreSQL",
     "BigQuery",
-    "Google Cloud Run",
+    "Google Cloud Platform",
+    "Cloud Run",
+    "OAuth 2.1",
+    "Multi-channel attribution",
+    "MarTech measurement",
+    "Server-side GTM",
+    "Meta Conversions API",
+    "HubSpot",
+    "WordPress",
   ],
 };
-const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
+const website = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  name: "tales.",
+  alternateName: "Tales Henrique — Forward Deployed Engineer",
+  url: SITE_URL,
+  inLanguage: t.htmlLang,
+  author: { "@id": personId },
+};
+const graph = study
+  ? [
+      {
+        "@type": study.slug === "osot-agent-platform" ? "TechArticle" : "CreativeWork",
+        "@id": `${canonical}#work`,
+        headline: study.title,
+        name: study.title,
+        description: study.summary,
+        author: { "@id": personId },
+        inLanguage: t.htmlLang,
+        url: canonical,
+        keywords: study.tags.join(", "),
+        about: study.tags,
+        isPartOf: { "@id": websiteId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Tales Henrique", item: new URL(`${p}/`, SITE_URL).toString() },
+          { "@type": "ListItem", position: 2, name: t.casesTitle, item: new URL(`${p}/#cases`, SITE_URL).toString() },
+          { "@type": "ListItem", position: 3, name: study.title, item: canonical },
+        ],
+      },
+      person,
+      website,
+    ]
+  : [
+      {
+        "@type": "ProfilePage",
+        "@id": `${canonical}#profilepage`,
+        url: canonical,
+        name: pageTitle,
+        inLanguage: t.htmlLang,
+        mainEntity: { "@id": personId },
+        isPartOf: { "@id": websiteId },
+      },
+      person,
+      website,
+      {
+        "@type": "ItemList",
+        "@id": `${canonical}#cases`,
+        name: t.casesTitle,
+        itemListElement: t.cases.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.title,
+          url: new URL(`${p}/cases/${c.slug}/`, SITE_URL).toString(),
+        })),
+      },
+    ];
+const personJson = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 const skipLabel = lang === "pt" ? "Pular para o conteúdo" : "Skip to content";
 const navLabel = lang === "pt" ? "Navegação principal" : "Main navigation";
 const ogImage = new URL("/og.svg", SITE_URL).toString();
@@ -62,16 +142,20 @@ const ogAlt = lang === "pt"
     <link rel="alternate" hreflang="pt-BR" href={new URL(ptPath, SITE_URL).toString()} />
     <link rel="alternate" hreflang="x-default" href={new URL(enPath, SITE_URL).toString()} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="author" content="Tales Henrique" />
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="tales." />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "pt" ? "en_US" : "pt_BR"} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
+    {ogType === "article" && <meta property="article:author" content={LINKEDIN_URL} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
@@ -91,8 +175,8 @@ const ogAlt = lang === "pt"
       <a class="brand" href={`${p}/`} aria-label={t.name}>tales<span class="brand-dot">.</span></a>
       <nav aria-label={navLabel}>
         <a href={`${p}/#cases`}>{t.nav.cases}</a>
-        <a href={`${p}/#stack`}>{t.nav.stack}</a>
         <a href={`${p}/#experience`}>{t.nav.experience}</a>
+        <a href={`${p}/#stack`}>{t.nav.stack}</a>
         <a href={`${p}/#contact`}>{t.nav.contact}</a>
         <a class="lang" href={otherPath} hreflang={lang === "pt" ? "en" : "pt-BR"} lang={lang === "pt" ? "en" : "pt-BR"}>{t.nav.switchLabel}</a>
       </nav>

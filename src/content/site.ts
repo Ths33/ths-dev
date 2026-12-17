@@ -29,8 +29,37 @@ export interface SiteCopy {
 export const SITE_URL = "https://taleshenrique.dev";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/taleshenriquesilva";
 export const GITHUB_URL = "https://github.com/Ths33";
+// Real content-update date for sitemap lastmod; bump when copy changes.
+export const CONTENT_UPDATED = "2026-12-17";
 
 const enCases: CaseStudy[] = [
+  {
+    slug: "osot-agent-platform",
+    kicker: "Agency operations · Canonical data platform",
+    title: "OSOT: AI agents that can't invent client data",
+    summary: "A canonical client-data platform for a marketing agency where every fact carries provenance, AI output lands as a mention to confirm, and only a person can close. One operations registry serves the UI, jobs and AI assistants over REST and MCP.",
+    metric: "0 invented facts", metricLabel: "agents propose, people confirm and close; conflicts block",
+    tags: ["Canonical data platform", "Provenance", "Human-in-the-loop", "MCP", "OAuth 2.1", "TypeScript", "Fastify", "React", "PostgreSQL"],
+    sections: [
+      { heading: "Problem", body: ["Client information lived across onboarding calls, spreadsheets and individual tools. Onboarding a new client was a days-long manual process, downstream assistants and site builds had no trusted place to read from, and letting AI write client data directly would have meant accepting invented facts into the record."] },
+      { heading: "Domain", body: ["Marketing agency operations: sales, client onboarding, customer success, tracking and website production, with customer-facing teams as daily users. The core judgment: facts (what is true about a client, and who said so) are a different thing from process (where our work for that client stands), and the system keeps them apart."] },
+      { heading: "System", body: [
+        "OSOT (One Source of Truth) is an append-only log of client facts with provenance. Facts live in the log; each front (onboarding, tracking, crawler, dashboard) keeps only its own process tables and never copies a fact into a second store.",
+        "Every UI action, server job and AI call is the same kind of thing: a registry operation with a typed contract, a handler and a scope check, exposed over REST and MCP. Humans, jobs and agents share one audited API surface instead of three ways to write data.",
+        "The lifecycle runs sale → onboarding call → the person's own AI assistant structures the transcript through MCP (no LLM on the server) → facts land as mentions to confirm → a person confirms or disputes, conflicts block closing, and the assistant can never close → the client goes active and workstreams unlock.",
+        "Identity is always a person, or a trusted service account acting for that person — never a free-floating AI identity. Writes are attributed, and company knowledge (SOPs) is versioned separately from client facts.",
+      ]},
+      { heading: "Production", body: [
+        "Fastify API and React front ends on Postgres, behind SSO with OAuth 2.1 scopes for MCP access. Multiple fronts run live on the same fact base, with CRM conversation sync, team alerts and weekly tracking.",
+        "Site provisioning is one operation: from confirmed facts, a worker creates the private GitHub repo from a template, wires the Cloudflare Worker and Builds, grants team access and starts the first deploy — idempotent and resume-safe, so a retry continues instead of duplicating. Confirmed facts are exported into the repo; access and billing data never are.",
+      ]},
+      { heading: "Result", body: [
+        "Client onboarding went from days to minutes, with a person validating what the assistant structured.",
+        "Agents work on client data without being able to invent it: unconfirmed stays visibly unconfirmed, and closing is a human act.",
+        "A sale can become a live site pipeline by command, reading from the same governed source as everything else.",
+      ]},
+    ],
+  },
   {
     slug: "orbit-campaign-attribution",
     kicker: "Media · Data platform",
@@ -69,26 +98,6 @@ const enCases: CaseStudy[] = [
         "An annual-adjustment calculation that overcharged users who should have been exempt was found and fixed.",
         "Agents can maintain calculators through a narrow, auditable interface instead of free-form code.",
       ]},
-    ],
-  },
-  {
-    slug: "osot-agent-platform",
-    kicker: "Agency operations · Internal platform",
-    title: "OSOT: a canonical client data platform with agents on top",
-    summary: "One source of truth for a marketing agency's clients, exposed through an API, an export contract and an MCP server to a 24/7 team assistant and a gated site pipeline.",
-    metric: "Days → minutes", metricLabel: "client onboarding, from manual process to validated form",
-    tags: ["TypeScript", "Node.js", "PostgreSQL", "MCP", "LLM agents", "Cloudflare Workers"],
-    sections: [
-      { heading: "Problem", body: ["Client information lived across onboarding calls, spreadsheets and individual tools. Onboarding a new client was a days-long manual process, and nothing downstream (assistants, site builds) had a trusted place to read from."] },
-      { heading: "Domain", body: ["Marketing agency operations: client onboarding, customer success and website production, with customer-success and marketing teams as daily users."] },
-      { heading: "System", body: [
-        "OSOT (One Source of Truth) is an Express API with a React/Vite interface on Postgres, behind single sign-on. Writes go only through a versioned API that records provenance. A keyed machine-intake endpoint receives onboarding data, and a versioned export contract feeds other systems.",
-        "An MCP server exposes the store to a Claude Code assistant that runs 24/7 behind the team's chat, answers from OSOT and the SOPs under a bot identity, and asks for human approval on sensitive actions.",
-        "A separate pipeline (FLOW) takes a client from OSOT data to a live Astro site with its own repository, in linear steps with human approval gates. The agent runs sandboxed: environment allowlist, writes limited to the workspace, no git push or network tools.",
-        "An LLM onboarding system turns a call transcript into a complete, validated onboarding form.",
-      ]},
-      { heading: "Production", body: ["Single deployable service with Postgres, SSO, versioned migrations and a verification script. Client sites are hosted on Cloudflare Workers."] },
-      { heading: "Result", body: ["Client onboarding went from days to minutes.", "The team assistant and the site pipeline read from one governed source instead of from copies."] },
     ],
   },
   {
@@ -151,6 +160,33 @@ const enCases: CaseStudy[] = [
 
 const ptCases: CaseStudy[] = [
   {
+    slug: "osot-agent-platform",
+    kicker: "Operação de agência · Plataforma canônica de dados",
+    title: "OSOT: agentes de IA que não podem inventar dado de cliente",
+    summary: "Plataforma canônica de dados de clientes para uma agência de marketing, onde todo fato carrega proveniência, a saída da IA entra como menção a confirmar e só uma pessoa pode fechar. Um único registro de operações serve a UI, os jobs e os assistentes de IA via REST e MCP.",
+    metric: "0 fatos inventados", metricLabel: "agentes propõem, pessoas confirmam e fecham; conflito bloqueia",
+    tags: ["Plataforma canônica de dados", "Proveniência", "Human-in-the-loop", "MCP", "OAuth 2.1", "TypeScript", "Fastify", "React", "PostgreSQL"],
+    sections: [
+      { heading: "Problema", body: ["A informação dos clientes ficava espalhada entre calls de onboarding, planilhas e ferramentas individuais. O onboarding de um cliente novo era um processo manual de dias, assistentes e construção de sites não tinham um lugar confiável para ler, e deixar a IA escrever dado de cliente direto significaria aceitar fato inventado no registro."] },
+      { heading: "Domínio", body: ["Operação de agência de marketing: vendas, onboarding de clientes, customer success, tracking e produção de sites, com times customer-facing como usuários diários. O julgamento central: fato (o que é verdade sobre um cliente, e quem disse) é uma coisa; processo (onde está o nosso trabalho para esse cliente) é outra — e o sistema mantém os dois separados."] },
+      { heading: "Sistema", body: [
+        "O OSOT (One Source of Truth) é um log append-only de fatos de clientes com proveniência. Os fatos vivem no log; cada frente (onboarding, tracking, crawler, dashboard) guarda só as suas tabelas de processo e nunca copia um fato para uma segunda base.",
+        "Toda ação de UI, job do servidor e chamada de IA é a mesma coisa: uma operação de registro com contrato tipado, handler e checagem de escopo, exposta via REST e MCP. Humanos, jobs e agentes compartilham uma única superfície de API auditada, em vez de três jeitos de escrever dado.",
+        "O ciclo roda venda → call de onboarding → o assistente de IA da própria pessoa estrutura a transcrição via MCP (sem LLM no servidor) → os fatos entram como menções a confirmar → a pessoa confirma ou contesta, conflito bloqueia o fechamento e o assistente nunca fecha → o cliente fica ativo e as frentes destravam.",
+        "A identidade é sempre de uma pessoa, ou de uma conta de serviço confiável agindo por ela — nunca uma identidade de IA solta. Toda escrita é atribuída, e o conhecimento da empresa (SOPs) é versionado separado dos fatos de clientes.",
+      ]},
+      { heading: "Produção", body: [
+        "API Fastify e front-ends React sobre Postgres, atrás de SSO com escopos OAuth 2.1 para acesso MCP. Várias frentes rodam ao vivo sobre a mesma base de fatos, com sync de conversas do CRM, alertas para o time e tracking semanal.",
+        "Provisionar um site é uma operação: a partir dos fatos confirmados, um worker cria o repositório privado no GitHub a partir de um template, conecta o Worker e os Builds da Cloudflare, concede acesso ao time e dispara o primeiro deploy — idempotente e retomável, então retry continua em vez de duplicar. Fatos confirmados são exportados para o repo; dados de acesso e cobrança, nunca.",
+      ]},
+      { heading: "Resultado", body: [
+        "O onboarding de clientes passou de dias para minutos, com uma pessoa validando o que o assistente estruturou.",
+        "Agentes trabalham sobre dado de cliente sem poder inventá-lo: o não confirmado fica visivelmente não confirmado, e fechar é um ato humano.",
+        "Uma venda vira pipeline de site no ar por comando, lendo da mesma fonte governada que todo o resto.",
+      ]},
+    ],
+  },
+  {
     slug: "orbit-campaign-attribution",
     kicker: "Mídia · Plataforma de dados",
     title: "Orbit: atribuir conteúdo a campanhas sem inventar dado",
@@ -188,26 +224,6 @@ const ptCases: CaseStudy[] = [
         "Um cálculo de ajuste anual que cobrava a mais de usuários que deveriam ser isentos foi encontrado e corrigido.",
         "Agentes mantêm as calculadoras por uma interface estreita e auditável em vez de código livre.",
       ]},
-    ],
-  },
-  {
-    slug: "osot-agent-platform",
-    kicker: "Operação de agência · Plataforma interna",
-    title: "OSOT: plataforma canônica de dados de clientes com agentes por cima",
-    summary: "Uma fonte única da verdade para os clientes de uma agência de marketing, exposta por API, contrato de export e servidor MCP a um assistente 24/7 do time e a um pipeline de sites com gates.",
-    metric: "Dias → minutos", metricLabel: "onboarding de cliente, de processo manual a formulário validado",
-    tags: ["TypeScript", "Node.js", "PostgreSQL", "MCP", "Agentes LLM", "Cloudflare Workers"],
-    sections: [
-      { heading: "Problema", body: ["A informação dos clientes ficava espalhada entre calls de onboarding, planilhas e ferramentas individuais. Fazer o onboarding de um cliente novo era um processo manual de dias, e nada a jusante (assistentes, construção de sites) tinha um lugar confiável para ler."] },
-      { heading: "Domínio", body: ["Operação de agência de marketing: onboarding de clientes, customer success e produção de sites, com os times de customer success e marketing como usuários diários."] },
-      { heading: "Sistema", body: [
-        "O OSOT (One Source of Truth) é uma API Express com interface React/Vite sobre Postgres, atrás de single sign-on. A escrita passa só por uma API versionada que registra proveniência. Um endpoint de intake por máquina, com chave, recebe os dados do onboarding, e um contrato de export versionado alimenta outros sistemas.",
-        "Um servidor MCP expõe a base a um assistente Claude Code que roda 24/7 atrás do chat do time, responde a partir do OSOT e dos SOPs com identidade de bot e pede aprovação humana em ações sensíveis.",
-        "Um pipeline separado (FLOW) leva o cliente dos dados do OSOT até um site Astro no ar, com repositório próprio, em etapas lineares com gates de aprovação humana. O agente roda em sandbox: allowlist de ambiente, escrita só no workspace, sem git push nem ferramentas de rede.",
-        "Um sistema de onboarding com LLM transforma a transcrição da call em um formulário de onboarding completo e validado.",
-      ]},
-      { heading: "Produção", body: ["Serviço único com Postgres, SSO, migrations versionadas e script de verificação. Os sites dos clientes são hospedados em Cloudflare Workers."] },
-      { heading: "Resultado", body: ["O onboarding de clientes passou de dias para minutos.", "O assistente do time e o pipeline de sites leem de uma fonte governada em vez de cópias."] },
     ],
   },
   {
@@ -275,36 +291,34 @@ export const copy: Record<Lang, SiteCopy> = {
     jobTitle: "Forward Deployed Engineer",
     metaTitle: "Tales Henrique — Forward Deployed Engineer | Full-Stack + Data + Applied AI",
     metaDescription:
-      "Forward Deployed Engineer building data + AI products in production: Python/FastAPI, TypeScript/React, LLM agents, MCP servers, BigQuery, Postgres, GCP. 13 years in web engineering, São Paulo / remote.",
+      "Tales Henrique, Forward Deployed Engineer with 13 years shipping data + AI products in production: canonical data platforms, human-in-the-loop LLM agents, MCP, Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP. São Paulo / remote. English C1, Portuguese native.",
     nav: { cases: "Cases", stack: "Stack", experience: "Experience", contact: "Contact", switchLabel: "Português" },
     hero: {
       eyebrow: "Forward Deployed Engineer · São Paulo / Remote",
       headline: "I build and operate data + AI products where teams actually work.",
       lead:
-        "From the messy operational problem to production: canonical data platforms, LLM agents with guardrails, and MCP servers. Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run. I embed with non-technical teams, learn the domain fast, and own the outcome — not just the ticket.",
+        "From the messy operational problem to production: canonical data platforms, human-in-the-loop LLM agents, and MCP servers. Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run. Customer-facing by default: I embed with non-technical teams, learn the domain fast, and own the outcome — not just the ticket.",
       cta: "See the cases",
       ctaSecondary: "LinkedIn",
       diagramCaption: "How I work: operational problem → domain + data model → production system → daily use, with guardrails and human approval where it matters.",
     },
     metrics: [
-      { value: "13 years", label: "web engineering, 2013 → today" },
-      { value: "2", label: "MCP servers in production" },
-      { value: "116", label: "tests guarding financial math" },
-      { value: "Tens of ms", label: "campaign scorecards in production" },
-      { value: "24/7", label: "team assistant on canonical data via MCP" },
-      { value: "~10", label: "legacy calculators rebuilt under new tax law" },
+      { value: "13 anos", label: "entregando sistemas web, de dados e IA, 2013 → hoje" },
+      { value: "0", label: "fatos de cliente inventados — agentes propõem, pessoas confirmam e fecham" },
+      { value: "Minutos", label: "onboarding de cliente, antes dias: da transcrição da call ao formulário validado" },
+      { value: "1 comando", label: "dos fatos confirmados do cliente ao site provisionado: repo, worker, builds" },
     ],
     competenciesTitle: "What I do",
     competencies: [
       { name: "Forward Deployed Engineering", text: "I embed with commercial, customer-success and editorial teams, learn their domain and ship the system they use every day: attribution pipelines, a canonical client data platform, onboarding automation. I own the path from the operational problem to production, including cutovers, rollback and security releases." },
       { name: "Python / FastAPI + TypeScript / React", text: "Full-stack in both: Python/FastAPI services and data pipelines, TypeScript/Node APIs with Postgres, React front ends. The pragmatic stack for the problem, operated in production — not a demo stack." },
-      { name: "LLM Agents with guardrails", text: "Agents in production: a 24/7 team assistant answering from a canonical data store through MCP with human approvals, a sandboxed site-building pipeline with approval gates, and agents that qualify leads and open customer-success tasks." },
-      { name: "MCP servers", text: "Two MCP servers in production. One lets LLM agents create and verify financial calculators as data, with OAuth 2.1, scoped tokens and a safe expression DSL. The other exposes a canonical client data store to a team assistant under a bot identity." },
+      { name: "LLM Agents with guardrails", text: "Agents in production, human-in-the-loop by design: assistants that structure onboarding but can never close it, provenance on every fact, conflicts that block, idempotent provisioning, and agents that qualify leads and open customer-success tasks." },
+      { name: "MCP servers", text: "MCP servers in production with OAuth 2.1 and scoped tokens: one lets LLM agents create and verify financial calculators as data through a safe expression DSL; the other exposes a canonical client-data platform where agents propose facts and people confirm them." },
       { name: "Data platforms", text: "BigQuery and Postgres/pgvector, multi-source data modeling and multi-channel attribution that never fabricates a link: when taxonomy fails, the item stays pending and visible." },
       { name: "Cloud & operations", text: "GCP Cloud Run with Cloud SQL, Scheduler and Workload Identity Federation; AWS ECS and Cloudflare. Schema cutovers with rollback and backup, scheduled data jobs, security releases (OAuth scopes, CSRF, CSP), Playwright E2E and runbooks." },
     ],
     casesTitle: "Cases",
-    casesIntro: "Each case follows the same path: problem, domain, system, production, result. Only verified results.",
+    casesIntro: "Proof before philosophy: each case follows problem, domain, system, production, result. Only verified results — rigor numbers live inside the cases, where they belong.",
     readCase: "Read the case",
     backToCases: "All cases",
     cases: enCases,
@@ -334,7 +348,7 @@ export const copy: Record<Lang, SiteCopy> = {
     moreTitle: "More work",
     moreWork: [
       { title: "AI ROI calculator", text: "Lead-generation calculator with geocoding and structured GPT output for a US agency.", tags: ["GPT", "Geocoding", "Lead gen"] },
-      { title: "Gated site pipeline", text: "Sandboxed agent pipeline from canonical client data to a live Astro site, with human approval gates.", tags: ["Agents", "Astro", "Cloudflare"] },
+      { title: "Idempotent site provisioning", text: "One operation from confirmed client facts to repo, Cloudflare Worker and Builds — resume-safe retries, never a duplicate.", tags: ["Provisioning", "GitHub", "Cloudflare"] },
       { title: "High-performance WordPress", text: "Bedrock/Composer builds and landing pages focused on Core Web Vitals and conversion.", tags: ["WordPress", "CWV", "Conversion"] },
       { title: "E-commerce & product front ends", text: "VTEX B2B/B2C, WooCommerce, and React/Vue/GraphQL product interfaces.", tags: ["React", "VTEX", "GraphQL"] },
     ],
@@ -350,13 +364,13 @@ export const copy: Record<Lang, SiteCopy> = {
     jobTitle: "Forward Deployed Engineer",
     metaTitle: "Tales Henrique — Forward Deployed Engineer | Full-Stack + Dados + IA Aplicada",
     metaDescription:
-      "Forward Deployed Engineer que constrói e opera produtos de dados + IA em produção: Python/FastAPI, TypeScript/React, agentes LLM, servidores MCP, BigQuery, Postgres, GCP. 13 anos em engenharia web, São Paulo / remoto.",
+      "Tales Henrique, Forward Deployed Engineer com 13 anos entregando produtos de dados + IA em produção: plataformas canônicas de dados, agentes LLM human-in-the-loop, MCP, Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP. São Paulo / remoto. Inglês C1, português nativo.",
     nav: { cases: "Cases", stack: "Stack", experience: "Experiência", contact: "Contato", switchLabel: "English" },
     hero: {
       eyebrow: "Forward Deployed Engineer · São Paulo / Remoto",
       headline: "Construo e opero produtos de dados + IA onde os times realmente trabalham.",
       lead:
-        "Do problema operacional bagunçado até produção: plataformas canônicas de dados, agentes LLM com guardrails e servidores MCP. Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run. Trabalho embutido em times não-técnicos, aprendo o domínio rápido e assumo o resultado — não só o ticket.",
+        "Do problema operacional bagunçado até produção: plataformas canônicas de dados, agentes LLM human-in-the-loop e servidores MCP. Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run. Customer-facing por padrão: trabalho embutido em times não-técnicos, aprendo o domínio rápido e assumo o resultado — não só o ticket.",
       cta: "Ver os cases",
       ctaSecondary: "LinkedIn",
       diagramCaption: "Como eu trabalho: problema operacional → domínio + modelo de dados → sistema em produção → uso diário, com guardrails e aprovação humana onde importa.",
@@ -373,13 +387,13 @@ export const copy: Record<Lang, SiteCopy> = {
     competencies: [
       { name: "Forward Deployed Engineering", text: "Trabalho embutido em times comerciais, de customer success e editoriais, aprendo o domínio e entrego o sistema que eles usam todo dia: pipelines de atribuição, plataforma canônica de dados de clientes, automação de onboarding. Assumo o caminho do problema operacional até produção, incluindo cutovers, rollback e releases de segurança." },
       { name: "Python / FastAPI + TypeScript / React", text: "Full-stack nos dois: serviços Python/FastAPI e pipelines de dados, APIs TypeScript/Node com Postgres, front-ends React. A stack pragmática para o problema, operada em produção — não stack de demo." },
-      { name: "Agentes LLM com guardrails", text: "Agentes em produção: assistente 24/7 do time respondendo de uma base canônica via MCP com aprovações humanas, pipeline de sites em sandbox com gates de aprovação e agentes que qualificam leads e abrem tarefas de customer success." },
-      { name: "Servidores MCP", text: "Dois servidores MCP em produção. Um permite que agentes LLM criem e verifiquem calculadoras financeiras como dado, com OAuth 2.1, tokens com escopo e uma DSL de expressões segura. O outro expõe uma base canônica de clientes a um assistente do time com identidade de bot." },
+      { name: "Agentes LLM com guardrails", text: "Agentes em produção, human-in-the-loop por design: assistentes que estruturam o onboarding mas nunca podem fechá-lo, proveniência em todo fato, conflito que bloqueia, provisionamento idempotente e agentes que qualificam leads e abrem tarefas de customer success." },
+      { name: "Servidores MCP", text: "Servidores MCP em produção com OAuth 2.1 e tokens com escopo: um permite que agentes LLM criem e verifiquem calculadoras financeiras como dado, por uma DSL de expressões segura; o outro expõe uma plataforma canônica de dados de clientes onde agentes propõem fatos e pessoas confirmam." },
       { name: "Plataformas de dados", text: "BigQuery e Postgres/pgvector, modelagem de dados de múltiplas fontes e atribuição multi-canal que nunca inventa um vínculo: quando a taxonomia falha, o item fica pendente e visível." },
       { name: "Cloud e operação", text: "GCP Cloud Run com Cloud SQL, Scheduler e Workload Identity Federation; AWS ECS e Cloudflare. Cutovers de schema com rollback e backup, jobs agendados de dados, releases de segurança (escopos OAuth, CSRF, CSP), E2E com Playwright e runbooks." },
     ],
     casesTitle: "Cases",
-    casesIntro: "Cada case segue o mesmo caminho: problema, domínio, sistema, produção, resultado. Só resultados verificados.",
+    casesIntro: "Prova antes de filosofia: cada case segue problema, domínio, sistema, produção, resultado. Só resultados verificados — número de rigor fica dentro do case, onde ele pertence.",
     readCase: "Ler o case",
     backToCases: "Todos os cases",
     cases: ptCases,
@@ -409,7 +423,7 @@ export const copy: Record<Lang, SiteCopy> = {
     moreTitle: "Mais trabalho",
     moreWork: [
       { title: "Calculadora de ROI com IA", text: "Calculadora de geração de leads com geocodificação e output estruturado GPT para uma agência americana.", tags: ["GPT", "Geocodificação", "Lead gen"] },
-      { title: "Pipeline de sites com gates", text: "Pipeline de agentes em sandbox, da base canônica de clientes até um site Astro no ar, com gates de aprovação humana.", tags: ["Agentes", "Astro", "Cloudflare"] },
+      { title: "Provisionamento idempotente de sites", text: "Uma operação dos fatos confirmados do cliente até repo, Worker e Builds na Cloudflare — retry retomável, nunca duplicado.", tags: ["Provisionamento", "GitHub", "Cloudflare"] },
       { title: "WordPress de alta performance", text: "Builds Bedrock/Composer e landing pages focadas em Core Web Vitals e conversão.", tags: ["WordPress", "CWV", "Conversão"] },
       { title: "E-commerce e front-ends de produto", text: "VTEX B2B/B2C, WooCommerce e interfaces React/Vue/GraphQL.", tags: ["React", "VTEX", "GraphQL"] },
     ],

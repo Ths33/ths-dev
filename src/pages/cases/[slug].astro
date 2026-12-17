@@ -18,6 +18,7 @@ const study = copy.en.cases.find((c) => c.slug === slug)!;
   enPath={`/cases/${slug}/`}
   ptPath={`/pt/cases/${slug}/`}
   ogType="article"
+  study={study}
 >
   <CasePage lang="en" study={study} />
 </Base>
