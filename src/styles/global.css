@@ -294,22 +294,58 @@ body{overflow-x:clip}
 .cv-period{margin:.3rem 0 .7rem;color:var(--violet);font-weight:650;font-size:.9375rem}
 .cv-job ul,.cv-plain{margin:0;padding-left:1.3rem;color:#3E3A55;display:grid;gap:.45rem;max-width:48rem}
 .pg-label{display:block;font-weight:700;margin:1.4rem 0 .5rem}
-.pg-select{min-height:52px;width:100%;max-width:36rem;padding:.7rem 1rem;border:1px solid var(--line);
-  border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+/* shadcn-style controls, replicated in vanilla CSS */
+.pg-select-wrap{position:relative;width:100%;max-width:36rem}
+.pg-select{min-height:52px;width:100%;padding:.7rem 1rem;border:1px solid #B9B0D9;
+  border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1rem;box-shadow:0 1px 2px rgb(23 20 35/.06)}
+.pg-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:52px;
+  padding:.7rem 1rem;border:1px solid #B9B0D9;border-radius:12px;background:#fff;color:var(--ink);
+  font:inherit;font-size:1rem;font-weight:550;text-align:left;cursor:pointer;
+  box-shadow:0 1px 2px rgb(23 20 35/.06);transition:border-color .15s ease,box-shadow .15s ease}
+.pg-select-trigger:hover{border-color:var(--lav-2)}
+.pg-select-trigger[hidden]{display:none}
+.pg-select-value{overflow-wrap:anywhere}
+.pg-chevron{flex:none;color:var(--muted);transition:transform .18s ease}
+.pg-select-wrap.is-open .pg-chevron{transform:rotate(180deg)}
+.pg-listbox{position:absolute;left:0;right:0;top:calc(100% + .45rem);z-index:30;margin:0;padding:.4rem;list-style:none;
+  background:#fff;border:1px solid #D8D0EE;border-radius:16px;box-shadow:0 18px 44px rgb(12 11 17/.18),0 2px 8px rgb(12 11 17/.08);
+  max-height:min(20rem,70vh);overflow:auto;animation:pg-pop .16s ease}
+.pg-listbox[hidden]{display:none}
+.pg-listbox:focus{outline:none}
+.pg-listbox:focus-visible{box-shadow:0 18px 44px rgb(12 11 17/.18),0 0 0 3px var(--violet),0 0 0 7px var(--lav)}
+@keyframes pg-pop{from{opacity:0;transform:translateY(-4px) scale(.99)}to{opacity:1;transform:none}}
+.pg-option{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;
+  padding:.65rem .8rem;border-radius:10px;cursor:pointer;color:var(--ink);font-size:1rem;line-height:1.4}
+.pg-option.is-active{background:var(--lav)}
+.pg-option[aria-selected="true"]{font-weight:700}
+.pg-check{flex:none;color:var(--violet);opacity:0}
+.pg-option[aria-selected="true"] .pg-check{opacity:1}
 .pg-url{margin:1rem 0 0}
 .pg-url code{background:var(--night);color:#EDEAF6;padding:.7rem 1rem;border-radius:12px;display:inline-block;
   font-size:.875rem;overflow-wrap:anywhere}
-.pg-toggle{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
-.pg-btn{min-height:52px;padding:.75rem 1.5rem;border-radius:999px;border:1px solid var(--line);background:#fff;
-  color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
-.pg-btn.is-on{background:var(--night);color:#fff;border-color:var(--night)}
+.pg-consent{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;flex-wrap:wrap}
+.pg-switch{position:relative;flex:none;width:60px;height:36px;min-height:44px;padding:0;border:1px solid #B9B0D9;
+  border-radius:999px;background:#E3DEF4;cursor:pointer;box-shadow:inset 0 1px 3px rgb(23 20 35/.12);
+  transition:background .18s ease,border-color .18s ease}
+.pg-switch.is-on{background:var(--night);border-color:var(--night)}
+.pg-switch-thumb{position:absolute;top:50%;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;
+  border:1px solid #CFC8E6;box-shadow:0 1px 4px rgb(12 11 17/.28);transform:translate(0,-50%);
+  transition:transform .18s ease}
+.pg-switch.is-on .pg-switch-thumb{transform:translate(24px,-50%);border-color:#fff}
+.pg-consent-text{font-weight:700;color:var(--ink)}
 .pg-events{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
-.pg-event{min-height:88px;border:0;border-radius:20px;padding:1.2rem;text-align:left;cursor:pointer;
-  font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:.35rem;transition:transform .18s ease}
-.pg-event:hover{transform:translateY(-2px)}
+.pg-event{min-height:88px;border:1px solid rgb(23 20 35/.08);border-radius:20px;padding:1.2rem;text-align:left;cursor:pointer;
+  font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:.35rem;box-shadow:0 1px 2px rgb(23 20 35/.06);
+  transition:transform .18s ease,box-shadow .18s ease}
+.pg-event:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgb(23 20 35/.10)}
+.pg-event:active{transform:translateY(0) scale(.99)}
 .pg-event strong{font-size:1.15rem}
 .pg-event code{font-size:.875rem;color:#4C4763}
-.pg-reset{margin-top:1.4rem;border:0;cursor:pointer;font-family:inherit}
+.pg-reset{margin-top:1.4rem;min-height:48px;padding:.7rem 1.4rem;border:1px solid #B9B0D9;border-radius:12px;
+  background:#fff;color:var(--ink);font:inherit;font-weight:650;cursor:pointer;
+  box-shadow:0 1px 2px rgb(23 20 35/.06);transition:background .15s ease,border-color .15s ease}
+.pg-reset:hover{background:var(--lav);border-color:var(--lav-2)}
+.pg-reset:active{transform:scale(.99)}
 .pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .pg-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.7rem;min-width:0}
 .pg-panel h3{margin:0 0 1rem;font-size:1.15rem;letter-spacing:-.01em}
@@ -325,6 +361,8 @@ body{overflow-x:clip}
   white-space:pre-wrap;overflow-wrap:anywhere}
 .pg-case-link{margin-top:2rem}
 button:focus-visible,select:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.pg-select-trigger:focus-visible,.pg-switch:focus-visible,.pg-reset:focus-visible,.pg-event:focus-visible{
+  outline:3px solid var(--violet);outline-offset:2px;box-shadow:0 0 0 5px var(--lav)}
 @media (max-width:48rem){
   .pg-events,.pg-grid{grid-template-columns:1fr}
   .cv-skills{grid-template-columns:1fr;gap:.15rem}
@@ -332,8 +370,9 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--violet);outlin
   .pg-banner{padding:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .pg-event{transition:none}
-  .pg-event:hover{transform:none}
+  .pg-event,.pg-select-trigger,.pg-chevron,.pg-switch,.pg-switch-thumb,.pg-reset{transition:none}
+  .pg-event:hover,.pg-event:active,.pg-reset:active{transform:none}
+  .pg-listbox{animation:none}
 }
 @media print{
   @page{size:A4;margin:14mm 15mm}

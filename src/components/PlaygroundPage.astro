@@ -102,19 +102,35 @@ const tones = ["blue", "cream", "lav", "rose"];
     <section class="osot-section">
       <h2>{L.step1}</h2>
       <p>{L.step1Text}</p>
-      <label class="pg-label" for="pg-utm">{L.utmLabel}</label>
-      <select id="pg-utm" class="pg-select">
-        {L.utmOptions.map(([v, label]) => <option value={v}>{label}</option>)}
-      </select>
+      <span class="pg-label" id="pg-utm-label">{L.utmLabel}</span>
+      <div class="pg-select-wrap" data-pg-select>
+        <button type="button" class="pg-select-trigger" id="pg-utm-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="pg-utm-listbox" aria-labelledby="pg-utm-label pg-utm-value" hidden>
+          <span class="pg-select-value" id="pg-utm-value">{L.utmOptions[0][1]}</span>
+          <svg class="pg-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="pg-listbox" id="pg-utm-listbox" role="listbox" aria-labelledby="pg-utm-label" tabindex="-1" hidden>
+          {L.utmOptions.map(([v, label], i) => (
+            <li class="pg-option" role="option" id={`pg-utm-opt-${i}`} aria-selected={i === 0 ? "true" : "false"} data-value={v} data-label={label}>
+              <span class="pg-option-label">{label}</span>
+              <svg class="pg-check" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+          ))}
+        </ul>
+        <select id="pg-utm" class="pg-select" aria-label={L.utmLabel}>
+          {L.utmOptions.map(([v, label]) => <option value={v}>{label}</option>)}
+        </select>
+      </div>
       <p class="pg-url" aria-live="polite"><code data-pg-url>taleshenrique.dev/playground/tracking/?utm_source=meta&amp;utm_medium=cpc&amp;utm_campaign=prospecting_fde</code></p>
     </section>
 
     <section class="osot-section">
       <h2>{L.step2}</h2>
       <p>{L.step2Text}</p>
-      <div class="pg-toggle" role="group" aria-label={L.step2}>
-        <button type="button" class="pg-btn is-on" data-consent="granted" aria-pressed="true">{L.consentGranted}</button>
-        <button type="button" class="pg-btn" data-consent="denied" aria-pressed="false">{L.consentDenied}</button>
+      <div class="pg-consent">
+        <button type="button" class="pg-switch is-on" role="switch" aria-checked="true" aria-labelledby="pg-consent-text" data-consent-switch>
+          <span class="pg-switch-thumb" aria-hidden="true"></span>
+        </button>
+        <span class="pg-consent-text" id="pg-consent-text" aria-live="polite">{L.consentGranted}</span>
       </div>
     </section>
 
@@ -128,7 +144,7 @@ const tones = ["blue", "cream", "lav", "rose"];
           </button>
         ))}
       </div>
-      <button type="button" class="pill pill-dark pg-reset" data-reset>{L.reset}</button>
+      <button type="button" class="pg-reset" data-reset>{L.reset}</button>
       <noscript>
         <p class="osot-note">{L.noscript}</p>
         <pre class="pg-code">{`dataLayer.push({
@@ -174,7 +190,7 @@ const tones = ["blue", "cream", "lav", "rose"];
   </div>
 </article>
 
-<script define:vars={{ pt, emptyText: L.empty, attrEmpty: L.attrEmpty }}>
+<script define:vars={{ pt, emptyText: L.empty, attrEmpty: L.attrEmpty, consentGranted: L.consentGranted, consentDenied: L.consentDenied }}>
   const campaigns = {
     "meta-prospecting": { utm_source: "meta", utm_medium: "cpc", utm_campaign: "prospecting_fde", click_id: "fbclid=IwAR-simulated" },
     "google-search": { utm_source: "google", utm_medium: "cpc", utm_campaign: "search_fde", click_id: "gclid=Cj0K-simulated" },
@@ -267,15 +283,122 @@ const tones = ["blue", "cream", "lav", "rose"];
   }
 
   utmEl.addEventListener("change", renderUrl);
-  document.querySelectorAll("[data-consent]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      consent = btn.dataset.consent;
-      document.querySelectorAll("[data-consent]").forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("is-on", on);
-        b.setAttribute("aria-pressed", String(on));
+
+  // Custom select (shadcn/Radix pattern): native select stays as no-JS fallback.
+  (() => {
+    const wrap = document.querySelector("[data-pg-select]");
+    const trigger = document.querySelector("#pg-utm-trigger");
+    const listbox = document.querySelector("#pg-utm-listbox");
+    const valueEl = document.querySelector("#pg-utm-value");
+    const options = [...listbox.querySelectorAll(".pg-option")];
+    let selected = 0;
+    let active = 0;
+    let open = false;
+    let typeBuffer = "";
+    let typeTimer;
+
+    utmEl.hidden = true;
+    utmEl.setAttribute("aria-hidden", "true");
+    utmEl.tabIndex = -1;
+    trigger.hidden = false;
+
+    function paint() {
+      options.forEach((opt, i) => {
+        opt.setAttribute("aria-selected", String(i === selected));
+        opt.classList.toggle("is-active", open && i === active);
       });
+      listbox.setAttribute("aria-activedescendant", options[active].id);
+      valueEl.textContent = options[selected].dataset.label;
+    }
+    function setOpen(next, focusList = true) {
+      open = next;
+      listbox.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+      wrap.classList.toggle("is-open", open);
+      if (open) {
+        active = selected;
+        paint();
+        options[active].scrollIntoView({ block: "nearest" });
+        if (focusList) listbox.focus();
+      } else {
+        paint();
+      }
+    }
+    function choose(i, refocus = true) {
+      selected = i;
+      active = i;
+      utmEl.value = options[i].dataset.value;
+      paint();
+      renderUrl();
+      setOpen(false);
+      if (refocus) trigger.focus();
+    }
+    function move(delta) {
+      active = (active + delta + options.length) % options.length;
+      paint();
+      options[active].scrollIntoView({ block: "nearest" });
+    }
+    function typeahead(key) {
+      clearTimeout(typeTimer);
+      typeBuffer += key.toLowerCase();
+      typeTimer = setTimeout(() => { typeBuffer = ""; }, 600);
+      const start = open ? active : selected;
+      for (let n = 1; n <= options.length; n++) {
+        const i = (start + n) % options.length;
+        if (options[i].dataset.label.toLowerCase().startsWith(typeBuffer)) {
+          if (open) { active = i; paint(); options[i].scrollIntoView({ block: "nearest" }); }
+          else choose(i);
+          return;
+        }
+      }
+    }
+
+    trigger.addEventListener("click", () => setOpen(!open));
+    trigger.addEventListener("keydown", (e) => {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        setOpen(true);
+        if (e.key === "ArrowUp") move(-1);
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault();
+        choose(e.key === "Home" ? 0 : options.length - 1);
+      } else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        typeahead(e.key);
+      }
     });
+    listbox.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "ArrowDown": e.preventDefault(); move(1); break;
+        case "ArrowUp": e.preventDefault(); move(-1); break;
+        case "Home": e.preventDefault(); active = 0; paint(); break;
+        case "End": e.preventDefault(); active = options.length - 1; paint(); break;
+        case "PageDown": e.preventDefault(); move(3); break;
+        case "PageUp": e.preventDefault(); move(-3); break;
+        case "Enter": case " ": e.preventDefault(); choose(active); break;
+        case "Escape": e.preventDefault(); setOpen(false); trigger.focus(); break;
+        case "Tab": choose(active, false); break;
+        default:
+          if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) typeahead(e.key);
+      }
+    });
+    options.forEach((opt, i) => {
+      opt.addEventListener("pointerenter", () => { active = i; paint(); });
+      opt.addEventListener("click", () => choose(i));
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (open && !wrap.contains(e.target)) setOpen(false);
+    });
+    paint();
+  })();
+
+  const switchEl = document.querySelector("[data-consent-switch]");
+  const consentText = document.querySelector("#pg-consent-text");
+  switchEl.addEventListener("click", () => {
+    const on = consent !== "granted";
+    consent = on ? "granted" : "denied";
+    switchEl.classList.toggle("is-on", on);
+    switchEl.setAttribute("aria-checked", String(on));
+    consentText.textContent = on ? consentGranted : consentDenied;
   });
   document.querySelectorAll("[data-event]").forEach((btn) => {
     btn.addEventListener("click", () => fire(btn.dataset.event));
