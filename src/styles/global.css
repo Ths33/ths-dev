@@ -556,3 +556,12 @@ body.menu-open .site-header{position:fixed;transform:none;visibility:visible;bac
 .job-bullets{margin:.9rem 0 0;padding:0;list-style:none;display:grid;gap:.55rem;max-width:46rem}
 .job-bullets li{position:relative;padding-left:1.4rem;color:#3E3A55;line-height:1.55}
 .job-bullets li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--lav-2)}
+
+/* Phase 8: initial (absolute) header offset — first section of every page
+   clears the header height plus breathing room, mobile and desktop.
+   Covers .hero-inner (home) and .case-hero-inner (cases index, case detail,
+   OSOT/QA, experience, stack, contact, CV, playground), EN + PT. */
+.hero-inner,.case-hero-inner{padding-top:calc(var(--header-h) + clamp(2.5rem,6vw,5rem))}
+@media print{
+  .hero-inner,.case-hero-inner{padding-top:2rem}
+}
