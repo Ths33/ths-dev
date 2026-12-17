@@ -1,0 +1,188 @@
+---
+import { prefix, LINKEDIN_URL, GITHUB_URL, type Lang } from "../content/site";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const p = prefix(lang);
+const pt = lang === "pt";
+
+const L = pt ? {
+  back: "Voltar ao portfólio",
+  download: "Baixar CV (PDF)",
+  hint: "O botão abre a impressão do navegador: escolha “Salvar como PDF”. Página A4 limpa, sem o visual do site.",
+  role: "Forward Deployed Engineer · Full-Stack + Dados + IA Aplicada",
+  meta: "São Paulo, Brasil · Remoto · Canadá / Estados Unidos",
+  links: "LinkedIn: linkedin.com/in/taleshenriquesilva · Portfólio: taleshenrique.dev · Inglês: EF SET C1 Advanced (69/100)",
+  summaryTitle: "Resumo profissional",
+  summary: "Construo e opero produtos de dados + IA em produção, onde times internos e clientes realmente trabalham. Comecei em 2013 como desenvolvedor front-end, passei a full-stack e depois a Tech Lead em publishing de alto tráfego e agências de marketing nos EUA. O que mais importa em trabalho Forward Deployed é o que já faço: trabalhar embutido em times não-técnicos, aprender o domínio rápido e transformar problemas operacionais bagunçados em sistemas usados todo dia. Hoje assumo produtos de ponta a ponta, do problema operacional com stakeholders, passando por modelagem de domínio e dados de múltiplas fontes, até a aplicação em produção, deploy e iteração. Stack pragmática: Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run, AWS ECS e Cloudflare. Assumo o resultado, não só o ticket.",
+  skillsTitle: "Competências",
+  skills: [
+    ["Linguagens", "Python, TypeScript/JavaScript, PHP, SQL, Bash"],
+    ["Backend / APIs", "FastAPI, SQLAlchemy, Alembic, Node/Hono, WordPress (Bedrock, REST, Gutenberg/ACF)"],
+    ["Frontend", "React, Vite, Next.js, Astro, design systems"],
+    ["Dados", "BigQuery, Postgres/pgvector, modelagem de dados, atribuição multi-canal"],
+    ["Cloud / Infra", "GCP (Cloud Run, Cloud SQL, Scheduler, WIF), AWS (ECS, CodeBuild, S3), Cloudflare"],
+    ["IA / Agentes", "Vertex AI (Gemini), servidores MCP (OAuth 2.1, tools, skills), orquestração multi-agente"],
+    ["Qualidade / Ops", "E2E Playwright, pytest/Vitest, CodeQL, Conventional Commits, runbooks/ADRs"],
+    ["MarTech", "GA4, GTM server-side, Meta Ads CAPI, HubSpot, Beehiiv/Mailchimp"],
+  ],
+  expTitle: "Experiência profissional",
+  jobs: [
+    { org: "InvestNews", role: "Forward Deployed Engineer, AI Applications", period: "abr 2025 – presente · São Paulo / Remoto", bullets: [
+      "Plataforma de atribuição editorial (previsto vs. realizado): pipeline híbrido entre YouTube, Instagram, TikTok, LinkedIn, e-mail e ads, que nunca inventa dado quando a taxonomia falha; scorecards em dezenas de milissegundos em produção (Postgres + BigQuery + Cloud Run).",
+      "Servidor MCP com OAuth 2.1 para agentes LLM criarem, atualizarem e verificarem calculadoras financeiras como dado; DSL de expressões segura (whitelist de operadores, sem eval); cerca de 10 calculadoras legadas reconstruídas conforme a Lei 15.270/2025, com suíte de 116 testes e paridade PHP↔JS.",
+      "Plataforma autônoma de qualidade E2E + monitoramento: suíte Playwright (41 checks + 11 calculadoras), dashboard Next.js multi-ambiente, monitor de links com probe duplo e blocklist de segurança, jobs agendados no Cloud Run.",
+      "Cutovers em produção (Alembic, jobs, rollback, backups Cloud SQL) e releases de segurança (escopos OAuth, CSRF, CSP).",
+    ]},
+    { org: "Blue Crocus Solutions", role: "Tech Lead, AI Application Engineering (Freelance)", period: "jan 2026 – presente · Canadá · Remoto · Em paralelo", bullets: [
+      "Plataforma canônica de dados de clientes com proveniência e confirmação humana, exposta via API e servidor MCP: agentes propõem fatos, pessoas confirmam e fecham; onboarding de dias para minutos.",
+      "Pipeline de captação e qualificação de leads (OpenClaw) com Google Maps/Places e Google Business Profile, mais análise de SEO ponta a ponta com modelos Anthropic.",
+      "Monitoramento de saúde do cliente com agentes que criam e atribuem tarefas no Monday.com para customer success.",
+      "Tracking MarTech ponta a ponta: GTM server-side, Meta Ads CAPI, HubSpot CRM e atribuição PPC (Google/Meta).",
+      "WordPress de alta performance (Bedrock/Composer) e landing pages focadas em Core Web Vitals e conversão.",
+    ]},
+    { org: "Olly Olly", role: "Senior WordPress Developer", period: "dez 2024 – jan 2026 · Austin, Texas, EUA · Remoto", bullets: [
+      "Meta Ads CAPI, HubSpot, GTM e APIs REST customizadas para atribuição precisa e tracking cross-domain.",
+      "Reconstrução do site institucional em blocos Gutenberg (Cursor + Figma MCP) com validação E2E Playwright.",
+      "Calculadora de ROI com IA para geração de leads (geocodificação + output estruturado GPT).",
+    ]},
+    { org: "Boulder SEO Marketing", role: "Full Stack Developer (foco em SEO)", period: "set 2023 – dez 2024 · Colorado, EUA · Remoto · Contractor", bullets: [
+      "Sites WordPress customizados otimizados para Core Web Vitals, schema.org e SEO técnico; integrações HubSpot, GA4 e GTM ligadas a decisões de marketing.",
+    ]},
+    { org: "Grupo Suno", role: "Tech Lead", period: "out 2022 – mai 2023 · São Paulo, Brasil · Híbrido", bullets: [
+      "Tech Lead de portal de notícias de alto tráfego: Core Web Vitals, performance, entrega contínua e Google Web Stories; alinhamento de engenharia, SEO e redação.",
+    ]},
+    { org: "Bydrec, Inc.", role: "Full-Stack Developer", period: "mar 2022 – ago 2022 · São Francisco, EUA · Remoto · React, Vue, Node, PHP, GraphQL", bullets: [] },
+    { org: "Agência 2B Digital", role: "Full Stack Developer", period: "out 2021 – mai 2022 · São Paulo · Híbrido · React + VTEX (e-commerce B2B/B2C)", bullets: [] },
+    { org: "DOC", role: "Full Stack Developer", period: "fev 2021 – jan 2022 · Rio de Janeiro · Remoto · WordPress + WooCommerce", bullets: [] },
+    { org: "OKN Group", role: "Scrum Master / PM → Frontend Developer", period: "jun 2013 – jun 2019 · São Paulo · Do front-end à liderança de entrega com Scrum/Kanban", bullets: [] },
+  ],
+  eduTitle: "Formação e certificações",
+  edu: [
+    "Fundação Getulio Vargas — CST em Gestão Financeira (fev 2022 – dez 2024, pausado)",
+    "Impacta Tecnologia — CST em Análise e Desenvolvimento de Sistemas (2012 – 2014)",
+    "EF SET English Certificate — 69/100 (C1 Advanced) — nov 2025",
+    "Semrush SEO Crash Course com Brian Dean — jan 2025",
+  ],
+  langTitle: "Idiomas",
+  langs: "Português (nativo) · Inglês (C1 Advanced, EF SET 69/100) · Espanhol (conhecimento de trabalho)",
+} : {
+  back: "Back to portfolio",
+  download: "Download CV (PDF)",
+  hint: "The button opens your browser print dialog: choose “Save as PDF”. Clean A4 page, without the site chrome.",
+  role: "Forward Deployed Engineer · Full-Stack + Data + Applied AI",
+  meta: "São Paulo, Brazil · Remote · Canada / United States",
+  links: "LinkedIn: linkedin.com/in/taleshenriquesilva · Portfolio: taleshenrique.dev · English: EF SET C1 Advanced (69/100)",
+  summaryTitle: "Professional summary",
+  summary: "I build and operate data + AI products in production, where internal teams and customers actually work. I started in 2013 as a front-end developer, moved into full-stack, and then into Tech Lead roles in high-traffic publishing and US marketing agencies. What matters most in Forward Deployed work is what I already do: embed with non-technical teams, learn the domain fast, and turn messy operational problems into systems people use every day. Today I own products end to end, from the operational problem with stakeholders, through domain and multi-source data modeling, to the production app, deployment, and iteration. Pragmatic stack: Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run, AWS ECS, and Cloudflare. I own the outcome, not just the ticket.",
+  skillsTitle: "Skills",
+  skills: [
+    ["Languages", "Python, TypeScript/JavaScript, PHP, SQL, Bash"],
+    ["Backend / APIs", "FastAPI, SQLAlchemy, Alembic, Node/Hono, WordPress (Bedrock, REST, Gutenberg/ACF)"],
+    ["Frontend", "React, Vite, Next.js, Astro, design systems"],
+    ["Data", "BigQuery, Postgres/pgvector, data modeling, multi-channel attribution"],
+    ["Cloud / Infra", "GCP (Cloud Run, Cloud SQL, Scheduler, WIF), AWS (ECS, CodeBuild, S3), Cloudflare"],
+    ["AI / Agents", "Vertex AI (Gemini), MCP servers (OAuth 2.1, tools, skills), multi-agent orchestration"],
+    ["Quality / Ops", "Playwright E2E, pytest/Vitest, CodeQL, Conventional Commits, runbooks/ADRs"],
+    ["MarTech", "GA4, server-side GTM, Meta Ads CAPI, HubSpot, Beehiiv/Mailchimp"],
+  ],
+  expTitle: "Professional experience",
+  jobs: [
+    { org: "InvestNews", role: "Forward Deployed Engineer, AI Applications", period: "Apr 2025 – Present · São Paulo / Remote", bullets: [
+      "Editorial campaign attribution platform (planned vs. actual): hybrid pipeline across YouTube, Instagram, TikTok, LinkedIn, email and ads that never fabricates data when taxonomy fails; scorecards in tens of milliseconds in production (Postgres + BigQuery + Cloud Run).",
+      "MCP server with OAuth 2.1 letting LLM agents create, update and verify financial calculators as data; safe expression DSL (operator whitelist, no eval); rebuilt ~10 legacy calculators under Brazil's Law 15.270/2025, with a 116-test suite and PHP↔JS parity checks.",
+      "Autonomous E2E quality + health platform: Playwright suite (41 checks + 11 calculators), multi-environment Next.js dashboard, dual-probe link monitor with a security blocklist, scheduled Cloud Run jobs.",
+      "Owned production cutovers (Alembic, jobs, rollback, Cloud SQL backups) and security releases (OAuth scopes, CSRF, CSP).",
+    ]},
+    { org: "Blue Crocus Solutions", role: "Tech Lead, AI Application Engineering (Freelance)", period: "Jan 2026 – Present · Canada · Remote · In parallel", bullets: [
+      "Canonical client-data platform with provenance and human confirmation, exposed via API and MCP server: agents propose facts, people confirm and close; onboarding from days to minutes.",
+      "Lead capture and qualification pipeline (OpenClaw) with Google Maps/Places and Google Business Profile, plus end-to-end SEO analysis with Anthropic models.",
+      "Client-health monitoring with agents that create and assign Monday.com tasks for customer success.",
+      "End-to-end MarTech tracking: server-side GTM, Meta Ads CAPI, HubSpot CRM, and PPC attribution (Google/Meta).",
+      "High-performance WordPress (Bedrock/Composer) and landing pages focused on Core Web Vitals and conversion.",
+    ]},
+    { org: "Olly Olly", role: "Senior WordPress Developer", period: "Dec 2024 – Jan 2026 · Austin, Texas, USA · Remote", bullets: [
+      "Meta Ads CAPI, HubSpot, GTM, and custom REST APIs for accurate attribution and cross-domain tracking.",
+      "Rebuilt the institutional site with Gutenberg Blocks (Cursor + Figma MCP) with Playwright E2E validation.",
+      "AI ROI calculator for lead generation (geocoding + structured GPT output).",
+    ]},
+    { org: "Boulder SEO Marketing", role: "Full Stack Developer (SEO Focus)", period: "Sep 2023 – Dec 2024 · Colorado, USA · Remote · Contractor", bullets: [
+      "Custom WordPress sites optimized for Core Web Vitals, schema.org, and technical SEO; HubSpot, GA4, and GTM integrations tied to marketing decisions.",
+    ]},
+    { org: "Grupo Suno", role: "Tech Lead", period: "Oct 2022 – May 2023 · São Paulo, Brazil · Hybrid", bullets: [
+      "Tech Lead for a high-traffic news portal: Core Web Vitals, performance, continuous delivery, and Google Web Stories; aligned engineering, SEO, and editorial teams.",
+    ]},
+    { org: "Bydrec, Inc.", role: "Full-Stack Developer", period: "Mar 2022 – Aug 2022 · San Francisco, USA · Remote · React, Vue, Node, PHP, GraphQL", bullets: [] },
+    { org: "Agência 2B Digital", role: "Full Stack Developer", period: "Oct 2021 – May 2022 · São Paulo · Hybrid · React + VTEX (B2B/B2C e-commerce)", bullets: [] },
+    { org: "DOC", role: "Full Stack Developer", period: "Feb 2021 – Jan 2022 · Rio de Janeiro · Remote · WordPress + WooCommerce", bullets: [] },
+    { org: "OKN Group", role: "Scrum Master / PM → Frontend Developer", period: "Jun 2013 – Jun 2019 · São Paulo · From front-end to delivery leadership with Scrum/Kanban", bullets: [] },
+  ],
+  eduTitle: "Education & certifications",
+  edu: [
+    "Fundação Getulio Vargas — CST in Financial Management (Feb 2022 – Dec 2024, paused)",
+    "Impacta Tecnologia — CST in Systems Analysis and Development (2012 – 2014)",
+    "EF SET English Certificate — 69/100 (C1 Advanced) — Nov 2025",
+    "Semrush SEO Crash Course with Brian Dean — Jan 2025",
+  ],
+  langTitle: "Languages",
+  langs: "Portuguese (native) · English (C1 Advanced, EF SET 69/100) · Spanish (working knowledge)",
+};
+---
+
+<article class="cv-page">
+  <header class="case-hero cv-hero">
+    <div class="case-hero-inner">
+      <a class="back-pill no-print" href={`${p}/`}>← {L.back}</a>
+      <h1>Tales Henrique<span class="brand-dot">.</span></h1>
+      <p class="case-lead">{L.role}</p>
+      <p class="cv-meta">{L.meta}</p>
+      <p class="cv-meta"><a href={LINKEDIN_URL} rel="me noopener">linkedin.com/in/taleshenriquesilva</a> · <a href={`${p}/`}>taleshenrique.dev</a> · <a href={GITHUB_URL} rel="me noopener">github.com/Ths33</a></p>
+      <div class="hero-actions cv-actions no-print">
+        <button class="pill pill-light" type="button" data-print>{L.download} ↓</button>
+      </div>
+      <p class="cv-hint no-print">{L.hint}</p>
+      <p class="cv-print-links">{L.links}</p>
+    </div>
+  </header>
+
+  <div class="cv-body">
+    <section class="cv-section">
+      <h2>{L.summaryTitle}</h2>
+      <p>{L.summary}</p>
+    </section>
+
+    <section class="cv-section">
+      <h2>{L.skillsTitle}</h2>
+      <dl class="cv-skills">
+        {L.skills.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+      </dl>
+    </section>
+
+    <section class="cv-section">
+      <h2>{L.expTitle}</h2>
+      {L.jobs.map((j) => (
+        <article class="cv-job">
+          <h3>{j.org} <span>· {j.role}</span></h3>
+          <p class="cv-period">{j.period}</p>
+          {j.bullets.length > 0 && (
+            <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <section class="cv-section">
+      <h2>{L.eduTitle}</h2>
+      <ul class="cv-plain">{L.edu.map((e) => <li>{e}</li>)}</ul>
+    </section>
+
+    <section class="cv-section">
+      <h2>{L.langTitle}</h2>
+      <p>{L.langs}</p>
+    </section>
+  </div>
+</article>
+
+<script>
+  document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+</script>

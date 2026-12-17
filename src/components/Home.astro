@@ -74,6 +74,7 @@ const howBlocks = pt
     <p class="hero-langs">{pt ? "Português nativo · Inglês C1 Advanced (EF SET 69/100) · Espanhol de trabalho · Remoto Brasil / Canadá / EUA" : "Portuguese native · English C1 Advanced (EF SET 69/100) · Spanish working knowledge · Remote Brazil / Canada / US"}</p>
     <div class="hero-actions">
       <a class="pill pill-light" href="#cases">{t.hero.cta} ↓</a>
+      <a class="pill pill-ghost" href={`${p}/cv/`}>{pt ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
       <a class="pill pill-ghost" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary} ↗</a>
     </div>
   </div>
@@ -94,7 +95,7 @@ const howBlocks = pt
   <p class="section-intro">{t.casesIntro}</p>
   <div class="case-grid">
     {t.cases.map((c, i) => (
-      <article class={`case-card tone-${tones[i]}`}>
+      <article class={`case-card tone-${tones[i % tones.length]}`}>
         <div class="case-head">
           <p class="case-domain">{c.kicker}</p>
           <p class="case-metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></p>
@@ -154,12 +155,19 @@ const howBlocks = pt
   <h2 class="section-title">{t.competenciesTitle}</h2>
   <div class="cap-grid">
     {t.competencies.map((c, i) => (
-      <article class={`cap-card tone-${tones[i]}`}>
+      <article class={`cap-card tone-${tones[i % tones.length]}`}>
         <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
         <h3>{c.name}</h3>
         <p>{c.text}</p>
       </article>
     ))}
+  </div>
+  <div class="pg-banner tone-cream">
+    <div>
+      <h3>{pt ? "Tracking, demonstrado ao vivo" : "Tracking, demonstrated live"}</h3>
+      <p>{pt ? "Funil simulado no navegador: dataLayer, consentimento, UTM, GA4 e Meta CAPI com deduplicação por event_id. Nenhum evento real é enviado." : "A simulated funnel in your browser: dataLayer, consent, UTMs, GA4 and Meta CAPI with event_id deduplication. No real event is sent."}</p>
+    </div>
+    <a class="pill pill-dark" href={`${p}/playground/tracking/`}>{pt ? "Abrir o playground" : "Open the playground"} →</a>
   </div>
 </section>
 
@@ -211,7 +219,8 @@ const howBlocks = pt
     <h2>{pt ? "Vamos construir o próximo sistema?" : "Let's build the next system"}</h2>
     <p>{t.contactText}</p>
     <div class="hero-actions">
-      <a class="pill pill-light" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel} ↗</a>
+      <a class="pill pill-light" href={`${p}/cv/`}>{pt ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
+      <a class="pill pill-ghost" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel} ↗</a>
       <a class="pill pill-ghost" href={GITHUB_URL} rel="me noopener">{t.githubLabel} ↗</a>
     </div>
     <p class="cta-handles">linkedin.com/in/taleshenriquesilva · github.com/Ths33</p>

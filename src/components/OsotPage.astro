@@ -322,7 +322,7 @@ const L = pt ? {
     <h2>{t.casesTitle}</h2>
     <ul>
       {others.map((c) => (
-        <li class={`more-case tone-${tones[t.cases.indexOf(c)]}`}>
+        <li class={`more-case tone-${tones[t.cases.indexOf(c) % tones.length]}`}>
           <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
           <span>{c.kicker} · {c.metric}</span>
         </li>

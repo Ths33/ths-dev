@@ -1,0 +1,291 @@
+---
+import { prefix, type Lang } from "../content/site";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const p = prefix(lang);
+const pt = lang === "pt";
+
+const L = pt ? {
+  back: "Case de mensuração MarTech",
+  kicker: "Playground · Mensuração MarTech",
+  title: "Tracking que se sustenta, demonstrado ao vivo",
+  lead: "Um funil simulado, 100% no seu navegador: nenhum evento real é enviado, nenhuma chamada externa é feita. Dispare os eventos, alterne o consentimento e veja o que o dataLayer, o GA4 e a Meta CAPI receberiam, com deduplicação entre cliente e servidor.",
+  step1: "1. De onde veio a visita (UTM)",
+  step1Text: "A atribuição nasce na URL. Escolha a campanha simulada; os parâmetros são capturados na entrada e acompanham todos os eventos da sessão.",
+  utmLabel: "Campanha simulada",
+  utmOptions: [
+    ["meta-prospecting", "Meta Ads · prospecção (utm_source=meta, utm_medium=cpc)"],
+    ["google-search", "Google Ads · busca (utm_source=google, utm_medium=cpc)"],
+    ["newsletter", "Newsletter · e-mail (utm_source=beehiiv, utm_medium=email)"],
+    ["organic", "Orgânico · sem UTM"],
+  ],
+  step2: "2. Consentimento",
+  step2Text: "Consent Mode na prática: com consentimento negado, eventos de marketing não disparam para as plataformas; o que resta é medição agregada e modelada. Alterne e dispare de novo para comparar.",
+  consentGranted: "Consentimento concedido",
+  consentDenied: "Consentimento negado",
+  step3: "3. Dispare o funil",
+  step3Text: "Cada clique empurra um evento para o dataLayer. Lead e compra também geram o evento server-side equivalente, com o mesmo event_id: é assim que a deduplicação cliente/servidor funciona na Meta CAPI.",
+  events: [["page_view", "Ver página"], ["generate_lead", "Virar lead"], ["purchase", "Comprar (R$ 499)"]],
+  reset: "Reiniciar simulação",
+  panels: {
+    dl: "dataLayer (navegador)",
+    ga4: "GA4 · payload do evento",
+    capi: "Meta CAPI · server-side",
+    attr: "Resultado de atribuição",
+  },
+  empty: "Nenhum evento ainda. Dispare o primeiro passo do funil.",
+  attrEmpty: "Dispare uma compra para ver a atribuição fechar o ciclo clique → receita.",
+  noscript: "Sem JavaScript, a simulação não roda, mas o princípio é este: evento no dataLayer com UTM capturado, consentimento decidindo o que dispara, e o mesmo event_id no cliente e no servidor para deduplicar. Exemplo de payload abaixo.",
+  howTitle: "O que isso demonstra",
+  how: [
+    { h: "Server-side primeiro", b: "GTM server-side e Meta CAPI tiram a coleta do navegador: ad blocker, troca de domínio e cookie curto deixam de apagar a conversão." },
+    { h: "Deduplicação por event_id", b: "Cliente e servidor enviam o mesmo evento com o mesmo id; a plataforma conta uma vez, com a qualidade do sinal do servidor." },
+    { h: "Consentimento como regra, não banner", b: "Negado significa não disparar marketing. O sistema respeita a escolha e a medição continua honesta, com modelagem onde a lei permite." },
+    { h: "Atribuição até o CRM", b: "UTM e click ids acompanham o lead até o HubSpot: orçamento se decide por pipeline medido, não pelo número que a plataforma reporta." },
+  ],
+  caseLink: "Ver o case completo de mensuração",
+} : {
+  back: "MarTech measurement case",
+  kicker: "Playground · MarTech measurement",
+  title: "Tracking that holds up, demonstrated live",
+  lead: "A simulated funnel, 100% in your browser: no real event is sent, no external call is made. Fire the events, flip consent, and see what the dataLayer, GA4 and Meta CAPI would receive, with client/server deduplication.",
+  step1: "1. Where the visit came from (UTM)",
+  step1Text: "Attribution is born in the URL. Pick the simulated campaign; the parameters are captured on entry and ride along with every event in the session.",
+  utmLabel: "Simulated campaign",
+  utmOptions: [
+    ["meta-prospecting", "Meta Ads · prospecting (utm_source=meta, utm_medium=cpc)"],
+    ["google-search", "Google Ads · search (utm_source=google, utm_medium=cpc)"],
+    ["newsletter", "Newsletter · email (utm_source=beehiiv, utm_medium=email)"],
+    ["organic", "Organic · no UTM"],
+  ],
+  step2: "2. Consent",
+  step2Text: "Consent Mode in practice: with consent denied, marketing events do not fire to the platforms; what remains is aggregate, modeled measurement. Flip it and fire again to compare.",
+  consentGranted: "Consent granted",
+  consentDenied: "Consent denied",
+  step3: "3. Fire the funnel",
+  step3Text: "Each click pushes an event to the dataLayer. Lead and purchase also generate the matching server-side event with the same event_id: that is how client/server deduplication works on Meta CAPI.",
+  events: [["page_view", "View page"], ["generate_lead", "Become a lead"], ["purchase", "Purchase (R$ 499)"]],
+  reset: "Reset simulation",
+  panels: {
+    dl: "dataLayer (browser)",
+    ga4: "GA4 · event payload",
+    capi: "Meta CAPI · server-side",
+    attr: "Attribution result",
+  },
+  empty: "No events yet. Fire the first funnel step.",
+  attrEmpty: "Fire a purchase to see attribution close the click → revenue loop.",
+  noscript: "Without JavaScript the simulation does not run, but the principle is this: a dataLayer event with captured UTMs, consent deciding what fires, and the same event_id on client and server for deduplication. Example payload below.",
+  howTitle: "What this demonstrates",
+  how: [
+    { h: "Server-side first", b: "Server-side GTM and Meta CAPI move collection off the browser: ad blockers, domain hops and short-lived cookies stop erasing conversions." },
+    { h: "Deduplication by event_id", b: "Client and server send the same event with the same id; the platform counts it once, with the server's signal quality." },
+    { h: "Consent as a rule, not a banner", b: "Denied means marketing does not fire. The system respects the choice and measurement stays honest, with modeling where the law allows." },
+    { h: "Attribution into the CRM", b: "UTMs and click ids follow the lead into HubSpot: budget gets decided by measured pipeline, not by the number the platform reports." },
+  ],
+  caseLink: "See the full measurement case",
+};
+const tones = ["blue", "cream", "lav", "rose"];
+---
+
+<article class="case-page pg-page">
+  <header class="case-hero">
+    <div class="case-hero-inner">
+      <a class="back-pill" href={`${p}/cases/martech-measurement-stack/`}>← {L.back}</a>
+      <p class="case-domain case-domain-dark">{L.kicker}</p>
+      <h1>{L.title}</h1>
+      <p class="case-lead">{L.lead}</p>
+    </div>
+  </header>
+
+  <div class="osot-body">
+    <section class="osot-section">
+      <h2>{L.step1}</h2>
+      <p>{L.step1Text}</p>
+      <label class="pg-label" for="pg-utm">{L.utmLabel}</label>
+      <select id="pg-utm" class="pg-select">
+        {L.utmOptions.map(([v, label]) => <option value={v}>{label}</option>)}
+      </select>
+      <p class="pg-url" aria-live="polite"><code data-pg-url>taleshenrique.dev/playground/tracking/?utm_source=meta&amp;utm_medium=cpc&amp;utm_campaign=prospecting_fde</code></p>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.step2}</h2>
+      <p>{L.step2Text}</p>
+      <div class="pg-toggle" role="group" aria-label={L.step2}>
+        <button type="button" class="pg-btn is-on" data-consent="granted" aria-pressed="true">{L.consentGranted}</button>
+        <button type="button" class="pg-btn" data-consent="denied" aria-pressed="false">{L.consentDenied}</button>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.step3}</h2>
+      <p>{L.step3Text}</p>
+      <div class="pg-events">
+        {L.events.map(([ev, label], i) => (
+          <button type="button" class={`pg-event tone-${tones[i]}`} data-event={ev}>
+            <strong>{label}</strong><code>{ev}</code>
+          </button>
+        ))}
+      </div>
+      <button type="button" class="pill pill-dark pg-reset" data-reset>{L.reset}</button>
+      <noscript>
+        <p class="osot-note">{L.noscript}</p>
+        <pre class="pg-code">{`dataLayer.push({
+  event: "purchase",
+  event_id: "evt_9f3ka21",
+  value: 499.00, currency: "BRL",
+  utm_source: "meta", utm_medium: "cpc",
+  consent: { ad_storage: "granted" }
+})`}</pre>
+      </noscript>
+    </section>
+
+    <section class="osot-section" aria-live="polite">
+      <div class="pg-grid">
+        <article class="pg-panel">
+          <h3>{L.panels.dl}</h3>
+          <ol class="pg-log" data-pg-log><li class="pg-empty">{L.empty}</li></ol>
+        </article>
+        <article class="pg-panel">
+          <h3>{L.panels.ga4}</h3>
+          <pre class="pg-code" data-pg-ga4>{L.empty}</pre>
+        </article>
+        <article class="pg-panel">
+          <h3>{L.panels.capi}</h3>
+          <pre class="pg-code" data-pg-capi>{L.empty}</pre>
+        </article>
+        <article class="pg-panel pg-panel-attr">
+          <h3>{L.panels.attr}</h3>
+          <p data-pg-attr>{L.attrEmpty}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="osot-section">
+      <h2>{L.howTitle}</h2>
+      <div class="osot-cards osot-cards-2">
+        {L.how.map((c, i) => (
+          <article class={`osot-card tone-${tones[i]}`}><h3>{c.h}</h3><p>{c.b}</p></article>
+        ))}
+      </div>
+      <p class="pg-case-link"><a class="pill pill-dark" href={`${p}/cases/martech-measurement-stack/`}>{L.caseLink} →</a></p>
+    </section>
+  </div>
+</article>
+
+<script define:vars={{ pt, emptyText: L.empty, attrEmpty: L.attrEmpty }}>
+  const campaigns = {
+    "meta-prospecting": { utm_source: "meta", utm_medium: "cpc", utm_campaign: "prospecting_fde", click_id: "fbclid=IwAR-simulated" },
+    "google-search": { utm_source: "google", utm_medium: "cpc", utm_campaign: "search_fde", click_id: "gclid=Cj0K-simulated" },
+    "newsletter": { utm_source: "beehiiv", utm_medium: "email", utm_campaign: "weekly_digest", click_id: null },
+    "organic": { utm_source: null, utm_medium: null, utm_campaign: null, click_id: null },
+  };
+  let consent = "granted";
+  let seq = 0;
+  const logEl = document.querySelector("[data-pg-log]");
+  const ga4El = document.querySelector("[data-pg-ga4]");
+  const capiEl = document.querySelector("[data-pg-capi]");
+  const attrEl = document.querySelector("[data-pg-attr]");
+  const urlEl = document.querySelector("[data-pg-url]");
+  const utmEl = document.querySelector("#pg-utm");
+
+  const capiNames = { generate_lead: "Lead", purchase: "Purchase" };
+  const money = (v) => pt ? `R$ ${v.toFixed(2).replace(".", ",")}` : `R$ ${v.toFixed(2)}`;
+
+  function campaign() { return campaigns[utmEl.value]; }
+  function renderUrl() {
+    const c = campaign();
+    const qs = c.utm_source
+      ? `?utm_source=${c.utm_source}&utm_medium=${c.utm_medium}&utm_campaign=${c.utm_campaign}${c.click_id ? "&" + c.click_id : ""}`
+      : "";
+    urlEl.textContent = `taleshenrique.dev${pt ? "/pt" : ""}/playground/tracking/${qs}`;
+  }
+  function pushLog(text, blocked) {
+    logEl.querySelector(".pg-empty")?.remove();
+    const li = document.createElement("li");
+    li.textContent = text;
+    if (blocked) li.className = "pg-blocked";
+    logEl.prepend(li);
+  }
+  function fire(name) {
+    seq += 1;
+    const c = campaign();
+    const eventId = `evt_${name.slice(0, 2)}${seq}${Math.random().toString(36).slice(2, 6)}`;
+    const value = name === "purchase" ? 499 : name === "generate_lead" ? 120 : null;
+    const dl = { event: name, event_id: eventId, ...(value ? { value, currency: "BRL" } : {}),
+      ...(c.utm_source ? { utm_source: c.utm_source, utm_medium: c.utm_medium, utm_campaign: c.utm_campaign } : {}),
+      consent: { ad_storage: consent, analytics_storage: consent } };
+    pushLog(`dataLayer.push(${JSON.stringify(dl)})`, false);
+
+    if (consent === "denied") {
+      ga4El.textContent = pt
+        ? "Consentimento negado: nenhum evento de marketing disparado.\nGA4 recebe apenas ping agregado/modelado (Consent Mode)."
+        : "Consent denied: no marketing event fired.\nGA4 receives only an aggregate/modeled ping (Consent Mode).";
+      capiEl.textContent = pt
+        ? "Meta CAPI: nada enviado. Sem consentimento, sem evento server-side."
+        : "Meta CAPI: nothing sent. No consent, no server-side event.";
+      if (name === "purchase") {
+        attrEl.textContent = pt
+          ? `Compra de ${money(499)} sem consentimento: a receita existe, mas não é atribuível a ${c.utm_source ?? "origem alguma"} no nível do usuário. É exatamente por isso que consentimento e server-side precisam andar juntos.`
+          : `${money(499)} purchase without consent: the revenue exists, but it is not attributable to ${c.utm_source ?? "any source"} at user level. Exactly why consent and server-side have to move together.`;
+      }
+      return;
+    }
+
+    ga4El.textContent = JSON.stringify({
+      event_name: name,
+      params: { ...(value ? { value, currency: "BRL" } : {}),
+        session_source: c.utm_source ?? "(direct)", session_medium: c.utm_medium ?? "(none)",
+        session_campaign: c.utm_campaign ?? "(not set)" },
+    }, null, 2);
+
+    if (capiNames[name]) {
+      capiEl.textContent = JSON.stringify({
+        event_name: capiNames[name],
+        event_id: eventId,
+        action_source: "website",
+        user_data: { fbp: "fb.1.simulated", ...(c.click_id?.startsWith("fbclid") ? { fbc: "fb.1.simulated-click" } : {}) },
+        custom_data: { value, currency: "BRL" },
+        note: pt ? "mesmo event_id do navegador = deduplicado, contado uma vez"
+                 : "same event_id as the browser = deduplicated, counted once",
+      }, null, 2);
+    } else {
+      capiEl.textContent = pt
+        ? "page_view fica no navegador/GA4. Lead e compra ganham o par server-side com o mesmo event_id."
+        : "page_view stays in the browser/GA4. Lead and purchase get the server-side pair with the same event_id.";
+    }
+
+    if (name === "purchase") {
+      const src = c.utm_source
+        ? `${c.utm_source} / ${c.utm_medium} / ${c.utm_campaign}`
+        : (pt ? "orgânico/direto (sem UTM)" : "organic/direct (no UTM)");
+      attrEl.textContent = pt
+        ? `${money(499)} atribuídos a ${src}. O clique, o lead e a compra compartilham UTM e event_id, então o CRM fecha o ciclo: orçamento por pipeline medido, não por número de plataforma.`
+        : `${money(499)} attributed to ${src}. Click, lead and purchase share UTMs and event_id, so the CRM closes the loop: budget by measured pipeline, not platform-reported numbers.`;
+    }
+  }
+
+  utmEl.addEventListener("change", renderUrl);
+  document.querySelectorAll("[data-consent]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      consent = btn.dataset.consent;
+      document.querySelectorAll("[data-consent]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    });
+  });
+  document.querySelectorAll("[data-event]").forEach((btn) => {
+    btn.addEventListener("click", () => fire(btn.dataset.event));
+  });
+  document.querySelector("[data-reset]").addEventListener("click", () => {
+    seq = 0;
+    logEl.innerHTML = `<li class="pg-empty">${emptyText}</li>`;
+    ga4El.textContent = emptyText;
+    capiEl.textContent = emptyText;
+    attrEl.textContent = attrEmpty;
+  });
+  renderUrl();
+</script>
