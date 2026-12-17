@@ -9,11 +9,11 @@ const pt = lang === "pt";
 
 const stickers = pt
   ? [
-      { label: "13 anos · Tech Lead", cls: "st-1" },
+      { label: "13 anos em tech · Tech Lead", cls: "st-1" },
       { label: "dias → minutos", cls: "st-2" },
     ]
   : [
-      { label: "13 yrs · Tech Lead", cls: "st-1" },
+      { label: "13 yrs in tech · Tech Lead", cls: "st-1" },
       { label: "days → minutes", cls: "st-2" },
     ];
 
@@ -55,12 +55,12 @@ const howBlocks = pt
   <div class="hero-inner">
     <p class="hero-hello">
       <span class="hello-dot" aria-hidden="true"></span>
-      {pt ? "Tales Henrique · Forward Deployed Engineer — São Paulo, remoto" : "Tales Henrique · Forward Deployed Engineer — São Paulo, remote"}
+      {pt ? "São Paulo, remoto — Brasil / Canadá / EUA" : "São Paulo, remote — Brazil / Canada / US"}
     </p>
     <div class="hero-title-wrap">
       <h1 class="hero-title">
-        <span>Forward</span>
-        <span class="hero-title-second">Deployed</span>
+        <span>Tales</span>
+        <span class="hero-title-second">Henrique</span>
       </h1>
       {stickers.map((s) => (
         <span class={`sticker ${s.cls}`} aria-hidden="true">
@@ -69,6 +69,7 @@ const howBlocks = pt
         </span>
       ))}
     </div>
+    <p class="hero-role">{pt ? "Forward Deployed Engineer · Full-Stack + Dados + IA Aplicada" : "Forward Deployed Engineer · Full-Stack + Data + Applied AI"}</p>
     <p class="hero-lead">{t.hero.headline}</p>
     <p class="hero-sub">{t.hero.lead}</p>
     <p class="hero-langs">{pt ? "Português nativo · Inglês C1 Advanced (EF SET 69/100) · Espanhol de trabalho · Remoto Brasil / Canadá / EUA" : "Portuguese native · English C1 Advanced (EF SET 69/100) · Spanish working knowledge · Remote Brazil / Canada / US"}</p>
@@ -145,7 +146,7 @@ const howBlocks = pt
         <ul class="checks">
           {b.checks.map((c) => <li>{c}</li>)}
         </ul>
-        <a class="pill pill-dark" href="#cases">{pt ? "Ver em cases reais" : "See it in real cases"} →</a>
+        <a class="pill pill-dark" href="#cases">{pt ? "Ver em casos reais" : "See it in real cases"} →</a>
       </div>
     </article>
   ))}
@@ -167,7 +168,7 @@ const howBlocks = pt
       <h3>{pt ? "Tracking, demonstrado ao vivo" : "Tracking, demonstrated live"}</h3>
       <p>{pt ? "Funil simulado no navegador: dataLayer, consentimento, UTM, GA4 e Meta CAPI com deduplicação por event_id. Nenhum evento real é enviado." : "A simulated funnel in your browser: dataLayer, consent, UTMs, GA4 and Meta CAPI with event_id deduplication. No real event is sent."}</p>
     </div>
-    <a class="pill pill-dark" href={`${p}/playground/tracking/`}>{pt ? "Abrir o playground" : "Open the playground"} →</a>
+    <a class="pill pill-dark" href={`${p}/playground/tracking/`}>{pt ? "Abrir a demonstração" : "Open the playground"} →</a>
   </div>
 </section>
 

@@ -364,3 +364,34 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--violet);outlin
   .cv-period{color:#444;font-size:9.5pt}
   a{color:#111;text-decoration:none}
 }
+
+/* Phase 4: hamburger menu, flag switcher, calmer hero */
+.header-controls{display:flex;align-items:center;justify-content:flex-end;gap:.6rem}
+.lang-switch{display:flex;gap:.35rem;align-items:center}
+.flag{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1px solid transparent}
+.flag svg{width:24px;height:16px;border-radius:3px;display:block}
+a.flag{opacity:.55}
+a.flag:hover{opacity:1;background:#ffffff1a}
+.flag.is-current{border-color:#ffffff66;background:#ffffff14}
+.menu-btn{display:none;align-items:center;justify-content:center;min-width:48px;min-height:48px;border-radius:999px;
+  border:1px solid #ffffff40;background:transparent;color:#fff;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+.menu-btn[aria-expanded="true"]{background:#ffffff1f}
+.hero-role{margin:2rem auto 0;color:var(--lav);font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:650;letter-spacing:.01em}
+.hero-role + .hero-lead{margin-top:.9rem}
+@media (max-width:48rem){
+  .site-header{grid-template-columns:1fr auto;position:static}
+  .brand{justify-self:start}
+  .header-controls{justify-self:end}
+  .menu-btn{display:inline-flex}
+  .site-header nav{display:none;position:absolute;left:1rem;right:1rem;top:calc(100% + .5rem);z-index:30;
+    flex-direction:column;align-items:stretch;gap:.25rem;background:var(--ink-2);
+    border:1px solid #ffffff2e;border-radius:20px;padding:.8rem;box-shadow:0 18px 40px #00000055}
+  .site-header{position:relative}
+  .site-header nav.open{display:flex}
+  .site-header nav a{justify-content:flex-start;font-size:1.0625rem;padding:.7rem 1rem}
+  .hero-title{font-size:clamp(3.4rem,16vw,6rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-header nav{transition:none}
+}

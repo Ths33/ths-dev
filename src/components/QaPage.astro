@@ -10,7 +10,7 @@ const others = t.cases.filter((c) => c.slug !== study.slug).slice(0, 3);
 const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
 
 const L = pt ? {
-  back: "Todos os cases",
+  back: "Todos os casos",
   guarantees: [
     { v: "41 + 11", l: "checks catalogados + calculadoras, número de catálogo, sem métrica inventada" },
     { v: "2 jobs", l: "suíte diária e monitor de hora em hora, autônomos no Cloud Run" },
@@ -66,7 +66,7 @@ const L = pt ? {
   ],
   honestyTitle: "Gate de honestidade",
   honesty: "Os números desta página são de catálogo e de código: 41 checks, 11 calculadoras, dois jobs, release contínua. Não há percentual de uptime, tempo economizado ou bugs por semana aqui, porque não há evidência medida para isso. Publicação é via gcloud local; não afirmo deploy automático a cada push. Case bom não precisa de número inventado.",
-  stackTitle: "Stack",
+  stackTitle: "Tecnologias",
   stackText: "TypeScript em monorepo pnpm: Playwright, Next.js 15, Firestore, GCS, Cloud Run (serviço + jobs), Cloud Scheduler, Auth.js, Docker multi-stage, Artifact Registry e Secret Manager. Docs vivos e wiki de operação, porque plataforma de qualidade sem runbook vira mais um sistema que só uma pessoa entende.",
   outcomeTitle: "Resultado",
   outcomes: [

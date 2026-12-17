@@ -230,21 +230,54 @@ const ogAlt = lang === "pt"
         <a href={GITHUB_URL} rel="me noopener" aria-label="GitHub">gh</a>
       </div>
       <a class="brand" href={`${p}/`} aria-label={t.name}>tales<span class="brand-dot">.</span></a>
-      <nav aria-label={navLabel}>
-        <a href={`${p}/#cases`}>{t.nav.cases}</a>
-        <a href={`${p}/#experience`}>{t.nav.experience}</a>
-        <a href={`${p}/#stack`}>{t.nav.stack}</a>
-        <a href={`${p}/cv/`}>CV</a>
-        <a href={`${p}/#contact`}>{t.nav.contact}</a>
-        <a class="lang" href={otherPath} hreflang={lang === "pt" ? "en" : "pt-BR"} lang={lang === "pt" ? "en" : "pt-BR"}>{t.nav.switchLabel}</a>
-      </nav>
+      <div class="header-controls">
+        <nav id="primary-nav" aria-label={navLabel}>
+          <a href={`${p}/#cases`}>{t.nav.cases}</a>
+          <a href={`${p}/#experience`}>{t.nav.experience}</a>
+          <a href={`${p}/#stack`}>{t.nav.stack}</a>
+          <a href={`${p}/cv/`}>CV</a>
+          <a href={`${p}/#contact`}>{t.nav.contact}</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label={lang === "pt" ? "Idioma" : "Language"}>
+          {lang === "en" ? (
+            <span class="flag is-current" aria-current="true" role="img" aria-label="English (current language)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zM0 4.6h24v2.3H0zM0 9.1h24v2.3H0zM0 13.7h24V16H0z" fill="#B22234"/><rect width="10" height="8" fill="#3C3B6E"/><circle cx="2" cy="2" r=".7" fill="#fff"/><circle cx="5" cy="2" r=".7" fill="#fff"/><circle cx="8" cy="2" r=".7" fill="#fff"/><circle cx="3.5" cy="4" r=".7" fill="#fff"/><circle cx="6.5" cy="4" r=".7" fill="#fff"/><circle cx="2" cy="6" r=".7" fill="#fff"/><circle cx="5" cy="6" r=".7" fill="#fff"/><circle cx="8" cy="6" r=".7" fill="#fff"/></svg></span>
+          ) : (
+            <a class="flag" href={enPath} hreflang="en" lang="en" aria-label="Ver em inglês (English)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zM0 4.6h24v2.3H0zM0 9.1h24v2.3H0zM0 13.7h24V16H0z" fill="#B22234"/><rect width="10" height="8" fill="#3C3B6E"/><circle cx="2" cy="2" r=".7" fill="#fff"/><circle cx="5" cy="2" r=".7" fill="#fff"/><circle cx="8" cy="2" r=".7" fill="#fff"/><circle cx="3.5" cy="4" r=".7" fill="#fff"/><circle cx="6.5" cy="4" r=".7" fill="#fff"/><circle cx="2" cy="6" r=".7" fill="#fff"/><circle cx="5" cy="6" r=".7" fill="#fff"/><circle cx="8" cy="6" r=".7" fill="#fff"/></svg></a>
+          )}
+          {lang === "pt" ? (
+            <span class="flag is-current" aria-current="true" role="img" aria-label="Português (idioma atual)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009739"/><path d="M12 2 L21 8 L12 14 L3 8 Z" fill="#FEDD00"/><circle cx="12" cy="8" r="3" fill="#012169"/><path d="M9.2 7.2 Q12 6.2 14.8 8.4" stroke="#fff" stroke-width=".8" fill="none"/></svg></span>
+          ) : (
+            <a class="flag" href={ptPath} hreflang="pt-BR" lang="pt-BR" aria-label="View in Portuguese (Português)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009739"/><path d="M12 2 L21 8 L12 14 L3 8 Z" fill="#FEDD00"/><circle cx="12" cy="8" r="3" fill="#012169"/><path d="M9.2 7.2 Q12 6.2 14.8 8.4" stroke="#fff" stroke-width=".8" fill="none"/></svg></a>
+          )}
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={lang === "pt" ? "Abrir menu" : "Open menu"} data-menu-btn data-label-open={lang === "pt" ? "Abrir menu" : "Open menu"} data-label-close={lang === "pt" ? "Fechar menu" : "Close menu"}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <noscript><style>.menu-btn{display:none !important}.site-header nav{display:flex !important}</style></noscript>
     </header>
     <main id="main">
       <slot />
     </main>
     <footer class="site-footer">
       <p>{t.footer}</p>
-      <p class="footer-links"><a href={`${p}/cv/`}>CV</a> · <a href={`${p}/playground/tracking/`}>Playground</a> · <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a> · <a href={GITHUB_URL} rel="me noopener">GitHub</a></p>
+      <p class="footer-links"><a href={`${p}/cv/`}>CV</a> · <a href={`${p}/playground/tracking/`}>{lang === "pt" ? "Demonstração" : "Playground"}</a> · <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a> · <a href={GITHUB_URL} rel="me noopener">GitHub</a></p>
     </footer>
+    <script>
+      const btn = document.querySelector("[data-menu-btn]");
+      const nav = document.getElementById("primary-nav");
+      if (btn && nav) {
+        const setOpen = (open) => {
+          btn.setAttribute("aria-expanded", String(open));
+          btn.setAttribute("aria-label", open ? btn.dataset.labelClose : btn.dataset.labelOpen);
+          nav.classList.toggle("open", open);
+        };
+        btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+        nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { setOpen(false); btn.focus(); }
+        });
+      }
+    </script>
   </body>
 </html>

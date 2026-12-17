@@ -403,7 +403,7 @@ export const copy: Record<Lang, SiteCopy> = {
     metaTitle: "Tales Henrique — Forward Deployed Engineer | Full-Stack + Dados + IA Aplicada",
     metaDescription:
       "Tales Henrique, Forward Deployed Engineer com 13 anos entregando produtos de dados + IA em produção: plataformas canônicas de dados, agentes LLM human-in-the-loop, MCP, Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP. São Paulo / remoto. Inglês C1, português nativo.",
-    nav: { cases: "Cases", stack: "Stack", experience: "Experiência", contact: "Contato", switchLabel: "English" },
+    nav: { cases: "Casos", stack: "Tecnologias", experience: "Experiência", contact: "Contato", switchLabel: "English" },
     hero: {
       eyebrow: "Forward Deployed Engineer · São Paulo / Remoto",
       headline: "Construo e opero produtos de dados + IA onde os times realmente trabalham.",
@@ -428,12 +428,12 @@ export const copy: Record<Lang, SiteCopy> = {
       { name: "Plataformas de dados", text: "BigQuery e Postgres/pgvector, modelagem de dados de múltiplas fontes e atribuição multi-canal que nunca inventa um vínculo: quando a taxonomia falha, o item fica pendente e visível." },
       { name: "Cloud e operação", text: "GCP Cloud Run com Cloud SQL, Scheduler e Workload Identity Federation; AWS ECS e Cloudflare. Cutovers de schema com rollback e backup, jobs agendados de dados, releases de segurança (escopos OAuth, CSRF, CSP), E2E com Playwright e runbooks." },
     ],
-    casesTitle: "Cases",
+    casesTitle: "Casos",
     casesIntro: "Prova antes de filosofia: cada case segue problema, domínio, sistema, produção, resultado. Só resultados verificados — número de rigor fica dentro do case, onde ele pertence.",
-    readCase: "Ler o case",
-    backToCases: "Todos os cases",
+    readCase: "Ler o caso",
+    backToCases: "Todos os casos",
     cases: ptCases,
-    stackTitle: "Stack",
+    stackTitle: "Tecnologias",
     stackIntro: "O primeiro item de cada grupo é o núcleo diário; o resto é profundidade de trabalho atrás dele.",
     stack: [
       { name: "Linguagens", items: ["Python", "TypeScript/JavaScript", "PHP", "SQL", "Bash"] },
@@ -458,7 +458,7 @@ export const copy: Record<Lang, SiteCopy> = {
     ],
     moreTitle: "Mais trabalho",
     moreWork: [
-      { title: "Calculadora de ROI com IA", text: "Calculadora de geração de leads com geocodificação e output estruturado GPT para uma agência americana.", tags: ["GPT", "Geocodificação", "Lead gen"] },
+      { title: "Calculadora de ROI com IA", text: "Calculadora de geração de leads com geocodificação e output estruturado GPT para uma agência americana.", tags: ["GPT", "Geocodificação", "Geração de leads"] },
       { title: "Provisionamento idempotente de sites", text: "Uma operação dos fatos confirmados do cliente até repo, Worker e Builds na Cloudflare — retry retomável, nunca duplicado.", tags: ["Provisionamento", "GitHub", "Cloudflare"] },
       { title: "WordPress de alta performance", text: "Builds Bedrock/Composer e landing pages focadas em Core Web Vitals e conversão.", tags: ["WordPress", "CWV", "Conversão"] },
       { title: "E-commerce e front-ends de produto", text: "VTEX B2B/B2C, WooCommerce e interfaces React/Vue/GraphQL.", tags: ["React", "VTEX", "GraphQL"] },
