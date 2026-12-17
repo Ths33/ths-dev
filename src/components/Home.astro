@@ -1,70 +1,135 @@
 ---
-import { copy, prefix, LINKEDIN_URL, type Lang } from "../content/site";
+import { copy, prefix, LINKEDIN_URL, GITHUB_URL, type Lang } from "../content/site";
 
-interface Props {
-  lang: Lang;
-}
-
+interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = copy[lang];
 const p = prefix(lang);
+const diagram = lang === "pt"
+  ? ["Problema operacional", "Domínio + dados", "Sistema em produção", "Uso diário do time"]
+  : ["Operational problem", "Domain + data", "Production system", "Daily team use"];
+const guard = lang === "pt" ? "guardrails · aprovação humana · rollback" : "guardrails · human approval · rollback";
 ---
 
-<p class="eyebrow">{t.hero.eyebrow}</p>
-<h1>{t.hero.headline}</h1>
-<p class="lead">{t.hero.lead}</p>
-<a class="button" href="#cases">{t.hero.cta}</a>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{t.hero.eyebrow}</p>
+    <h1>{t.hero.headline}</h1>
+    <p class="lead">{t.hero.lead}</p>
+    <div class="hero-actions">
+      <a class="button" href="#cases">{t.hero.cta}</a>
+      <a class="button button-ghost" href={LINKEDIN_URL} rel="me noopener">{t.hero.ctaSecondary}</a>
+    </div>
+  </div>
+  <figure class="diagram" aria-label={t.hero.diagramCaption}>
+    <svg viewBox="0 0 520 340" role="img" aria-labelledby="diagram-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="diagram-title">{t.hero.diagramCaption}</title>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="diagram-arrow" />
+        </marker>
+      </defs>
+      {diagram.map((label, i) => (
+        <g>
+          <rect x="30" y={18 + i * 78} width="300" height="56" rx="12" class={i === 2 ? "diagram-node diagram-node-accent" : "diagram-node"} />
+          <text x="52" y={52 + i * 78} class="diagram-label">{label}</text>
+          {i < diagram.length - 1 && (
+            <line x1="180" y1={74 + i * 78} x2="180" y2={94 + i * 78} class="diagram-line" marker-end="url(#arrow)" />
+          )}
+        </g>
+      ))}
+      <rect x="360" y="96" width="140" height="150" rx="12" class="diagram-side" />
+      <text x="430" y="150" text-anchor="middle" class="diagram-side-label">MCP</text>
+      <text x="430" y="176" text-anchor="middle" class="diagram-side-label">Agents</text>
+      <text x="430" y="202" text-anchor="middle" class="diagram-side-label">BigQuery</text>
+      <line x1="330" y1="202" x2="358" y2="180" class="diagram-line" marker-end="url(#arrow)" />
+    </svg>
+    <figcaption>{guard}</figcaption>
+  </figure>
+</section>
+
+<section class="metrics" aria-label="Metrics">
+  {t.metrics.map((m) => (
+    <div class="metric">
+      <strong>{m.value}</strong>
+      <span>{m.label}</span>
+    </div>
+  ))}
+</section>
 
 <section id="what">
   <h2>{t.competenciesTitle}</h2>
-  {
-    t.competencies.map((c) => (
-      <div class="competency">
+  <div class="grid grid-3">
+    {t.competencies.map((c) => (
+      <div class="competency card">
         <h3>{c.name}</h3>
         <p>{c.text}</p>
       </div>
-    ))
-  }
+    ))}
+  </div>
 </section>
 
 <section id="cases">
   <h2>{t.casesTitle}</h2>
   <p class="lead">{t.casesIntro}</p>
-  {
-    t.cases.map((c) => (
-      <article class="card">
-        <h3>
-          <a href={`${p}/cases/${c.slug}/`}>{c.title}</a>
-        </h3>
+  <div class="grid grid-2">
+    {t.cases.map((c) => (
+      <article class="card case-card">
+        <p class="kicker">{c.kicker}</p>
+        <h3><a href={`${p}/cases/${c.slug}/`}>{c.title}</a></h3>
         <p>{c.summary}</p>
-        <ul class="tags">
-          {c.tags.map((tag) => (
-            <li>{tag}</li>
-          ))}
-        </ul>
-        <a href={`${p}/cases/${c.slug}/`}>{t.readCase}</a>
+        <p class="case-metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></p>
+        <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
+        <a class="read" href={`${p}/cases/${c.slug}/`}>{t.readCase} →</a>
       </article>
-    ))
-  }
+    ))}
+  </div>
+</section>
+
+<section id="stack">
+  <h2>{t.stackTitle}</h2>
+  <p class="lead">{t.stackIntro}</p>
+  <div class="grid grid-3">
+    {t.stack.map((g) => (
+      <div class="card stack-card">
+        <h3>{g.name}</h3>
+        <ul class="tags">{g.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    ))}
+  </div>
 </section>
 
 <section id="experience">
   <h2>{t.experienceTitle}</h2>
-  {
-    t.jobs.map((j) => (
-      <div class="job">
+  <ol class="timeline">
+    {t.jobs.map((j) => (
+      <li class="job">
         <h3>{j.role}</h3>
-        <p class="meta">
-          {j.org} · {j.period}
-        </p>
+        <p class="meta">{j.org} · {j.period}</p>
         <p>{j.text}</p>
-      </div>
-    ))
-  }
+      </li>
+    ))}
+  </ol>
 </section>
 
-<section id="contact">
+<section id="more">
+  <h2>{t.moreTitle}</h2>
+  <div class="grid grid-2">
+    {t.moreWork.map((w) => (
+      <article class="card">
+        <h3>{w.title}</h3>
+        <p>{w.text}</p>
+        <ul class="tags">{w.tags.map((tag) => <li>{tag}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section id="contact" class="contact">
   <h2>{t.contactTitle}</h2>
-  <p>{t.contactText}</p>
-  <a class="button" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel}</a>
+  <p class="lead">{t.contactText}</p>
+  <div class="hero-actions">
+    <a class="button" href={LINKEDIN_URL} rel="me noopener">{t.linkedinLabel}</a>
+    <a class="button button-ghost" href={GITHUB_URL} rel="me noopener">{t.githubLabel}</a>
+  </div>
 </section>

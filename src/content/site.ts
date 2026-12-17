@@ -1,482 +1,423 @@
 export type Lang = "en" | "pt";
 
-export interface Competency {
-  name: string;
-  text: string;
-}
-
-export interface CaseSection {
-  heading: string;
-  body: string[];
-}
-
+export interface Competency { name: string; text: string; }
+export interface CaseSection { heading: string; body: string[]; }
 export interface CaseStudy {
-  slug: string;
-  title: string;
-  summary: string;
-  tags: string[];
-  sections: CaseSection[];
+  slug: string; kicker: string; title: string; summary: string;
+  metric: string; metricLabel: string; tags: string[]; sections: CaseSection[];
 }
-
-export interface Job {
-  role: string;
-  org: string;
-  period: string;
-  text: string;
-}
+export interface Job { role: string; org: string; period: string; text: string; }
+export interface Metric { value: string; label: string; }
+export interface StackGroup { name: string; items: string[]; }
+export interface MoreWork { title: string; text: string; tags: string[]; }
 
 export interface SiteCopy {
-  htmlLang: string;
-  name: string;
-  jobTitle: string;
-  metaTitle: string;
-  metaDescription: string;
-  nav: { home: string; cases: string; experience: string; contact: string; switchLabel: string };
-  hero: { eyebrow: string; headline: string; lead: string; cta: string };
-  competenciesTitle: string;
-  competencies: Competency[];
-  casesTitle: string;
-  casesIntro: string;
-  readCase: string;
-  backToCases: string;
-  cases: CaseStudy[];
-  experienceTitle: string;
-  jobs: Job[];
-  contactTitle: string;
-  contactText: string;
-  linkedinLabel: string;
+  htmlLang: string; name: string; jobTitle: string;
+  metaTitle: string; metaDescription: string;
+  nav: { cases: string; stack: string; experience: string; contact: string; switchLabel: string };
+  hero: { eyebrow: string; headline: string; lead: string; cta: string; ctaSecondary: string; diagramCaption: string };
+  metrics: Metric[];
+  competenciesTitle: string; competencies: Competency[];
+  casesTitle: string; casesIntro: string; readCase: string; backToCases: string; cases: CaseStudy[];
+  stackTitle: string; stackIntro: string; stack: StackGroup[];
+  experienceTitle: string; jobs: Job[];
+  moreTitle: string; moreWork: MoreWork[];
+  contactTitle: string; contactText: string; linkedinLabel: string; githubLabel: string;
   footer: string;
 }
 
 export const SITE_URL = "https://taleshenrique.dev";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/taleshenriquesilva";
+export const GITHUB_URL = "https://github.com/Ths33";
+
+const enCases: CaseStudy[] = [
+  {
+    slug: "orbit-campaign-attribution",
+    kicker: "InvestNews · Data platform",
+    title: "Orbit: attributing content to campaigns without inventing data",
+    summary: "An internal platform built with a commercial team to compare planned vs. actual editorial campaigns across YouTube, Instagram, TikTok, LinkedIn, email and ads. Co-built with another engineer.",
+    metric: "Tens of ms", metricLabel: "scorecard latency in production, down from seconds",
+    tags: ["Python", "FastAPI", "TypeScript", "React", "PostgreSQL", "BigQuery", "GCP Cloud Run"],
+    sections: [
+      { heading: "Problem", body: ["A commercial team sold editorial campaigns but could not easily compare what was agreed with what was delivered across many channels and ad platforms."] },
+      { heading: "Domain", body: ["Editorial campaigns: agreements, content pieces, goals, scorecards and ad investment, with data arriving from several platforms."] },
+      { heading: "System", body: [
+        "A hybrid pipeline: automatic discovery proposes which content belongs to which campaign piece, and a human approves. When the taxonomy fails, the system leaves the item pending instead of guessing.",
+        "Engagement is materialized at ingest so requests read only from Postgres. Ad investment is attributed by destination (YouTube, Site, or explicitly pending).",
+      ]},
+      { heading: "Production", body: ["Runs on GCP Cloud Run with Cloud SQL. Schema changes ship as migrations with jobs, rollback and backup, and security releases cover scopes, OAuth grants, CSRF and CSP."] },
+      { heading: "Result", body: ["Scorecard latency dropped from seconds to tens of milliseconds.", "Attribution never invents a link: unresolved items stay visible as pending."] },
+    ],
+  },
+  {
+    slug: "mcp-financial-calculators",
+    kicker: "InvestNews · MCP + agents",
+    title: "An MCP server that lets LLM agents build financial calculators as data",
+    summary: "A custom Model Context Protocol server with OAuth 2.1 and a safe expression DSL, plus the rebuild of about ten legacy calculators under Brazilian tax law Lei 15.270/2025.",
+    metric: "116 tests", metricLabel: "characterization suite guarding the math, plus PHP↔JS parity",
+    tags: ["MCP", "OAuth 2.1", "Python", "TypeScript", "WordPress", "Vitest"],
+    sections: [
+      { heading: "Problem", body: ["A publisher needed financial calculators (income tax, payroll tax, social security, 13th salary, fixed income, financing) kept correct as the law changes, and wanted LLM agents to help maintain them without being allowed to run arbitrary code."] },
+      { heading: "Domain", body: ["Brazilian personal finance and tax rules. Wrong numbers here have direct consequences for readers."] },
+      { heading: "System", body: [
+        "An MCP server with OAuth 2.1 lets agents create, update and verify calculators as data, using scoped tokens and a dedicated WordPress role with per-key value ranges on fiscal parameters.",
+        "Formulas are data trees evaluated by a safe expression DSL: a whitelist of 12 operators, no eval or new Function, and depth limits checked on both client and server.",
+        "About ten legacy calculators were rebuilt as ACF Gutenberg blocks with pure client-side engines, implementing Lei 15.270/2025.",
+      ]},
+      { heading: "Production", body: ["Running in the publisher's CMS. A characterization suite of 116 Vitest tests and a PHP-to-JS parity suite guard the math across both runtimes."] },
+      { heading: "Result", body: [
+        "An annual-adjustment calculation that overcharged users who should have been exempt was found and fixed.",
+        "Agents can maintain calculators through a narrow, auditable interface instead of free-form code.",
+      ]},
+    ],
+  },
+  {
+    slug: "osot-agent-platform",
+    kicker: "Blue Crocus · Internal platform",
+    title: "OSOT: a canonical client data platform with agents on top",
+    summary: "One source of truth for a marketing agency's clients, exposed through an API, an export contract and an MCP server to a 24/7 team assistant and a gated site pipeline.",
+    metric: "Days → minutes", metricLabel: "client onboarding, from manual process to validated form",
+    tags: ["TypeScript", "Node.js", "PostgreSQL", "MCP", "LLM agents", "Cloudflare Workers"],
+    sections: [
+      { heading: "Problem", body: ["Client information lived across onboarding calls, spreadsheets and individual tools. Onboarding a new client was a days-long manual process, and nothing downstream (assistants, site builds) had a trusted place to read from."] },
+      { heading: "Domain", body: ["Marketing agency operations: client onboarding, customer success and website production, with customer-success and marketing teams as daily users."] },
+      { heading: "System", body: [
+        "OSOT (One Source of Truth) is an Express API with a React/Vite interface on Postgres, behind single sign-on. Writes go only through a versioned API that records provenance. A keyed machine-intake endpoint receives onboarding data, and a versioned export contract feeds other systems.",
+        "An MCP server exposes the store to a Claude Code assistant that runs 24/7 behind the team's chat, answers from OSOT and the SOPs under a bot identity, and asks for human approval on sensitive actions.",
+        "A separate pipeline (FLOW) takes a client from OSOT data to a live Astro site with its own repository, in linear steps with human approval gates. The agent runs sandboxed: environment allowlist, writes limited to the workspace, no git push or network tools.",
+        "An LLM onboarding system turns a call transcript into a complete, validated onboarding form.",
+      ]},
+      { heading: "Production", body: ["Single deployable service with Postgres, SSO, versioned migrations and a verification script. Client sites are hosted on Cloudflare Workers."] },
+      { heading: "Result", body: ["Client onboarding went from days to minutes.", "The team assistant and the site pipeline read from one governed source instead of from copies."] },
+    ],
+  },
+  {
+    slug: "llm-client-operations",
+    kicker: "Blue Crocus · Customer operations",
+    title: "LLM agents for client onboarding, lead qualification and customer success",
+    summary: "Agents embedded in agency operations: call transcripts become validated onboarding, leads are captured and qualified, and client-health signals turn into assigned customer-success tasks.",
+    metric: "Days → minutes", metricLabel: "onboarding form, from call transcript to validated data",
+    tags: ["LLM agents", "Anthropic", "Google Places", "Monday.com", "HubSpot", "Automation"],
+    sections: [
+      { heading: "Problem", body: ["Onboarding, lead qualification and client-health follow-up were manual, slow and dependent on who happened to notice. The operational knowledge was in calls and in people's heads, not in systems."] },
+      { heading: "Domain", body: ["Agency customer operations in Canada and the US: new-client onboarding, prospecting and customer success, working directly with the teams who run them."] },
+      { heading: "System", body: [
+        "An LLM onboarding system transcribes the client call and produces a complete, validated onboarding form, replacing a days-long manual back-and-forth.",
+        "A lead capture and qualification pipeline (OpenClaw) combines Google Maps/Places and Google Business Profile data with end-to-end SEO analysis using Anthropic models.",
+        "Client-health monitoring agents watch account signals and create and assign Monday.com tasks for customer success, so follow-up is a system, not a memory.",
+      ]},
+      { heading: "Production", body: ["Running in the agency's daily operation, integrated with its CRM and task systems, with humans approving what reaches clients."] },
+      { heading: "Result", body: ["Onboarding dropped from days to minutes.", "Lead qualification and client follow-up run as repeatable pipelines instead of ad-hoc manual work."] },
+    ],
+  },
+  {
+    slug: "martech-measurement-stack",
+    kicker: "Olly Olly · Blue Crocus · Boulder SEO",
+    title: "A MarTech measurement stack: server-side tracking and attribution that holds up",
+    summary: "End-to-end measurement for US agencies: server-side GTM, Meta Ads CAPI, HubSpot CRM and cross-domain attribution, tied to marketing decisions instead of vanity dashboards.",
+    metric: "End to end", metricLabel: "from ad click to CRM, across domains and platforms",
+    tags: ["GTM server-side", "Meta Ads CAPI", "HubSpot", "GA4", "Attribution", "WordPress"],
+    sections: [
+      { heading: "Problem", body: ["Browser-only tracking loses events, breaks across domains and cannot be trusted for budget decisions. Agencies needed attribution they could defend to clients."] },
+      { heading: "Domain", body: ["Performance marketing for US and Canadian agencies: paid media, lead generation and SEO, with marketing and customer-success teams consuming the numbers."] },
+      { heading: "System", body: [
+        "Server-side Google Tag Manager and Meta Ads Conversions API move event collection off the browser, with custom REST APIs for accurate, cross-domain attribution.",
+        "HubSpot CRM integration closes the loop from click to lead, and PPC attribution (Google/Meta) is modeled the same way across accounts.",
+        "An AI ROI calculator for lead generation combines geocoding with structured GPT output, turning measurement into a client-facing product.",
+      ]},
+      { heading: "Production", body: ["Deployed across client sites with high-performance WordPress (Bedrock/Composer), Gutenberg blocks and Playwright E2E validation."] },
+      { heading: "Result", body: ["Attribution and tracking that survive ad blockers, domain hops and platform changes.", "Marketing decisions tied to measured pipeline, not platform-reported numbers alone."] },
+    ],
+  },
+  {
+    slug: "high-traffic-publishing",
+    kicker: "Grupo Suno · InvestNews",
+    title: "High-traffic publishing platforms: performance, delivery and editorial alignment",
+    summary: "Tech Lead for a high-traffic news portal and FDE for a financial publisher: Core Web Vitals, continuous delivery, and engineering aligned with SEO and editorial teams.",
+    metric: "High traffic", metricLabel: "news portal operated with continuous delivery",
+    tags: ["Tech Lead", "Core Web Vitals", "WordPress", "SEO", "Continuous delivery"],
+    sections: [
+      { heading: "Problem", body: ["Publishing lives on speed and search visibility, but engineering, SEO and editorial often optimize against each other. Performance work has to ship without breaking the newsroom's day."] },
+      { heading: "Domain", body: ["Brazilian financial publishing: high-traffic portals, editorial campaigns and reader-facing financial tools."] },
+      { heading: "System", body: [
+        "As Tech Lead at Grupo Suno, I led the portal's engineering across Core Web Vitals, performance, continuous delivery and Google Web Stories, aligning engineering, SEO and editorial priorities.",
+        "At InvestNews the same discipline carries into data products: Orbit for editorial campaigns and the MCP calculator platform for reader-facing financial tools.",
+      ]},
+      { heading: "Production", body: ["Continuous delivery on a portal where downtime and slow pages are immediately visible to readers and advertisers."] },
+      { heading: "Result", body: ["A publishing platform operated as a product: performance, delivery cadence and editorial needs in the same backlog.", "The bridge from front-end performance work to today's data and AI products."] },
+    ],
+  },
+];
+
+const ptCases: CaseStudy[] = [
+  {
+    slug: "orbit-campaign-attribution",
+    kicker: "InvestNews · Plataforma de dados",
+    title: "Orbit: atribuir conteúdo a campanhas sem inventar dado",
+    summary: "Plataforma interna construída com um time comercial para comparar campanhas editoriais previsto vs. realizado entre YouTube, Instagram, TikTok, LinkedIn, e-mail e ads. Co-construída com outro engenheiro.",
+    metric: "Dezenas de ms", metricLabel: "latência do scorecard em produção, antes segundos",
+    tags: ["Python", "FastAPI", "TypeScript", "React", "PostgreSQL", "BigQuery", "GCP Cloud Run"],
+    sections: [
+      { heading: "Problema", body: ["Um time comercial vendia campanhas editoriais, mas não conseguia comparar com facilidade o que foi combinado com o que foi entregue em vários canais e plataformas de ads."] },
+      { heading: "Domínio", body: ["Campanhas editoriais: acordos, peças de conteúdo, metas, scorecards e investimento em ads, com dados chegando de várias plataformas."] },
+      { heading: "Sistema", body: [
+        "Um pipeline híbrido: a descoberta automática propõe qual conteúdo pertence a qual peça de campanha e uma pessoa aprova. Quando a taxonomia falha, o sistema deixa o item pendente em vez de chutar.",
+        "O engajamento é materializado no ingest para que as requests leiam só do Postgres. O investimento em ads é atribuído por destino (YouTube, Site ou pendência explícita).",
+      ]},
+      { heading: "Produção", body: ["Roda no GCP Cloud Run com Cloud SQL. Mudanças de schema saem como migrations com jobs, rollback e backup, e os releases de segurança cobrem escopos, OAuth grants, CSRF e CSP."] },
+      { heading: "Resultado", body: ["A latência do scorecard caiu de segundos para dezenas de milissegundos.", "A atribuição nunca inventa um vínculo: o que não resolve fica visível como pendente."] },
+    ],
+  },
+  {
+    slug: "mcp-financial-calculators",
+    kicker: "InvestNews · MCP + agentes",
+    title: "Um servidor MCP para agentes LLM construírem calculadoras financeiras como dado",
+    summary: "Um servidor Model Context Protocol customizado, com OAuth 2.1 e uma DSL de expressões segura, mais a reconstrução de cerca de dez calculadoras legadas conforme a Lei 15.270/2025.",
+    metric: "116 testes", metricLabel: "suíte de caracterização protegendo a matemática, mais paridade PHP↔JS",
+    tags: ["MCP", "OAuth 2.1", "Python", "TypeScript", "WordPress", "Vitest"],
+    sections: [
+      { heading: "Problema", body: ["Um publisher precisava de calculadoras financeiras (IRPF, IRRF, INSS, 13º, renda fixa, financiamento) corretas conforme a lei muda, e queria que agentes LLM ajudassem a mantê-las sem poder executar código arbitrário."] },
+      { heading: "Domínio", body: ["Finanças pessoais e regras tributárias brasileiras. Número errado aqui tem consequência direta para o leitor."] },
+      { heading: "Sistema", body: [
+        "Um servidor MCP com OAuth 2.1 permite que agentes criem, atualizem e verifiquem calculadoras como dado, com tokens com escopo e uma role dedicada no WordPress, com faixas de valor por chave nos parâmetros fiscais.",
+        "As fórmulas são árvores de dados avaliadas por uma DSL de expressões segura: whitelist de 12 operadores, sem eval nem new Function e limites de profundidade checados no cliente e no servidor.",
+        "Cerca de dez calculadoras legadas foram reconstruídas como blocos ACF Gutenberg, com engines puras no cliente, implementando a Lei 15.270/2025.",
+      ]},
+      { heading: "Produção", body: ["Rodando no CMS do publisher. Uma suíte de caracterização com 116 testes Vitest e uma suíte de paridade PHP-JS protegem a matemática nos dois runtimes."] },
+      { heading: "Resultado", body: [
+        "Um cálculo de ajuste anual que cobrava a mais de usuários que deveriam ser isentos foi encontrado e corrigido.",
+        "Agentes mantêm as calculadoras por uma interface estreita e auditável em vez de código livre.",
+      ]},
+    ],
+  },
+  {
+    slug: "osot-agent-platform",
+    kicker: "Blue Crocus · Plataforma interna",
+    title: "OSOT: plataforma canônica de dados de clientes com agentes por cima",
+    summary: "Uma fonte única da verdade para os clientes de uma agência de marketing, exposta por API, contrato de export e servidor MCP a um assistente 24/7 do time e a um pipeline de sites com gates.",
+    metric: "Dias → minutos", metricLabel: "onboarding de cliente, de processo manual a formulário validado",
+    tags: ["TypeScript", "Node.js", "PostgreSQL", "MCP", "Agentes LLM", "Cloudflare Workers"],
+    sections: [
+      { heading: "Problema", body: ["A informação dos clientes ficava espalhada entre calls de onboarding, planilhas e ferramentas individuais. Fazer o onboarding de um cliente novo era um processo manual de dias, e nada a jusante (assistentes, construção de sites) tinha um lugar confiável para ler."] },
+      { heading: "Domínio", body: ["Operação de agência de marketing: onboarding de clientes, customer success e produção de sites, com os times de customer success e marketing como usuários diários."] },
+      { heading: "Sistema", body: [
+        "O OSOT (One Source of Truth) é uma API Express com interface React/Vite sobre Postgres, atrás de single sign-on. A escrita passa só por uma API versionada que registra proveniência. Um endpoint de intake por máquina, com chave, recebe os dados do onboarding, e um contrato de export versionado alimenta outros sistemas.",
+        "Um servidor MCP expõe a base a um assistente Claude Code que roda 24/7 atrás do chat do time, responde a partir do OSOT e dos SOPs com identidade de bot e pede aprovação humana em ações sensíveis.",
+        "Um pipeline separado (FLOW) leva o cliente dos dados do OSOT até um site Astro no ar, com repositório próprio, em etapas lineares com gates de aprovação humana. O agente roda em sandbox: allowlist de ambiente, escrita só no workspace, sem git push nem ferramentas de rede.",
+        "Um sistema de onboarding com LLM transforma a transcrição da call em um formulário de onboarding completo e validado.",
+      ]},
+      { heading: "Produção", body: ["Serviço único com Postgres, SSO, migrations versionadas e script de verificação. Os sites dos clientes são hospedados em Cloudflare Workers."] },
+      { heading: "Resultado", body: ["O onboarding de clientes passou de dias para minutos.", "O assistente do time e o pipeline de sites leem de uma fonte governada em vez de cópias."] },
+    ],
+  },
+  {
+    slug: "llm-client-operations",
+    kicker: "Blue Crocus · Operação com clientes",
+    title: "Agentes LLM para onboarding, qualificação de leads e customer success",
+    summary: "Agentes embutidos na operação da agência: transcrições de call viram onboarding validado, leads são captados e qualificados, e sinais de saúde do cliente viram tarefas de customer success atribuídas.",
+    metric: "Dias → minutos", metricLabel: "formulário de onboarding, da transcrição ao dado validado",
+    tags: ["Agentes LLM", "Anthropic", "Google Places", "Monday.com", "HubSpot", "Automação"],
+    sections: [
+      { heading: "Problema", body: ["Onboarding, qualificação de leads e acompanhamento da saúde do cliente eram manuais, lentos e dependentes de quem percebesse. O conhecimento operacional estava nas calls e na cabeça das pessoas, não em sistemas."] },
+      { heading: "Domínio", body: ["Operação com clientes de agência no Canadá e nos EUA: onboarding de clientes novos, prospecção e customer success, trabalhando direto com os times que executam."] },
+      { heading: "Sistema", body: [
+        "Um sistema de onboarding com LLM transcreve a call com o cliente e produz um formulário de onboarding completo e validado, substituindo um vai-e-vem manual de dias.",
+        "Um pipeline de captação e qualificação de leads (OpenClaw) combina dados do Google Maps/Places e do Google Business Profile com análise de SEO ponta a ponta usando modelos Anthropic.",
+        "Agentes de monitoramento de saúde do cliente observam sinais das contas e criam e atribuem tarefas no Monday.com para customer success, para que o acompanhamento seja sistema, não memória.",
+      ]},
+      { heading: "Produção", body: ["Rodando na operação diária da agência, integrado ao CRM e aos sistemas de tarefas, com humanos aprovando o que chega ao cliente."] },
+      { heading: "Resultado", body: ["O onboarding caiu de dias para minutos.", "Qualificação de leads e acompanhamento de clientes rodam como pipelines repetíveis em vez de trabalho manual ad-hoc."] },
+    ],
+  },
+  {
+    slug: "martech-measurement-stack",
+    kicker: "Olly Olly · Blue Crocus · Boulder SEO",
+    title: "Stack de mensuração MarTech: tracking server-side e atribuição que se sustenta",
+    summary: "Mensuração ponta a ponta para agências americanas: GTM server-side, Meta Ads CAPI, HubSpot CRM e atribuição cross-domain, ligada a decisões de marketing em vez de dashboards de vaidade.",
+    metric: "Ponta a ponta", metricLabel: "do clique no anúncio ao CRM, entre domínios e plataformas",
+    tags: ["GTM server-side", "Meta Ads CAPI", "HubSpot", "GA4", "Atribuição", "WordPress"],
+    sections: [
+      { heading: "Problema", body: ["Tracking só no navegador perde eventos, quebra entre domínios e não sustenta decisão de orçamento. As agências precisavam de atribuição defensável perante o cliente."] },
+      { heading: "Domínio", body: ["Marketing de performance para agências nos EUA e Canadá: mídia paga, geração de leads e SEO, com times de marketing e customer success consumindo os números."] },
+      { heading: "Sistema", body: [
+        "Google Tag Manager server-side e Meta Ads Conversions API tiram a coleta de eventos do navegador, com APIs REST customizadas para atribuição precisa e cross-domain.",
+        "A integração com HubSpot CRM fecha o ciclo do clique ao lead, e a atribuição PPC (Google/Meta) é modelada do mesmo jeito entre contas.",
+        "Uma calculadora de ROI com IA para geração de leads combina geocodificação com output estruturado GPT, transformando mensuração em produto para o cliente.",
+      ]},
+      { heading: "Produção", body: ["Deployado nos sites dos clientes com WordPress de alta performance (Bedrock/Composer), blocos Gutenberg e validação E2E com Playwright."] },
+      { heading: "Resultado", body: ["Atribuição e tracking que sobrevivem a ad blockers, troca de domínio e mudanças de plataforma.", "Decisões de marketing ligadas a pipeline medido, não só aos números reportados pela plataforma."] },
+    ],
+  },
+  {
+    slug: "high-traffic-publishing",
+    kicker: "Grupo Suno · InvestNews",
+    title: "Plataformas de publishing de alto tráfego: performance, entrega e alinhamento editorial",
+    summary: "Tech Lead de um portal de notícias de alto tráfego e FDE de um publisher financeiro: Core Web Vitals, entrega contínua e engenharia alinhada com SEO e redação.",
+    metric: "Alto tráfego", metricLabel: "portal de notícias operado com entrega contínua",
+    tags: ["Tech Lead", "Core Web Vitals", "WordPress", "SEO", "Entrega contínua"],
+    sections: [
+      { heading: "Problema", body: ["Publishing vive de velocidade e visibilidade em busca, mas engenharia, SEO e redação frequentemente otimizam um contra o outro. O trabalho de performance precisa sair sem quebrar o dia da redação."] },
+      { heading: "Domínio", body: ["Publishing financeiro brasileiro: portais de alto tráfego, campanhas editoriais e ferramentas financeiras para o leitor."] },
+      { heading: "Sistema", body: [
+        "Como Tech Lead no Grupo Suno, liderei a engenharia do portal em Core Web Vitals, performance, entrega contínua e Google Web Stories, alinhando prioridades de engenharia, SEO e redação.",
+        "Na InvestNews, a mesma disciplina continua nos produtos de dados: o Orbit para campanhas editoriais e a plataforma de calculadoras via MCP para as ferramentas financeiras do leitor.",
+      ]},
+      { heading: "Produção", body: ["Entrega contínua em um portal onde downtime e página lenta são visíveis na hora para leitores e anunciantes."] },
+      { heading: "Resultado", body: ["Uma plataforma de publishing operada como produto: performance, cadência de entrega e necessidades editoriais no mesmo backlog.", "A ponte do trabalho de performance front-end até os produtos de dados e IA de hoje."] },
+    ],
+  },
+];
 
 export const copy: Record<Lang, SiteCopy> = {
   en: {
     htmlLang: "en",
     name: "Tales Henrique",
     jobTitle: "Forward Deployed Engineer",
-    metaTitle: "Tales Henrique — Forward Deployed Engineer",
+    metaTitle: "Tales Henrique — Forward Deployed Engineer | Full-Stack + Data + Applied AI",
     metaDescription:
-      "Forward Deployed Engineer building AI and data products in production: TypeScript/Node.js, LLM agents, MCP, PostgreSQL, BigQuery, GCP. 13 years in web engineering.",
-    nav: { home: "Home", cases: "Cases", experience: "Experience", contact: "Contact", switchLabel: "Português" },
+      "Forward Deployed Engineer building data + AI products in production: Python/FastAPI, TypeScript/React, LLM agents, MCP servers, BigQuery, Postgres, GCP. 13 years in web engineering, São Paulo / remote.",
+    nav: { cases: "Cases", stack: "Stack", experience: "Experience", contact: "Contact", switchLabel: "Português" },
     hero: {
-      eyebrow: "Forward Deployed Engineer",
-      headline: "I build AI and data products that teams use every day.",
+      eyebrow: "Forward Deployed Engineer · São Paulo / Remote",
+      headline: "I build and operate data + AI products where teams actually work.",
       lead:
-        "From the messy operational problem to production: canonical data platforms, LLM agents with guardrails, and MCP servers. TypeScript/Node.js, React, PostgreSQL, BigQuery, GCP. 13 years in web engineering.",
+        "From the messy operational problem to production: canonical data platforms, LLM agents with guardrails, and MCP servers. Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run. I embed with non-technical teams, learn the domain fast, and own the outcome — not just the ticket.",
       cta: "See the cases",
+      ctaSecondary: "LinkedIn",
+      diagramCaption: "How I work: operational problem → domain + data model → production system → daily use, with guardrails and human approval where it matters.",
     },
+    metrics: [
+      { value: "13 years", label: "web engineering, 2013 → today" },
+      { value: "2", label: "MCP servers in production" },
+      { value: "116", label: "tests guarding financial math" },
+      { value: "Tens of ms", label: "Orbit scorecards in production" },
+      { value: "Days → minutes", label: "client onboarding with LLM" },
+      { value: "~10", label: "legacy calculators rebuilt under new tax law" },
+    ],
     competenciesTitle: "What I do",
     competencies: [
-      {
-        name: "Forward Deployed Engineering",
-        text:
-          "I embed with commercial, customer-success and editorial teams, learn their domain and ship the system they use every day: attribution pipelines, a canonical client data platform, onboarding automation. I own the path from the operational problem to production, including rollback and security releases.",
-      },
-      {
-        name: "TypeScript / Node.js",
-        text:
-          "My main language. Node/Express APIs with Postgres, a React + Vite front end, and an agent pipeline on Hono, Drizzle and Zod with the Claude Agent SDK. Also the language of the OAuth 2.1 MCP server I built for LLM agents.",
-      },
-      {
-        name: "LLM Agents",
-        text:
-          "Agents in production with guardrails: a 24/7 team assistant that answers from a canonical data store through MCP with human approvals, a sandboxed site-building pipeline with approval gates, and agents that qualify leads and open customer-success tasks.",
-      },
-      {
-        name: "MCP",
-        text:
-          "Two MCP servers in production. One lets LLM agents create and verify financial calculators as data, with OAuth 2.1, scoped tokens and a safe expression DSL. The other exposes a canonical client data store to a team assistant under a bot identity.",
-      },
-      {
-        name: "GCP Cloud Run",
-        text:
-          "I deploy and operate production services on Cloud Run with Cloud SQL, Cloud Scheduler and Workload Identity Federation: schema cutovers with rollback and backup, scheduled data-refresh jobs and security releases (OAuth scopes, CSRF, CSP).",
-      },
+      { name: "Forward Deployed Engineering", text: "I embed with commercial, customer-success and editorial teams, learn their domain and ship the system they use every day: attribution pipelines, a canonical client data platform, onboarding automation. I own the path from the operational problem to production, including cutovers, rollback and security releases." },
+      { name: "Python / FastAPI + TypeScript / React", text: "Full-stack in both: Python/FastAPI services and data pipelines, TypeScript/Node APIs with Postgres, React front ends. The pragmatic stack for the problem, operated in production — not a demo stack." },
+      { name: "LLM Agents with guardrails", text: "Agents in production: a 24/7 team assistant answering from a canonical data store through MCP with human approvals, a sandboxed site-building pipeline with approval gates, and agents that qualify leads and open customer-success tasks." },
+      { name: "MCP servers", text: "Two MCP servers in production. One lets LLM agents create and verify financial calculators as data, with OAuth 2.1, scoped tokens and a safe expression DSL. The other exposes a canonical client data store to a team assistant under a bot identity." },
+      { name: "Data platforms", text: "BigQuery and Postgres/pgvector, multi-source data modeling and multi-channel attribution that never fabricates a link: when taxonomy fails, the item stays pending and visible." },
+      { name: "Cloud & operations", text: "GCP Cloud Run with Cloud SQL, Scheduler and Workload Identity Federation; AWS ECS and Cloudflare. Schema cutovers with rollback and backup, scheduled data jobs, security releases (OAuth scopes, CSRF, CSP), Playwright E2E and runbooks." },
     ],
     casesTitle: "Cases",
     casesIntro: "Each case follows the same path: problem, domain, system, production, result. Only verified results.",
     readCase: "Read the case",
     backToCases: "All cases",
-    cases: [
-      {
-        slug: "osot-agent-platform",
-        title: "OSOT: a canonical client data platform with agents on top",
-        summary:
-          "One source of truth for a marketing agency's clients, exposed through an API, an export contract and an MCP server to a 24/7 team assistant and a gated site pipeline.",
-        tags: ["TypeScript", "Node.js", "PostgreSQL", "MCP", "LLM agents", "Cloudflare Workers"],
-        sections: [
-          {
-            heading: "Problem",
-            body: [
-              "Client information lived across onboarding calls, spreadsheets and individual tools. Onboarding a new client was a days-long manual process, and nothing downstream (assistants, site builds) had a trusted place to read from.",
-            ],
-          },
-          {
-            heading: "Domain",
-            body: [
-              "Marketing agency operations: client onboarding, customer success and website production, with customer-success and marketing teams as daily users.",
-            ],
-          },
-          {
-            heading: "System",
-            body: [
-              "OSOT (One Source of Truth) is an Express API with a React/Vite interface on Postgres, behind single sign-on. Writes go only through a versioned API that records provenance. A keyed machine-intake endpoint receives onboarding data, and a versioned export contract feeds other systems.",
-              "An MCP server exposes the store to a Claude Code assistant that runs 24/7 behind the team's chat, answers from OSOT and the SOPs under a bot identity, and asks for human approval on sensitive actions.",
-              "A separate pipeline (FLOW) takes a client from OSOT data to a live Astro site with its own repository, in linear steps with human approval gates. The agent runs sandboxed: environment allowlist, writes limited to the workspace, no git push or network tools.",
-              "An LLM onboarding system turns a call transcript into a complete, validated onboarding form.",
-            ],
-          },
-          {
-            heading: "Production",
-            body: [
-              "Single deployable service with Postgres, SSO, versioned migrations and a verification script. Client sites are hosted on Cloudflare Workers.",
-            ],
-          },
-          {
-            heading: "Result",
-            body: [
-              "Client onboarding went from days to minutes.",
-              "The team assistant and the site pipeline read from one governed source instead of from copies.",
-            ],
-          },
-        ],
-      },
-      {
-        slug: "mcp-financial-calculators",
-        title: "An MCP server that lets LLM agents build financial calculators as data",
-        summary:
-          "A custom Model Context Protocol server with OAuth 2.1 and a safe expression DSL, plus the rebuild of about ten legacy calculators under Brazilian tax law Lei 15.270/2025.",
-        tags: ["MCP", "OAuth 2.1", "Node.js", "TypeScript", "WordPress", "Vitest"],
-        sections: [
-          {
-            heading: "Problem",
-            body: [
-              "A publisher needed financial calculators (income tax, payroll tax, social security, 13th salary, fixed income, financing) kept correct as the law changes, and wanted LLM agents to help maintain them without being allowed to run arbitrary code.",
-            ],
-          },
-          {
-            heading: "Domain",
-            body: [
-              "Brazilian personal finance and tax rules. Wrong numbers here have direct consequences for readers.",
-            ],
-          },
-          {
-            heading: "System",
-            body: [
-              "An MCP server with OAuth 2.1 lets agents create, update and verify calculators as data, using scoped tokens and a dedicated WordPress role.",
-              "Formulas are data trees evaluated by a safe expression DSL: a whitelist of 12 operators, no eval or new Function, and depth limits checked on both client and server.",
-              "About ten legacy calculators were rebuilt as ACF Gutenberg blocks implementing Lei 15.270/2025.",
-            ],
-          },
-          {
-            heading: "Production",
-            body: [
-              "Running in the publisher's CMS. A characterization suite of 116 Vitest tests and a PHP-to-JS parity suite guard the math across both runtimes.",
-            ],
-          },
-          {
-            heading: "Result",
-            body: [
-              "An annual-adjustment calculation that overcharged users who should have been exempt was found and fixed.",
-              "Agents can maintain calculators through a narrow, auditable interface instead of free-form code.",
-            ],
-          },
-        ],
-      },
-      {
-        slug: "orbit-campaign-attribution",
-        title: "Orbit: attributing content to campaigns without inventing data",
-        summary:
-          "An internal platform built with a commercial team to compare planned vs. actual editorial campaigns across YouTube, Instagram, TikTok, LinkedIn, email and ads. Co-built with another engineer.",
-        tags: ["TypeScript", "React", "PostgreSQL", "BigQuery", "GCP Cloud Run"],
-        sections: [
-          {
-            heading: "Problem",
-            body: [
-              "A commercial team sold editorial campaigns but could not easily compare what was agreed with what was delivered across many channels and ad platforms.",
-            ],
-          },
-          {
-            heading: "Domain",
-            body: [
-              "Editorial campaigns: agreements, content pieces, goals, scorecards and ad investment, with data arriving from several platforms.",
-            ],
-          },
-          {
-            heading: "System",
-            body: [
-              "A hybrid pipeline: automatic discovery proposes which content belongs to which campaign piece, and a human approves. When the taxonomy fails, the system leaves the item pending instead of guessing.",
-              "Engagement is materialized at ingest so requests read only from Postgres. Ad investment is attributed by destination (YouTube, Site, or explicitly pending).",
-            ],
-          },
-          {
-            heading: "Production",
-            body: [
-              "Runs on GCP Cloud Run with Cloud SQL. Schema changes ship as migrations with jobs, rollback and backup, and security releases cover scopes, OAuth grants, CSRF and CSP.",
-            ],
-          },
-          {
-            heading: "Result",
-            body: [
-              "Scorecard latency dropped from seconds to tens of milliseconds.",
-              "Attribution never invents a link: unresolved items stay visible as pending.",
-            ],
-          },
-        ],
-      },
+    cases: enCases,
+    stackTitle: "Stack",
+    stackIntro: "What I reach for in production, grouped the way I actually use it.",
+    stack: [
+      { name: "Languages", items: ["Python", "TypeScript/JavaScript", "PHP", "SQL", "Bash"] },
+      { name: "Backend / APIs", items: ["FastAPI", "SQLAlchemy", "Alembic", "Node/Hono", "WordPress (Bedrock, REST, Gutenberg/ACF)"] },
+      { name: "Frontend", items: ["React", "Vite", "Next.js", "Astro", "Design systems"] },
+      { name: "Data", items: ["BigQuery", "Postgres/pgvector", "Data modeling", "Multi-channel attribution"] },
+      { name: "AI / Agents", items: ["Vertex AI (Gemini)", "MCP servers (OAuth 2.1)", "Multi-agent orchestration", "Anthropic / OpenAI APIs"] },
+      { name: "Cloud / Ops", items: ["GCP Cloud Run", "Cloud SQL", "AWS ECS", "Cloudflare", "Playwright E2E", "pytest / Vitest"] },
+      { name: "MarTech", items: ["GA4", "GTM server-side", "Meta Ads CAPI", "HubSpot", "Beehiiv/Mailchimp"] },
     ],
     experienceTitle: "Experience",
     jobs: [
-      {
-        role: "Forward Deployed Engineer, AI Applications (Freelance)",
-        org: "Blue Crocus Solutions",
-        period: "Jan 2026 – Present",
-        text: "LLM and data systems for a marketing agency, embedded with customer-success and marketing teams.",
-      },
-      {
-        role: "Senior WordPress Developer",
-        org: "Olly Olly",
-        period: "Dec 2024 – Jan 2026",
-        text: "Data-driven WordPress for a US marketing agency: Meta Ads CAPI, HubSpot, GTM, Gutenberg, Playwright E2E.",
-      },
-      {
-        role: "Full Stack Developer with SEO Focus",
-        org: "Boulder SEO Marketing",
-        period: "Sep 2023 – Dec 2024",
-        text: "Technical SEO, performance and measurement for US clients.",
-      },
-      {
-        role: "Tech Lead",
-        org: "Grupo Suno",
-        period: "Oct 2022 – May 2023",
-        text: "Led a multidisciplinary team on a high-traffic news portal: Core Web Vitals and continuous delivery.",
-      },
-      {
-        role: "Scrum Master and Project Manager",
-        org: "OKN Group",
-        period: "Jun 2015 – Jun 2019",
-        text: "Led multidisciplinary teams with Scrum and Kanban, after starting as a front-end developer in 2013.",
-      },
+      { role: "Forward Deployed Engineer, AI Applications", org: "InvestNews", period: "Apr 2025 – Present · São Paulo / Remote", text: "Orbit editorial campaign platform (planned vs. actual, multi-channel attribution, Postgres + BigQuery + Cloud Run) and an OAuth 2.1 MCP server for financial calculators as data. Production cutovers and security releases." },
+      { role: "Tech Lead, AI Application Engineering (Freelance, in parallel)", org: "Blue Crocus Solutions", period: "Jan 2026 – Present · Canada / Remote", text: "LLM onboarding (days → minutes), lead capture and qualification pipeline, client-health agents, end-to-end MarTech tracking, high-performance WordPress." },
+      { role: "Senior WordPress Developer", org: "Olly Olly", period: "Dec 2024 – Jan 2026 · Austin, USA / Remote", text: "Meta Ads CAPI, HubSpot, GTM and custom REST APIs for attribution; Gutenberg rebuild with Playwright E2E; AI ROI calculator for lead generation." },
+      { role: "Full Stack Developer (SEO Focus)", org: "Boulder SEO Marketing", period: "Sep 2023 – Dec 2024 · Colorado, USA / Remote", text: "Custom WordPress optimized for Core Web Vitals, schema.org and technical SEO; HubSpot, GA4 and GTM integrations tied to marketing decisions." },
+      { role: "Tech Lead", org: "Grupo Suno", period: "Oct 2022 – May 2023 · São Paulo / Hybrid", text: "High-traffic news portal: Core Web Vitals, performance, continuous delivery, Google Web Stories; engineering, SEO and editorial alignment." },
+      { role: "Full-Stack Developer", org: "Bydrec, Inc.", period: "Mar 2022 – Aug 2022 · San Francisco, USA / Remote", text: "React, Vue, Node, PHP and GraphQL product work." },
+      { role: "Full Stack Developer", org: "Agência 2B Digital", period: "Oct 2021 – May 2022 · São Paulo / Hybrid", text: "React + VTEX B2B/B2C e-commerce." },
+      { role: "Full Stack Developer", org: "DOC", period: "Feb 2021 – Jan 2022 · Rio de Janeiro / Remote", text: "WordPress + WooCommerce builds." },
+      { role: "Scrum Master / PM → Frontend Developer", org: "OKN Group", period: "Jun 2013 – Jun 2019 · São Paulo", text: "From front-end development to delivery leadership with Scrum/Kanban." },
+    ],
+    moreTitle: "More work",
+    moreWork: [
+      { title: "AI ROI calculator", text: "Lead-generation calculator with geocoding and structured GPT output for a US agency.", tags: ["GPT", "Geocoding", "Lead gen"] },
+      { title: "Gated site pipeline (FLOW)", text: "Sandboxed agent pipeline from canonical client data to a live Astro site, with human approval gates.", tags: ["Agents", "Astro", "Cloudflare"] },
+      { title: "High-performance WordPress", text: "Bedrock/Composer builds and landing pages focused on Core Web Vitals and conversion.", tags: ["WordPress", "CWV", "Conversion"] },
+      { title: "E-commerce & product front ends", text: "VTEX B2B/B2C, WooCommerce, and React/Vue/GraphQL product interfaces.", tags: ["React", "VTEX", "GraphQL"] },
     ],
     contactTitle: "Contact",
-    contactText: "The best way to reach me is LinkedIn.",
+    contactText: "Based in São Paulo, working remote with teams in Brazil, Canada and the US. English C1 Advanced (EF SET 69/100), Portuguese native, Spanish working knowledge. The fastest way to reach me is LinkedIn.",
     linkedinLabel: "LinkedIn",
-    footer: "Tales Henrique · São Paulo, Brazil · Remote",
+    githubLabel: "GitHub",
+    footer: "Tales Henrique · São Paulo, Brazil · Remote · Forward Deployed Engineer",
   },
   pt: {
     htmlLang: "pt-BR",
     name: "Tales Henrique",
     jobTitle: "Forward Deployed Engineer",
-    metaTitle: "Tales Henrique — Forward Deployed Engineer",
+    metaTitle: "Tales Henrique — Forward Deployed Engineer | Full-Stack + Dados + IA Aplicada",
     metaDescription:
-      "Forward Deployed Engineer que constrói produtos de IA e dados em produção: TypeScript/Node.js, agentes LLM, MCP, PostgreSQL, BigQuery, GCP. 13 anos em engenharia web.",
-    nav: { home: "Início", cases: "Cases", experience: "Experiência", contact: "Contato", switchLabel: "English" },
+      "Forward Deployed Engineer que constrói e opera produtos de dados + IA em produção: Python/FastAPI, TypeScript/React, agentes LLM, servidores MCP, BigQuery, Postgres, GCP. 13 anos em engenharia web, São Paulo / remoto.",
+    nav: { cases: "Cases", stack: "Stack", experience: "Experiência", contact: "Contato", switchLabel: "English" },
     hero: {
-      eyebrow: "Forward Deployed Engineer",
-      headline: "Construo produtos de IA e dados que times usam todo dia.",
+      eyebrow: "Forward Deployed Engineer · São Paulo / Remoto",
+      headline: "Construo e opero produtos de dados + IA onde os times realmente trabalham.",
       lead:
-        "Do problema operacional bagunçado até produção: plataformas canônicas de dados, agentes LLM com guardrails e servidores MCP. TypeScript/Node.js, React, PostgreSQL, BigQuery, GCP. 13 anos em engenharia web.",
+        "Do problema operacional bagunçado até produção: plataformas canônicas de dados, agentes LLM com guardrails e servidores MCP. Python/FastAPI, TypeScript/React, BigQuery, Postgres, GCP Cloud Run. Trabalho embutido em times não-técnicos, aprendo o domínio rápido e assumo o resultado — não só o ticket.",
       cta: "Ver os cases",
+      ctaSecondary: "LinkedIn",
+      diagramCaption: "Como eu trabalho: problema operacional → domínio + modelo de dados → sistema em produção → uso diário, com guardrails e aprovação humana onde importa.",
     },
+    metrics: [
+      { value: "13 anos", label: "engenharia web, 2013 → hoje" },
+      { value: "2", label: "servidores MCP em produção" },
+      { value: "116", label: "testes protegendo a matemática financeira" },
+      { value: "Dezenas de ms", label: "scorecards do Orbit em produção" },
+      { value: "Dias → minutos", label: "onboarding de cliente com LLM" },
+      { value: "~10", label: "calculadoras legadas reconstruídas na nova lei" },
+    ],
     competenciesTitle: "O que eu faço",
     competencies: [
-      {
-        name: "Forward Deployed Engineering",
-        text:
-          "Trabalho embutido em times comerciais, de customer success e editoriais, aprendo o domínio e entrego o sistema que eles usam todo dia: pipelines de atribuição, plataforma canônica de dados de clientes, automação de onboarding. Assumo o caminho do problema operacional até produção, incluindo rollback e releases de segurança.",
-      },
-      {
-        name: "TypeScript / Node.js",
-        text:
-          "Minha linguagem principal. APIs Node/Express com Postgres, front-end React + Vite e um pipeline de agentes em Hono, Drizzle e Zod com Claude Agent SDK. Também é a linguagem do servidor MCP com OAuth 2.1 que construí para agentes LLM.",
-      },
-      {
-        name: "LLM Agents",
-        text:
-          "Agentes em produção com guardrails: assistente 24/7 do time que responde a partir de uma base canônica via MCP com aprovações humanas, pipeline de sites em sandbox com gates de aprovação e agentes que qualificam leads e abrem tarefas de customer success.",
-      },
-      {
-        name: "MCP",
-        text:
-          "Dois servidores MCP em produção. Um permite que agentes LLM criem e verifiquem calculadoras financeiras como dado, com OAuth 2.1, tokens com escopo e uma DSL de expressões segura. O outro expõe uma base canônica de clientes a um assistente do time com identidade de bot.",
-      },
-      {
-        name: "GCP Cloud Run",
-        text:
-          "Faço deploy e opero serviços em produção no Cloud Run com Cloud SQL, Cloud Scheduler e Workload Identity Federation: cutovers de schema com rollback e backup, jobs agendados de refresh de dados e releases de segurança (escopos OAuth, CSRF, CSP).",
-      },
+      { name: "Forward Deployed Engineering", text: "Trabalho embutido em times comerciais, de customer success e editoriais, aprendo o domínio e entrego o sistema que eles usam todo dia: pipelines de atribuição, plataforma canônica de dados de clientes, automação de onboarding. Assumo o caminho do problema operacional até produção, incluindo cutovers, rollback e releases de segurança." },
+      { name: "Python / FastAPI + TypeScript / React", text: "Full-stack nos dois: serviços Python/FastAPI e pipelines de dados, APIs TypeScript/Node com Postgres, front-ends React. A stack pragmática para o problema, operada em produção — não stack de demo." },
+      { name: "Agentes LLM com guardrails", text: "Agentes em produção: assistente 24/7 do time respondendo de uma base canônica via MCP com aprovações humanas, pipeline de sites em sandbox com gates de aprovação e agentes que qualificam leads e abrem tarefas de customer success." },
+      { name: "Servidores MCP", text: "Dois servidores MCP em produção. Um permite que agentes LLM criem e verifiquem calculadoras financeiras como dado, com OAuth 2.1, tokens com escopo e uma DSL de expressões segura. O outro expõe uma base canônica de clientes a um assistente do time com identidade de bot." },
+      { name: "Plataformas de dados", text: "BigQuery e Postgres/pgvector, modelagem de dados de múltiplas fontes e atribuição multi-canal que nunca inventa um vínculo: quando a taxonomia falha, o item fica pendente e visível." },
+      { name: "Cloud e operação", text: "GCP Cloud Run com Cloud SQL, Scheduler e Workload Identity Federation; AWS ECS e Cloudflare. Cutovers de schema com rollback e backup, jobs agendados de dados, releases de segurança (escopos OAuth, CSRF, CSP), E2E com Playwright e runbooks." },
     ],
     casesTitle: "Cases",
     casesIntro: "Cada case segue o mesmo caminho: problema, domínio, sistema, produção, resultado. Só resultados verificados.",
     readCase: "Ler o case",
     backToCases: "Todos os cases",
-    cases: [
-      {
-        slug: "osot-agent-platform",
-        title: "OSOT: plataforma canônica de dados de clientes com agentes por cima",
-        summary:
-          "Uma fonte única da verdade para os clientes de uma agência de marketing, exposta por API, contrato de export e servidor MCP a um assistente 24/7 do time e a um pipeline de sites com gates.",
-        tags: ["TypeScript", "Node.js", "PostgreSQL", "MCP", "Agentes LLM", "Cloudflare Workers"],
-        sections: [
-          {
-            heading: "Problema",
-            body: [
-              "A informação dos clientes ficava espalhada entre calls de onboarding, planilhas e ferramentas individuais. Fazer o onboarding de um cliente novo era um processo manual de dias, e nada a jusante (assistentes, construção de sites) tinha um lugar confiável para ler.",
-            ],
-          },
-          {
-            heading: "Domínio",
-            body: [
-              "Operação de agência de marketing: onboarding de clientes, customer success e produção de sites, com os times de customer success e marketing como usuários diários.",
-            ],
-          },
-          {
-            heading: "Sistema",
-            body: [
-              "O OSOT (One Source of Truth) é uma API Express com interface React/Vite sobre Postgres, atrás de single sign-on. A escrita passa só por uma API versionada que registra proveniência. Um endpoint de intake por máquina, com chave, recebe os dados do onboarding, e um contrato de export versionado alimenta outros sistemas.",
-              "Um servidor MCP expõe a base a um assistente Claude Code que roda 24/7 atrás do chat do time, responde a partir do OSOT e dos SOPs com identidade de bot e pede aprovação humana em ações sensíveis.",
-              "Um pipeline separado (FLOW) leva o cliente dos dados do OSOT até um site Astro no ar, com repositório próprio, em etapas lineares com gates de aprovação humana. O agente roda em sandbox: allowlist de ambiente, escrita só no workspace, sem git push nem ferramentas de rede.",
-              "Um sistema de onboarding com LLM transforma a transcrição da call em um formulário de onboarding completo e validado.",
-            ],
-          },
-          {
-            heading: "Produção",
-            body: [
-              "Serviço único com Postgres, SSO, migrations versionadas e script de verificação. Os sites dos clientes são hospedados em Cloudflare Workers.",
-            ],
-          },
-          {
-            heading: "Resultado",
-            body: [
-              "O onboarding de clientes passou de dias para minutos.",
-              "O assistente do time e o pipeline de sites leem de uma fonte governada em vez de cópias.",
-            ],
-          },
-        ],
-      },
-      {
-        slug: "mcp-financial-calculators",
-        title: "Um servidor MCP para agentes LLM construírem calculadoras financeiras como dado",
-        summary:
-          "Um servidor Model Context Protocol customizado, com OAuth 2.1 e uma DSL de expressões segura, mais a reconstrução de cerca de dez calculadoras legadas conforme a Lei 15.270/2025.",
-        tags: ["MCP", "OAuth 2.1", "Node.js", "TypeScript", "WordPress", "Vitest"],
-        sections: [
-          {
-            heading: "Problema",
-            body: [
-              "Um publisher precisava de calculadoras financeiras (IRPF, IRRF, INSS, 13º, renda fixa, financiamento) corretas conforme a lei muda, e queria que agentes LLM ajudassem a mantê-las sem poder executar código arbitrário.",
-            ],
-          },
-          {
-            heading: "Domínio",
-            body: [
-              "Finanças pessoais e regras tributárias brasileiras. Número errado aqui tem consequência direta para o leitor.",
-            ],
-          },
-          {
-            heading: "Sistema",
-            body: [
-              "Um servidor MCP com OAuth 2.1 permite que agentes criem, atualizem e verifiquem calculadoras como dado, com tokens com escopo e uma role dedicada no WordPress.",
-              "As fórmulas são árvores de dados avaliadas por uma DSL de expressões segura: whitelist de 12 operadores, sem eval nem new Function e limites de profundidade checados no cliente e no servidor.",
-              "Cerca de dez calculadoras legadas foram reconstruídas como blocos ACF Gutenberg, implementando a Lei 15.270/2025.",
-            ],
-          },
-          {
-            heading: "Produção",
-            body: [
-              "Rodando no CMS do publisher. Uma suíte de caracterização com 116 testes Vitest e uma suíte de paridade PHP-JS protegem a matemática nos dois runtimes.",
-            ],
-          },
-          {
-            heading: "Resultado",
-            body: [
-              "Um cálculo de ajuste anual que cobrava a mais de usuários que deveriam ser isentos foi encontrado e corrigido.",
-              "Agentes mantêm as calculadoras por uma interface estreita e auditável em vez de código livre.",
-            ],
-          },
-        ],
-      },
-      {
-        slug: "orbit-campaign-attribution",
-        title: "Orbit: atribuir conteúdo a campanhas sem inventar dado",
-        summary:
-          "Plataforma interna construída com um time comercial para comparar campanhas editoriais previsto vs. realizado entre YouTube, Instagram, TikTok, LinkedIn, e-mail e ads. Co-construída com outro engenheiro.",
-        tags: ["TypeScript", "React", "PostgreSQL", "BigQuery", "GCP Cloud Run"],
-        sections: [
-          {
-            heading: "Problema",
-            body: [
-              "Um time comercial vendia campanhas editoriais, mas não conseguia comparar com facilidade o que foi combinado com o que foi entregue em vários canais e plataformas de ads.",
-            ],
-          },
-          {
-            heading: "Domínio",
-            body: [
-              "Campanhas editoriais: acordos, peças de conteúdo, metas, scorecards e investimento em ads, com dados chegando de várias plataformas.",
-            ],
-          },
-          {
-            heading: "Sistema",
-            body: [
-              "Um pipeline híbrido: a descoberta automática propõe qual conteúdo pertence a qual peça de campanha e uma pessoa aprova. Quando a taxonomia falha, o sistema deixa o item pendente em vez de chutar.",
-              "O engajamento é materializado no ingest para que as requests leiam só do Postgres. O investimento em ads é atribuído por destino (YouTube, Site ou pendência explícita).",
-            ],
-          },
-          {
-            heading: "Produção",
-            body: [
-              "Roda no GCP Cloud Run com Cloud SQL. Mudanças de schema saem como migrations com jobs, rollback e backup, e os releases de segurança cobrem escopos, OAuth grants, CSRF e CSP.",
-            ],
-          },
-          {
-            heading: "Resultado",
-            body: [
-              "A latência do scorecard caiu de segundos para dezenas de milissegundos.",
-              "A atribuição nunca inventa um vínculo: o que não resolve fica visível como pendente.",
-            ],
-          },
-        ],
-      },
+    cases: ptCases,
+    stackTitle: "Stack",
+    stackIntro: "O que eu uso em produção, agrupado do jeito que realmente trabalho.",
+    stack: [
+      { name: "Linguagens", items: ["Python", "TypeScript/JavaScript", "PHP", "SQL", "Bash"] },
+      { name: "Backend / APIs", items: ["FastAPI", "SQLAlchemy", "Alembic", "Node/Hono", "WordPress (Bedrock, REST, Gutenberg/ACF)"] },
+      { name: "Frontend", items: ["React", "Vite", "Next.js", "Astro", "Design systems"] },
+      { name: "Dados", items: ["BigQuery", "Postgres/pgvector", "Modelagem de dados", "Atribuição multi-canal"] },
+      { name: "IA / Agentes", items: ["Vertex AI (Gemini)", "Servidores MCP (OAuth 2.1)", "Orquestração multi-agente", "APIs Anthropic / OpenAI"] },
+      { name: "Cloud / Ops", items: ["GCP Cloud Run", "Cloud SQL", "AWS ECS", "Cloudflare", "E2E Playwright", "pytest / Vitest"] },
+      { name: "MarTech", items: ["GA4", "GTM server-side", "Meta Ads CAPI", "HubSpot", "Beehiiv/Mailchimp"] },
     ],
     experienceTitle: "Experiência",
     jobs: [
-      {
-        role: "Forward Deployed Engineer, AI Applications (Freelance)",
-        org: "Blue Crocus Solutions",
-        period: "jan 2026 – presente",
-        text: "Sistemas de LLM e dados para uma agência de marketing, junto dos times de customer success e marketing.",
-      },
-      {
-        role: "Sênior WordPress developer",
-        org: "Olly Olly",
-        period: "dez 2024 – jan 2026",
-        text: "WordPress orientado a dados para uma agência americana de marketing: Meta Ads CAPI, HubSpot, GTM, Gutenberg, E2E com Playwright.",
-      },
-      {
-        role: "Full Stack Developer com Foco em SEO",
-        org: "Boulder SEO Marketing",
-        period: "set 2023 – dez 2024",
-        text: "SEO técnico, performance e mensuração para clientes americanos.",
-      },
-      {
-        role: "Tech Lead",
-        org: "Grupo Suno",
-        period: "out 2022 – mai 2023",
-        text: "Liderei um time multidisciplinar em um portal de notícias de alto tráfego: Core Web Vitals e entrega contínua.",
-      },
-      {
-        role: "Scrum Master e Gerente de Projetos",
-        org: "OKN Group",
-        period: "jun 2015 – jun 2019",
-        text: "Liderei times multidisciplinares com Scrum e Kanban, depois de começar como desenvolvedor front-end em 2013.",
-      },
+      { role: "Forward Deployed Engineer, AI Applications", org: "InvestNews", period: "abr 2025 – presente · São Paulo / Remoto", text: "Plataforma Orbit de campanhas editoriais (previsto vs. realizado, atribuição multi-canal, Postgres + BigQuery + Cloud Run) e servidor MCP com OAuth 2.1 para calculadoras financeiras como dado. Cutovers em produção e releases de segurança." },
+      { role: "Tech Lead, AI Application Engineering (Freelance, em paralelo)", org: "Blue Crocus Solutions", period: "jan 2026 – presente · Canadá / Remoto", text: "Onboarding com LLM (dias → minutos), pipeline de captação e qualificação de leads, agentes de saúde do cliente, tracking MarTech ponta a ponta, WordPress de alta performance." },
+      { role: "Senior WordPress Developer", org: "Olly Olly", period: "dez 2024 – jan 2026 · Austin, EUA / Remoto", text: "Meta Ads CAPI, HubSpot, GTM e APIs REST customizadas para atribuição; reconstrução em Gutenberg com E2E Playwright; calculadora de ROI com IA para geração de leads." },
+      { role: "Full Stack Developer (foco em SEO)", org: "Boulder SEO Marketing", period: "set 2023 – dez 2024 · Colorado, EUA / Remoto", text: "WordPress customizado otimizado para Core Web Vitals, schema.org e SEO técnico; integrações HubSpot, GA4 e GTM ligadas a decisões de marketing." },
+      { role: "Tech Lead", org: "Grupo Suno", period: "out 2022 – mai 2023 · São Paulo / Híbrido", text: "Portal de notícias de alto tráfego: Core Web Vitals, performance, entrega contínua, Google Web Stories; alinhamento de engenharia, SEO e redação." },
+      { role: "Full-Stack Developer", org: "Bydrec, Inc.", period: "mar 2022 – ago 2022 · São Francisco, EUA / Remoto", text: "Produto em React, Vue, Node, PHP e GraphQL." },
+      { role: "Full Stack Developer", org: "Agência 2B Digital", period: "out 2021 – mai 2022 · São Paulo / Híbrido", text: "E-commerce B2B/B2C em React + VTEX." },
+      { role: "Full Stack Developer", org: "DOC", period: "fev 2021 – jan 2022 · Rio de Janeiro / Remoto", text: "Sites WordPress + WooCommerce." },
+      { role: "Scrum Master / PM → Frontend Developer", org: "OKN Group", period: "jun 2013 – jun 2019 · São Paulo", text: "Do desenvolvimento front-end à liderança de entrega com Scrum/Kanban." },
+    ],
+    moreTitle: "Mais trabalho",
+    moreWork: [
+      { title: "Calculadora de ROI com IA", text: "Calculadora de geração de leads com geocodificação e output estruturado GPT para uma agência americana.", tags: ["GPT", "Geocodificação", "Lead gen"] },
+      { title: "Pipeline de sites com gates (FLOW)", text: "Pipeline de agentes em sandbox, da base canônica de clientes até um site Astro no ar, com gates de aprovação humana.", tags: ["Agentes", "Astro", "Cloudflare"] },
+      { title: "WordPress de alta performance", text: "Builds Bedrock/Composer e landing pages focadas em Core Web Vitals e conversão.", tags: ["WordPress", "CWV", "Conversão"] },
+      { title: "E-commerce e front-ends de produto", text: "VTEX B2B/B2C, WooCommerce e interfaces React/Vue/GraphQL.", tags: ["React", "VTEX", "GraphQL"] },
     ],
     contactTitle: "Contato",
-    contactText: "A melhor forma de falar comigo é pelo LinkedIn.",
+    contactText: "Base em São Paulo, trabalhando remoto com times no Brasil, Canadá e EUA. Inglês C1 Advanced (EF SET 69/100), português nativo, espanhol de trabalho. A forma mais rápida de falar comigo é pelo LinkedIn.",
     linkedinLabel: "LinkedIn",
-    footer: "Tales Henrique · São Paulo, Brasil · Remoto",
+    githubLabel: "GitHub",
+    footer: "Tales Henrique · São Paulo, Brasil · Remoto · Forward Deployed Engineer",
   },
 };
 
