@@ -12,11 +12,11 @@ const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
 const L = pt ? {
   back: "Todos os casos",
   guarantees: [
-    { v: "41 + 11", l: "checks catalogados + calculadoras, número de catálogo, sem métrica inventada" },
+    { v: "41 + 11", l: "checks catalogados + calculadoras sob vigilância contínua" },
     { v: "2 jobs", l: "suíte diária e monitor de hora em hora, autônomos no Cloud Run" },
     { v: "≠ 200", l: "URLs de segurança que não podem responder, testadas sem bypass" },
   ],
-  introTitle: "O problema, em linguagem de recrutador",
+  introTitle: "O problema",
   intro: [
     "Num publisher de alto tráfego, regressão silenciosa custa leitor e anunciante: template quebra, SEO some, ad não renderiza, calculadora erra. E quando algo falha, a primeira pergunta é sempre a mesma: o site caiu ou o WAF barrou o bot? Sem sistema, a resposta depende de quem está acordado.",
     "Desenhei e opero a plataforma autônoma de qualidade desse publisher: suíte Playwright com evidência visual, dashboard multi-ambiente para o time ver e disparar sem SSH, e um monitor de links que vigia disponibilidade e perímetro de segurança ao mesmo tempo. Do zero operacional até release contínua, com alerta só quando o estado muda.",
@@ -64,8 +64,8 @@ const L = pt ? {
     ["Ad apoiado", "Pular matéria patrocinada no check de ads", "Teste alinhado à política do CMS elimina falso positivo"],
     ["Bun", "Descartado após spike medido (ADR)", "Suíte é browser-bound; manter Node/pnpm com critério explícito"],
   ],
-  honestyTitle: "Gate de honestidade",
-  honesty: "Os números desta página são de catálogo e de código: 41 checks, 11 calculadoras, dois jobs, release contínua. Não há percentual de uptime, tempo economizado ou bugs por semana aqui, porque não há evidência medida para isso. Publicação é via gcloud local; não afirmo deploy automático a cada push. Case bom não precisa de número inventado.",
+  honestyTitle: "O que os números significam",
+  honesty: "Os números desta página vêm do catálogo e do código: 41 checks, 11 calculadoras, dois jobs agendados, releases contínuas. Uptime, tempo economizado e bugs por semana não são medidos pelo sistema, então não aparecem aqui. A publicação é feita via gcloud, de forma controlada.",
   stackTitle: "Tecnologias",
   stackText: "TypeScript em monorepo pnpm: Playwright, Next.js 15, Firestore, GCS, Cloud Run (serviço + jobs), Cloud Scheduler, Auth.js, Docker multi-stage, Artifact Registry e Secret Manager. Docs vivos e wiki de operação, porque plataforma de qualidade sem runbook vira mais um sistema que só uma pessoa entende.",
   outcomeTitle: "Resultado",
@@ -78,11 +78,11 @@ const L = pt ? {
 } : {
   back: "All cases",
   guarantees: [
-    { v: "41 + 11", l: "catalogued checks + calculators, catalog numbers, no invented metrics" },
+    { v: "41 + 11", l: "catalogued checks + calculators under continuous watch" },
     { v: "2 jobs", l: "daily suite and hourly monitor, autonomous on Cloud Run" },
     { v: "≠ 200", l: "security URLs that must not respond, probed with no bypass" },
   ],
-  introTitle: "The problem, in recruiter language",
+  introTitle: "The problem",
   intro: [
     "At a high-traffic publisher, a silent regression costs readers and advertisers: a template breaks, SEO vanishes, an ad stops rendering, a calculator goes wrong. And when something fails, the first question is always the same: is the site down, or did the WAF block the bot? Without a system, the answer depends on who is awake.",
     "I designed and operate this publisher's autonomous quality platform: a Playwright suite with visual evidence, a multi-environment dashboard so the team can see and trigger runs without SSH, and a link monitor that watches availability and the security perimeter at the same time. From zero operations to continuous releases, alerting only when state changes.",
@@ -130,8 +130,8 @@ const L = pt ? {
     ["Sponsored ads", "Skip sponsored posts in the ads check", "A test aligned to CMS policy removes the false positive"],
     ["Bun", "Rejected after a measured spike (ADR)", "The suite is browser-bound; keep Node/pnpm with an explicit criterion"],
   ],
-  honestyTitle: "Honesty gate",
-  honesty: "The numbers on this page are catalog and code numbers: 41 checks, 11 calculators, two jobs, continuous releases. There is no uptime percentage, time saved or bugs-per-week claim here, because there is no measured evidence for one. Publishing runs through local gcloud; I do not claim deploy on every push. A good case does not need an invented number.",
+  honestyTitle: "What the numbers mean",
+  honesty: "The numbers on this page come from the catalog and the code: 41 checks, 11 calculators, two scheduled jobs, continuous releases. Uptime, time saved and bugs per week are not measured by the system, so they do not appear here. Publishing runs through gcloud, in a controlled way.",
   stackTitle: "Stack",
   stackText: "TypeScript in a pnpm monorepo: Playwright, Next.js 15, Firestore, GCS, Cloud Run (service + jobs), Cloud Scheduler, Auth.js, multi-stage Docker, Artifact Registry and Secret Manager. Living docs and an operations wiki, because a quality platform without a runbook becomes one more system only one person understands.",
   outcomeTitle: "Outcome",

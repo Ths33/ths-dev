@@ -221,7 +221,6 @@ const navItems = [
   { href: `${p}/cases/`, label: t.nav.cases },
   { href: `${p}/experience/`, label: t.nav.experience },
   { href: `${p}/stack/`, label: t.nav.stack },
-  { href: `${p}/cv/`, label: "CV" },
   { href: `${p}/contact/`, label: t.nav.contact },
 ];
 const isActive = (href: string) => selfPath === href || (href === `${p}/cases/` && selfPath.startsWith(`${p}/cases/`));
@@ -269,17 +268,13 @@ const ogAlt = lang === "pt"
     <a class="skip" href="#main">{skipLabel}</a>
     <header class="site-header" data-header>
       <div class="header-inner">
-        <div class="header-socials">
-          <a href={LINKEDIN_URL} rel="me noopener" aria-label="LinkedIn">in</a>
-          <a href={GITHUB_URL} rel="me noopener" aria-label="GitHub">gh</a>
-        </div>
         <a class="brand" href={`${p}/`} aria-label={t.name}>tales<span class="brand-dot">.</span></a>
-        <div class="header-controls">
-          <nav class="desktop-nav" aria-label={navLabel}>
-            {navItems.map((item) => (
-              <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
-            ))}
-          </nav>
+        <nav class="desktop-nav" aria-label={navLabel}>
+          {navItems.map((item) => (
+            <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        <div class="header-actions">
           <div class="lang-switch" role="group" aria-label={lang === "pt" ? "Idioma" : "Language"}>
             {lang === "en" ? (
               <span class="flag is-current" aria-current="true" role="img" aria-label="English (current language)" set:html={flagUs} />
@@ -292,35 +287,44 @@ const ogAlt = lang === "pt"
               <a class="flag" href={ptPath} hreflang="pt-BR" lang="pt-BR" aria-label="View in Portuguese (Português)" set:html={flagBr} />
             )}
           </div>
-          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={lang === "pt" ? "Abrir menu" : "Open menu"} data-menu-btn data-label-open={lang === "pt" ? "Abrir menu" : "Open menu"} data-label-close={lang === "pt" ? "Fechar menu" : "Close menu"}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          </button>
+          <a class="header-cv" href={`${p}/cv/`}>{lang === "pt" ? "Baixar CV" : "Download CV"}</a>
         </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={lang === "pt" ? "Abrir menu" : "Open menu"} data-menu-btn data-label-open={lang === "pt" ? "Abrir menu" : "Open menu"} data-label-close={lang === "pt" ? "Fechar menu" : "Close menu"}>
+          <span class="menu-btn-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
       <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-        <nav aria-label={navLabel}>
-          {navItems.map((item) => (
-            <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
-          ))}
-        </nav>
-        <a class="pill pill-light mobile-menu-cta" href={`${p}/cv/`}>{lang === "pt" ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
-        <div class="mobile-lang">
-          <p>{lang === "pt" ? "Idioma" : "Language"}</p>
-          <div class="mobile-lang-options">
-            {lang === "en" ? (
-              <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagUs} /> English</span>
-            ) : (
-              <a class="mobile-lang-option" href={enPath} hreflang="en" lang="en"><span class="flag" set:html={flagUs} /> English</a>
-            )}
-            {lang === "pt" ? (
-              <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagBr} /> Português</span>
-            ) : (
-              <a class="mobile-lang-option" href={ptPath} hreflang="pt-BR" lang="pt-BR"><span class="flag" set:html={flagBr} /> Português</a>
-            )}
+        <div class="mobile-menu-scroll">
+          <nav aria-label={navLabel}>
+            {navItems.map((item) => (
+              <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}><span>{item.label}</span><span class="chev" aria-hidden="true">›</span></a>
+            ))}
+          </nav>
+        </div>
+        <div class="mobile-menu-footer">
+          <div class="mobile-lang">
+            <p>{lang === "pt" ? "Idioma" : "Language"}</p>
+            <div class="mobile-lang-options">
+              {lang === "en" ? (
+                <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagUs} /> English</span>
+              ) : (
+                <a class="mobile-lang-option" href={enPath} hreflang="en" lang="en"><span class="flag" set:html={flagUs} /> English</a>
+              )}
+              {lang === "pt" ? (
+                <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagBr} /> Português</span>
+              ) : (
+                <a class="mobile-lang-option" href={ptPath} hreflang="pt-BR" lang="pt-BR"><span class="flag" set:html={flagBr} /> Português</a>
+              )}
+            </div>
+          </div>
+          <a class="mobile-menu-cta" href={`${p}/cv/`}>{lang === "pt" ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
+          <div class="mobile-menu-socials">
+            <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>
+            <a href={GITHUB_URL} rel="me noopener">GitHub</a>
           </div>
         </div>
       </div>
-      <noscript><style>.menu-btn{display:none !important}@media (max-width:48rem){.mobile-menu{display:block !important;position:static}}</style></noscript>
+      <noscript><style>@media (max-width:56rem){.menu-btn{display:none !important}.mobile-menu{display:flex !important;position:static;opacity:1;visibility:visible;transform:none}}</style></noscript>
     </header>
     <main id="main">
       <slot />
@@ -337,19 +341,36 @@ const ogAlt = lang === "pt"
       const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
       const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
       if (btn && menu) {
+        const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>("a[href]"));
         const setOpen = (open: boolean) => {
           btn.setAttribute("aria-expanded", String(open));
           btn.setAttribute("aria-label", open ? (btn.dataset.labelClose ?? "") : (btn.dataset.labelOpen ?? ""));
-          menu.hidden = !open;
-          requestAnimationFrame(() => menu.classList.toggle("open", open));
           document.body.classList.toggle("menu-open", open);
+          if (open) {
+            menu.hidden = false;
+            requestAnimationFrame(() => { menu.classList.add("open"); focusables()[0]?.focus(); });
+          } else {
+            menu.classList.remove("open");
+            menu.hidden = true;
+          }
         };
-        btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+        const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+        btn.addEventListener("click", () => setOpen(!isOpen()));
         menu.addEventListener("click", (e) => {
           if (e.target instanceof Element && e.target.closest("a")) setOpen(false);
         });
         document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { setOpen(false); btn.focus(); }
+          if (!isOpen()) return;
+          if (e.key === "Escape") { setOpen(false); btn.focus(); }
+          if (e.key === "Tab") {
+            const items = [btn, ...focusables()];
+            const first = items[0], last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+        window.matchMedia("(min-width: 56.01rem)").addEventListener("change", (e) => {
+          if (e.matches && isOpen()) setOpen(false);
         });
       }
     </script>
