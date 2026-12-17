@@ -10,7 +10,7 @@ interface Props {
   ptPath: string;
   ogType?: "website" | "article";
   study?: CaseStudy;
-  pageKind?: "cv" | "playground";
+  pageKind?: "cv" | "playground" | "cases" | "experience" | "stack" | "contact";
 }
 
 const { lang, title, description, enPath, ptPath, ogType = "website", study, pageKind } = Astro.props;
@@ -18,7 +18,6 @@ const t = copy[lang];
 const pageTitle = title ?? t.metaTitle;
 const pageDescription = description ?? t.metaDescription;
 const selfPath = lang === "pt" ? ptPath : enPath;
-const otherPath = lang === "pt" ? enPath : ptPath;
 const canonical = new URL(selfPath, SITE_URL).toString();
 const p = prefix(lang);
 
@@ -127,6 +126,40 @@ const graph = pageKind === "cv"
       website,
       breadcrumb("Playground"),
     ]
+  : pageKind
+  ? [
+      {
+        "@type": pageKind === "cases" ? "CollectionPage" : "WebPage",
+        "@id": `${canonical}#webpage`,
+        url: canonical,
+        name: pageTitle,
+        description: pageDescription,
+        inLanguage: t.htmlLang,
+        author: { "@id": personId },
+        isPartOf: { "@id": websiteId },
+        ...(pageKind === "cases"
+          ? { mainEntity: { "@id": `${canonical}#cases` } }
+          : pageKind === "contact"
+            ? { mainEntity: { "@id": personId } }
+            : {}),
+      },
+      ...(pageKind === "cases"
+        ? [{
+            "@type": "ItemList",
+            "@id": `${canonical}#cases`,
+            name: t.casesTitle,
+            itemListElement: t.cases.map((c, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: c.title,
+              url: new URL(`${p}/cases/${c.slug}/`, SITE_URL).toString(),
+            })),
+          }]
+        : []),
+      person,
+      website,
+      breadcrumb(pageTitle.split(" — ")[0]),
+    ]
   : study
   ? [
       {
@@ -147,7 +180,7 @@ const graph = pageKind === "cv"
         "@id": `${canonical}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Tales Henrique", item: new URL(`${p}/`, SITE_URL).toString() },
-          { "@type": "ListItem", position: 2, name: t.casesTitle, item: new URL(`${p}/#cases`, SITE_URL).toString() },
+          { "@type": "ListItem", position: 2, name: t.casesTitle, item: new URL(`${p}/cases/`, SITE_URL).toString() },
           { "@type": "ListItem", position: 3, name: study.title, item: canonical },
         ],
       },
@@ -181,7 +214,17 @@ const graph = pageKind === "cv"
 const personJson = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 const skipLabel = lang === "pt" ? "Pular para o conteúdo" : "Skip to content";
 const navLabel = lang === "pt" ? "Navegação principal" : "Main navigation";
+const flagUs = `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zM0 4.6h24v2.3H0zM0 9.1h24v2.3H0zM0 13.7h24V16H0z" fill="#B22234"/><rect width="10" height="8" fill="#3C3B6E"/><circle cx="2" cy="2" r=".7" fill="#fff"/><circle cx="5" cy="2" r=".7" fill="#fff"/><circle cx="8" cy="2" r=".7" fill="#fff"/><circle cx="3.5" cy="4" r=".7" fill="#fff"/><circle cx="6.5" cy="4" r=".7" fill="#fff"/><circle cx="2" cy="6" r=".7" fill="#fff"/><circle cx="5" cy="6" r=".7" fill="#fff"/><circle cx="8" cy="6" r=".7" fill="#fff"/></svg>`;
+const flagBr = `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009739"/><path d="M12 2 L21 8 L12 14 L3 8 Z" fill="#FEDD00"/><circle cx="12" cy="8" r="3" fill="#012169"/><path d="M9.2 7.2 Q12 6.2 14.8 8.4" stroke="#fff" stroke-width=".8" fill="none"/></svg>`;
 const ogImage = new URL("/og.svg", SITE_URL).toString();
+const navItems = [
+  { href: `${p}/cases/`, label: t.nav.cases },
+  { href: `${p}/experience/`, label: t.nav.experience },
+  { href: `${p}/stack/`, label: t.nav.stack },
+  { href: `${p}/cv/`, label: "CV" },
+  { href: `${p}/contact/`, label: t.nav.contact },
+];
+const isActive = (href: string) => selfPath === href || (href === `${p}/cases/` && selfPath.startsWith(`${p}/cases/`));
 const ogAlt = lang === "pt"
   ? "Tales Henrique — Forward Deployed Engineer. Dados + IA em produção."
   : "Tales Henrique — Forward Deployed Engineer. Data + AI in production.";
@@ -224,56 +267,87 @@ const ogAlt = lang === "pt"
   </head>
   <body>
     <a class="skip" href="#main">{skipLabel}</a>
-    <header class="site-header">
-      <div class="header-socials">
-        <a href={LINKEDIN_URL} rel="me noopener" aria-label="LinkedIn">in</a>
-        <a href={GITHUB_URL} rel="me noopener" aria-label="GitHub">gh</a>
-      </div>
-      <a class="brand" href={`${p}/`} aria-label={t.name}>tales<span class="brand-dot">.</span></a>
-      <div class="header-controls">
-        <nav id="primary-nav" aria-label={navLabel}>
-          <a href={`${p}/#cases`}>{t.nav.cases}</a>
-          <a href={`${p}/#experience`}>{t.nav.experience}</a>
-          <a href={`${p}/#stack`}>{t.nav.stack}</a>
-          <a href={`${p}/cv/`}>CV</a>
-          <a href={`${p}/#contact`}>{t.nav.contact}</a>
-        </nav>
-        <div class="lang-switch" role="group" aria-label={lang === "pt" ? "Idioma" : "Language"}>
-          {lang === "en" ? (
-            <span class="flag is-current" aria-current="true" role="img" aria-label="English (current language)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zM0 4.6h24v2.3H0zM0 9.1h24v2.3H0zM0 13.7h24V16H0z" fill="#B22234"/><rect width="10" height="8" fill="#3C3B6E"/><circle cx="2" cy="2" r=".7" fill="#fff"/><circle cx="5" cy="2" r=".7" fill="#fff"/><circle cx="8" cy="2" r=".7" fill="#fff"/><circle cx="3.5" cy="4" r=".7" fill="#fff"/><circle cx="6.5" cy="4" r=".7" fill="#fff"/><circle cx="2" cy="6" r=".7" fill="#fff"/><circle cx="5" cy="6" r=".7" fill="#fff"/><circle cx="8" cy="6" r=".7" fill="#fff"/></svg></span>
-          ) : (
-            <a class="flag" href={enPath} hreflang="en" lang="en" aria-label="Ver em inglês (English)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zM0 4.6h24v2.3H0zM0 9.1h24v2.3H0zM0 13.7h24V16H0z" fill="#B22234"/><rect width="10" height="8" fill="#3C3B6E"/><circle cx="2" cy="2" r=".7" fill="#fff"/><circle cx="5" cy="2" r=".7" fill="#fff"/><circle cx="8" cy="2" r=".7" fill="#fff"/><circle cx="3.5" cy="4" r=".7" fill="#fff"/><circle cx="6.5" cy="4" r=".7" fill="#fff"/><circle cx="2" cy="6" r=".7" fill="#fff"/><circle cx="5" cy="6" r=".7" fill="#fff"/><circle cx="8" cy="6" r=".7" fill="#fff"/></svg></a>
-          )}
-          {lang === "pt" ? (
-            <span class="flag is-current" aria-current="true" role="img" aria-label="Português (idioma atual)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009739"/><path d="M12 2 L21 8 L12 14 L3 8 Z" fill="#FEDD00"/><circle cx="12" cy="8" r="3" fill="#012169"/><path d="M9.2 7.2 Q12 6.2 14.8 8.4" stroke="#fff" stroke-width=".8" fill="none"/></svg></span>
-          ) : (
-            <a class="flag" href={ptPath} hreflang="pt-BR" lang="pt-BR" aria-label="View in Portuguese (Português)"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009739"/><path d="M12 2 L21 8 L12 14 L3 8 Z" fill="#FEDD00"/><circle cx="12" cy="8" r="3" fill="#012169"/><path d="M9.2 7.2 Q12 6.2 14.8 8.4" stroke="#fff" stroke-width=".8" fill="none"/></svg></a>
-          )}
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <div class="header-socials">
+          <a href={LINKEDIN_URL} rel="me noopener" aria-label="LinkedIn">in</a>
+          <a href={GITHUB_URL} rel="me noopener" aria-label="GitHub">gh</a>
         </div>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={lang === "pt" ? "Abrir menu" : "Open menu"} data-menu-btn data-label-open={lang === "pt" ? "Abrir menu" : "Open menu"} data-label-close={lang === "pt" ? "Fechar menu" : "Close menu"}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
+        <a class="brand" href={`${p}/`} aria-label={t.name}>tales<span class="brand-dot">.</span></a>
+        <div class="header-controls">
+          <nav class="desktop-nav" aria-label={navLabel}>
+            {navItems.map((item) => (
+              <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+            ))}
+          </nav>
+          <div class="lang-switch" role="group" aria-label={lang === "pt" ? "Idioma" : "Language"}>
+            {lang === "en" ? (
+              <span class="flag is-current" aria-current="true" role="img" aria-label="English (current language)" set:html={flagUs} />
+            ) : (
+              <a class="flag" href={enPath} hreflang="en" lang="en" aria-label="Ver em inglês (English)" set:html={flagUs} />
+            )}
+            {lang === "pt" ? (
+              <span class="flag is-current" aria-current="true" role="img" aria-label="Português (idioma atual)" set:html={flagBr} />
+            ) : (
+              <a class="flag" href={ptPath} hreflang="pt-BR" lang="pt-BR" aria-label="View in Portuguese (Português)" set:html={flagBr} />
+            )}
+          </div>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={lang === "pt" ? "Abrir menu" : "Open menu"} data-menu-btn data-label-open={lang === "pt" ? "Abrir menu" : "Open menu"} data-label-close={lang === "pt" ? "Fechar menu" : "Close menu"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
       </div>
-      <noscript><style>.menu-btn{display:none !important}.site-header nav{display:flex !important}</style></noscript>
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav aria-label={navLabel}>
+          {navItems.map((item) => (
+            <a href={item.href} class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        <a class="pill pill-light mobile-menu-cta" href={`${p}/cv/`}>{lang === "pt" ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
+        <div class="mobile-lang">
+          <p>{lang === "pt" ? "Idioma" : "Language"}</p>
+          <div class="mobile-lang-options">
+            {lang === "en" ? (
+              <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagUs} /> English</span>
+            ) : (
+              <a class="mobile-lang-option" href={enPath} hreflang="en" lang="en"><span class="flag" set:html={flagUs} /> English</a>
+            )}
+            {lang === "pt" ? (
+              <span class="mobile-lang-option is-current" aria-current="true"><span class="flag" set:html={flagBr} /> Português</span>
+            ) : (
+              <a class="mobile-lang-option" href={ptPath} hreflang="pt-BR" lang="pt-BR"><span class="flag" set:html={flagBr} /> Português</a>
+            )}
+          </div>
+        </div>
+      </div>
+      <noscript><style>.menu-btn{display:none !important}@media (max-width:48rem){.mobile-menu{display:block !important;position:static}}</style></noscript>
     </header>
     <main id="main">
       <slot />
     </main>
     <footer class="site-footer">
       <p>{t.footer}</p>
-      <p class="footer-links"><a href={`${p}/cv/`}>CV</a> · <a href={`${p}/playground/tracking/`}>{lang === "pt" ? "Demonstração" : "Playground"}</a> · <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a> · <a href={GITHUB_URL} rel="me noopener">GitHub</a></p>
+      <p class="footer-links"><a href={`${p}/cases/`}>{t.nav.cases}</a> · <a href={`${p}/experience/`}>{t.nav.experience}</a> · <a href={`${p}/stack/`}>{t.nav.stack}</a> · <a href={`${p}/contact/`}>{t.nav.contact}</a> · <a href={`${p}/cv/`}>CV</a> · <a href={`${p}/playground/tracking/`}>{lang === "pt" ? "Demonstração" : "Playground"}</a> · <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a> · <a href={GITHUB_URL} rel="me noopener">GitHub</a></p>
     </footer>
     <script>
-      const btn = document.querySelector("[data-menu-btn]");
-      const nav = document.getElementById("primary-nav");
-      if (btn && nav) {
-        const setOpen = (open) => {
+      const header = document.querySelector<HTMLElement>("[data-header]");
+      const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 24);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+      const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+      if (btn && menu) {
+        const setOpen = (open: boolean) => {
           btn.setAttribute("aria-expanded", String(open));
-          btn.setAttribute("aria-label", open ? btn.dataset.labelClose : btn.dataset.labelOpen);
-          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-label", open ? (btn.dataset.labelClose ?? "") : (btn.dataset.labelOpen ?? ""));
+          menu.hidden = !open;
+          requestAnimationFrame(() => menu.classList.toggle("open", open));
+          document.body.classList.toggle("menu-open", open);
         };
         btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
-        nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+        menu.addEventListener("click", (e) => {
+          if (e.target instanceof Element && e.target.closest("a")) setOpen(false);
+        });
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { setOpen(false); btn.focus(); }
         });

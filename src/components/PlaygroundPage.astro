@@ -28,6 +28,12 @@ const L = pt ? {
   step3Text: "Cada clique empurra um evento para o dataLayer. Lead e compra também geram o evento server-side equivalente, com o mesmo event_id: é assim que a deduplicação cliente/servidor funciona na Meta CAPI.",
   events: [["page_view", "Ver página"], ["generate_lead", "Virar lead"], ["purchase", "Comprar (R$ 499)"]],
   reset: "Reiniciar simulação",
+  fireHint: "Clique em cada passo, na ordem, para disparar o funil e pontuar.",
+  score: "Pontos", eventsFired: "Eventos disparados", stepLabel: "Passo",
+  pending: "Aguardando", locked: "Bloqueado", firedLabel: "Disparado",
+  clickToFire: "clique para disparar",
+  completeGranted: "Funil completo com consentimento: atribuição fechada e pontuação cheia. Reinicie e tente com consentimento negado para comparar.",
+  completeDenied: "Funil completo sem consentimento: a receita existe, mas a atribuição e os pontos ficam pela metade. Reinicie e tente com consentimento concedido.",
   panels: {
     dl: "dataLayer (navegador)",
     ga4: "GA4 · payload do evento",
@@ -67,6 +73,12 @@ const L = pt ? {
   step3Text: "Each click pushes an event to the dataLayer. Lead and purchase also generate the matching server-side event with the same event_id: that is how client/server deduplication works on Meta CAPI.",
   events: [["page_view", "View page"], ["generate_lead", "Become a lead"], ["purchase", "Purchase (R$ 499)"]],
   reset: "Reset simulation",
+  fireHint: "Click each step, in order, to fire the funnel and score points.",
+  score: "Score", eventsFired: "Events fired", stepLabel: "Step",
+  pending: "Pending", locked: "Locked", firedLabel: "Fired",
+  clickToFire: "click to fire",
+  completeGranted: "Funnel complete with consent: attribution closed and full score. Reset and try with consent denied to compare.",
+  completeDenied: "Funnel complete without consent: revenue exists, but attribution and points are cut short. Reset and try with consent granted.",
   panels: {
     dl: "dataLayer (browser)",
     ga4: "GA4 · event payload",
@@ -102,33 +114,75 @@ const tones = ["blue", "cream", "lav", "rose"];
     <section class="osot-section">
       <h2>{L.step1}</h2>
       <p>{L.step1Text}</p>
-      <label class="pg-label" for="pg-utm">{L.utmLabel}</label>
-      <select id="pg-utm" class="pg-select">
-        {L.utmOptions.map(([v, label]) => <option value={v}>{label}</option>)}
-      </select>
+      <span class="pg-label" id="pg-utm-label">{L.utmLabel}</span>
+      <div class="pg-select-wrap" data-pg-select>
+        <button type="button" class="pg-select-trigger" id="pg-utm-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="pg-utm-listbox" aria-labelledby="pg-utm-label pg-utm-value" hidden>
+          <span class="pg-select-value" id="pg-utm-value">{L.utmOptions[0][1]}</span>
+          <svg class="pg-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="pg-listbox" id="pg-utm-listbox" role="listbox" aria-labelledby="pg-utm-label" tabindex="-1" hidden>
+          {L.utmOptions.map(([v, label], i) => (
+            <li class="pg-option" role="option" id={`pg-utm-opt-${i}`} aria-selected={i === 0 ? "true" : "false"} data-value={v} data-label={label}>
+              <span class="pg-option-label">{label}</span>
+              <svg class="pg-check" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+          ))}
+        </ul>
+        <select id="pg-utm" class="pg-select" aria-label={L.utmLabel}>
+          {L.utmOptions.map(([v, label]) => <option value={v}>{label}</option>)}
+        </select>
+      </div>
       <p class="pg-url" aria-live="polite"><code data-pg-url>taleshenrique.dev/playground/tracking/?utm_source=meta&amp;utm_medium=cpc&amp;utm_campaign=prospecting_fde</code></p>
     </section>
 
     <section class="osot-section">
       <h2>{L.step2}</h2>
       <p>{L.step2Text}</p>
-      <div class="pg-toggle" role="group" aria-label={L.step2}>
-        <button type="button" class="pg-btn is-on" data-consent="granted" aria-pressed="true">{L.consentGranted}</button>
-        <button type="button" class="pg-btn" data-consent="denied" aria-pressed="false">{L.consentDenied}</button>
+      <div class="pg-consent">
+        <button type="button" class="pg-switch is-on" role="switch" aria-checked="true" aria-labelledby="pg-consent-text" data-consent-switch>
+          <span class="pg-switch-thumb" aria-hidden="true"></span>
+        </button>
+        <span class="pg-consent-text" id="pg-consent-text" aria-live="polite">{L.consentGranted}</span>
       </div>
     </section>
 
     <section class="osot-section">
       <h2>{L.step3}</h2>
       <p>{L.step3Text}</p>
-      <div class="pg-events">
-        {L.events.map(([ev, label], i) => (
-          <button type="button" class={`pg-event tone-${tones[i]}`} data-event={ev}>
-            <strong>{label}</strong><code>{ev}</code>
-          </button>
-        ))}
+      <div class="pg-scoreboard" aria-live="polite">
+        <div class="pg-score-main">
+          <span class="pg-score-label">{L.score}</span>
+          <strong class="pg-score-value" data-pg-score>0</strong>
+          <span class="pg-score-count"><span data-pg-count>0</span>/3 {L.eventsFired}</span>
+        </div>
+        <div class="pg-progress" role="progressbar" aria-label={L.eventsFired} aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" data-pg-progress>
+          <span class="pg-progress-bar" data-pg-progress-bar></span>
+        </div>
+        <p class="pg-fire-hint" data-pg-hint>{L.fireHint}</p>
       </div>
-      <button type="button" class="pill pill-dark pg-reset" data-reset>{L.reset}</button>
+      <div class="pg-events-wrap">
+        <div class="pg-confetti" data-pg-confetti aria-hidden="true"></div>
+        <div class="pg-events">
+          {L.events.map(([ev, label], i) => (
+            <button type="button" class={`pg-event tone-${tones[i]}${i === 0 ? " is-next" : " is-locked"}`} data-event={ev} data-step={i} disabled={i > 0} aria-label={`${L.stepLabel} ${i + 1}: ${label} (${ev})`}>
+              <span class="pg-event-top">
+                <span class="pg-step-badge">{i + 1}</span>
+                <span class="pg-event-icon" aria-hidden="true">
+                  {i === 0 && <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>}
+                  {i === 1 && <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>}
+                  {i === 2 && <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>}
+                </span>
+                <span class="pg-state-chip" data-state-chip>{i === 0 ? L.pending : L.locked}</span>
+              </span>
+              <strong>{label}</strong>
+              <code>{ev}</code>
+              <span class="pg-event-cta" data-event-cta>{i === 0 ? L.clickToFire : L.locked}</span>
+              <span class="pg-event-meta" data-event-meta></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <button type="button" class="pg-reset" data-reset>{L.reset}</button>
       <noscript>
         <p class="osot-note">{L.noscript}</p>
         <pre class="pg-code">{`dataLayer.push({
@@ -174,7 +228,7 @@ const tones = ["blue", "cream", "lav", "rose"];
   </div>
 </article>
 
-<script define:vars={{ pt, emptyText: L.empty, attrEmpty: L.attrEmpty }}>
+<script define:vars={{ pt, emptyText: L.empty, attrEmpty: L.attrEmpty, consentGranted: L.consentGranted, consentDenied: L.consentDenied, fireHint: L.fireHint, pendingLabel: L.pending, lockedLabel: L.locked, firedLabel: L.firedLabel, clickToFire: L.clickToFire, completeGranted: L.completeGranted, completeDenied: L.completeDenied }}>
   const campaigns = {
     "meta-prospecting": { utm_source: "meta", utm_medium: "cpc", utm_campaign: "prospecting_fde", click_id: "fbclid=IwAR-simulated" },
     "google-search": { utm_source: "google", utm_medium: "cpc", utm_campaign: "search_fde", click_id: "gclid=Cj0K-simulated" },
@@ -230,7 +284,7 @@ const tones = ["blue", "cream", "lav", "rose"];
           ? `Compra de ${money(499)} sem consentimento: a receita existe, mas não é atribuível a ${c.utm_source ?? "origem alguma"} no nível do usuário. É exatamente por isso que consentimento e server-side precisam andar juntos.`
           : `${money(499)} purchase without consent: the revenue exists, but it is not attributable to ${c.utm_source ?? "any source"} at user level. Exactly why consent and server-side have to move together.`;
       }
-      return;
+      return eventId;
     }
 
     ga4El.textContent = JSON.stringify({
@@ -264,24 +318,214 @@ const tones = ["blue", "cream", "lav", "rose"];
         ? `${money(499)} atribuídos a ${src}. O clique, o lead e a compra compartilham UTM e event_id, então o CRM fecha o ciclo: orçamento por pipeline medido, não por número de plataforma.`
         : `${money(499)} attributed to ${src}. Click, lead and purchase share UTMs and event_id, so the CRM closes the loop: budget by measured pipeline, not platform-reported numbers.`;
     }
+    return eventId;
   }
 
   utmEl.addEventListener("change", renderUrl);
-  document.querySelectorAll("[data-consent]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      consent = btn.dataset.consent;
-      document.querySelectorAll("[data-consent]").forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("is-on", on);
-        b.setAttribute("aria-pressed", String(on));
+
+  // Custom select (shadcn/Radix pattern): native select stays as no-JS fallback.
+  (() => {
+    const wrap = document.querySelector("[data-pg-select]");
+    const trigger = document.querySelector("#pg-utm-trigger");
+    const listbox = document.querySelector("#pg-utm-listbox");
+    const valueEl = document.querySelector("#pg-utm-value");
+    const options = [...listbox.querySelectorAll(".pg-option")];
+    let selected = 0;
+    let active = 0;
+    let open = false;
+    let typeBuffer = "";
+    let typeTimer;
+
+    utmEl.hidden = true;
+    utmEl.setAttribute("aria-hidden", "true");
+    utmEl.tabIndex = -1;
+    trigger.hidden = false;
+
+    function paint() {
+      options.forEach((opt, i) => {
+        opt.setAttribute("aria-selected", String(i === selected));
+        opt.classList.toggle("is-active", open && i === active);
       });
+      listbox.setAttribute("aria-activedescendant", options[active].id);
+      valueEl.textContent = options[selected].dataset.label;
+    }
+    function setOpen(next, focusList = true) {
+      open = next;
+      listbox.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+      wrap.classList.toggle("is-open", open);
+      if (open) {
+        active = selected;
+        paint();
+        options[active].scrollIntoView({ block: "nearest" });
+        if (focusList) listbox.focus();
+      } else {
+        paint();
+      }
+    }
+    function choose(i, refocus = true) {
+      selected = i;
+      active = i;
+      utmEl.value = options[i].dataset.value;
+      paint();
+      renderUrl();
+      setOpen(false);
+      if (refocus) trigger.focus();
+    }
+    function move(delta) {
+      active = (active + delta + options.length) % options.length;
+      paint();
+      options[active].scrollIntoView({ block: "nearest" });
+    }
+    function typeahead(key) {
+      clearTimeout(typeTimer);
+      typeBuffer += key.toLowerCase();
+      typeTimer = setTimeout(() => { typeBuffer = ""; }, 600);
+      const start = open ? active : selected;
+      for (let n = 1; n <= options.length; n++) {
+        const i = (start + n) % options.length;
+        if (options[i].dataset.label.toLowerCase().startsWith(typeBuffer)) {
+          if (open) { active = i; paint(); options[i].scrollIntoView({ block: "nearest" }); }
+          else choose(i);
+          return;
+        }
+      }
+    }
+
+    trigger.addEventListener("click", () => setOpen(!open));
+    trigger.addEventListener("keydown", (e) => {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        setOpen(true);
+        if (e.key === "ArrowUp") move(-1);
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault();
+        choose(e.key === "Home" ? 0 : options.length - 1);
+      } else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        typeahead(e.key);
+      }
+    });
+    listbox.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "ArrowDown": e.preventDefault(); move(1); break;
+        case "ArrowUp": e.preventDefault(); move(-1); break;
+        case "Home": e.preventDefault(); active = 0; paint(); break;
+        case "End": e.preventDefault(); active = options.length - 1; paint(); break;
+        case "PageDown": e.preventDefault(); move(3); break;
+        case "PageUp": e.preventDefault(); move(-3); break;
+        case "Enter": case " ": e.preventDefault(); choose(active); break;
+        case "Escape": e.preventDefault(); setOpen(false); trigger.focus(); break;
+        case "Tab": choose(active, false); break;
+        default:
+          if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) typeahead(e.key);
+      }
+    });
+    options.forEach((opt, i) => {
+      opt.addEventListener("pointerenter", () => { active = i; paint(); });
+      opt.addEventListener("click", () => choose(i));
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (open && !wrap.contains(e.target)) setOpen(false);
+    });
+    paint();
+  })();
+
+  const switchEl = document.querySelector("[data-consent-switch]");
+  const consentText = document.querySelector("#pg-consent-text");
+  switchEl.addEventListener("click", () => {
+    const on = consent !== "granted";
+    consent = on ? "granted" : "denied";
+    switchEl.classList.toggle("is-on", on);
+    switchEl.setAttribute("aria-checked", String(on));
+    consentText.textContent = on ? consentGranted : consentDenied;
+  });
+  // Gamified funnel: steps unlock in order, score rewards consent-on completion.
+  const stepBtns = [...document.querySelectorAll("[data-event]")];
+  const scoreEl = document.querySelector("[data-pg-score]");
+  const countEl = document.querySelector("[data-pg-count]");
+  const hintEl = document.querySelector("[data-pg-hint]");
+  const progressEl = document.querySelector("[data-pg-progress]");
+  const progressBar = document.querySelector("[data-pg-progress-bar]");
+  const confettiEl = document.querySelector("[data-pg-confetti]");
+  const basePoints = [100, 250, 500];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let score = 0;
+  let firedCount = 0;
+  let purchaseGranted = false;
+
+  function confetti() {
+    if (reducedMotion.matches) return;
+    const colors = ["#ED0414", "#A599CC", "#57507F", "#F2C94C", "#7FC8A9"];
+    for (let i = 0; i < 42; i++) {
+      const piece = document.createElement("span");
+      piece.className = "pg-confetti-piece";
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = `${Math.random() * 0.35}s`;
+      piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 160}px`);
+      piece.style.setProperty("--spin", `${(Math.random() - 0.5) * 720}deg`);
+      confettiEl.append(piece);
+      setTimeout(() => piece.remove(), 2800);
+    }
+  }
+
+  stepBtns.forEach((btn, i) => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled || btn.classList.contains("is-fired")) return;
+      const granted = consent === "granted";
+      const eventId = fire(btn.dataset.event);
+      const points = granted ? basePoints[i] : Math.round(basePoints[i] / 4);
+      score += points;
+      firedCount += 1;
+      if (i === 2) purchaseGranted = granted;
+
+      btn.classList.remove("is-next");
+      btn.classList.add("is-fired");
+      btn.disabled = true;
+      const time = new Date().toLocaleTimeString(pt ? "pt-BR" : "en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      btn.querySelector("[data-state-chip]").textContent = `✓ ${firedLabel}`;
+      btn.querySelector("[data-event-cta]").textContent = `+${points} pts`;
+      btn.querySelector("[data-event-meta]").textContent = `${time} · ${eventId}`;
+
+      const next = stepBtns[i + 1];
+      if (next) {
+        next.disabled = false;
+        next.classList.remove("is-locked");
+        next.classList.add("is-next");
+        next.querySelector("[data-state-chip]").textContent = pendingLabel;
+        next.querySelector("[data-event-cta]").textContent = clickToFire;
+      }
+
+      if (firedCount === 3) {
+        if (purchaseGranted) { score += 150; confetti(); }
+        hintEl.textContent = purchaseGranted ? completeGranted : completeDenied;
+      }
+      scoreEl.textContent = String(score);
+      countEl.textContent = String(firedCount);
+      progressEl.setAttribute("aria-valuenow", String(firedCount));
+      progressBar.style.width = `${(firedCount / 3) * 100}%`;
     });
   });
-  document.querySelectorAll("[data-event]").forEach((btn) => {
-    btn.addEventListener("click", () => fire(btn.dataset.event));
-  });
+
   document.querySelector("[data-reset]").addEventListener("click", () => {
     seq = 0;
+    score = 0;
+    firedCount = 0;
+    purchaseGranted = false;
+    scoreEl.textContent = "0";
+    countEl.textContent = "0";
+    hintEl.textContent = fireHint;
+    progressEl.setAttribute("aria-valuenow", "0");
+    progressBar.style.width = "0%";
+    confettiEl.innerHTML = "";
+    stepBtns.forEach((btn, i) => {
+      btn.classList.remove("is-fired", "is-next", "is-locked");
+      btn.classList.add(i === 0 ? "is-next" : "is-locked");
+      btn.disabled = i > 0;
+      btn.querySelector("[data-state-chip]").textContent = i === 0 ? pendingLabel : lockedLabel;
+      btn.querySelector("[data-event-cta]").textContent = i === 0 ? clickToFire : lockedLabel;
+      btn.querySelector("[data-event-meta]").textContent = "";
+    });
     logEl.innerHTML = `<li class="pg-empty">${emptyText}</li>`;
     ga4El.textContent = emptyText;
     capiEl.textContent = emptyText;

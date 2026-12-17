@@ -1,0 +1,156 @@
+---
+import { copy, prefix, LINKEDIN_URL, GITHUB_URL, type Lang } from "../content/site";
+
+interface Props { lang: Lang; kind: "cases" | "experience" | "stack" | "contact"; }
+const { lang, kind } = Astro.props;
+const t = copy[lang];
+const p = prefix(lang);
+const pt = lang === "pt";
+const tones = ["blue", "cream", "lav", "rose", "mint", "sand"];
+
+const head = {
+  cases: {
+    title: t.casesTitle,
+    lead: t.casesIntro,
+  },
+  experience: {
+    title: t.experienceTitle,
+    lead: pt
+      ? "13 anos, 50+ projetos entregues, 9 empresas — de startups a mídia financeira, com times no Brasil, Canadá e EUA. Do front-end em 2013 à IA aplicada em produção."
+      : "13 years, 50+ projects delivered, 9 companies — from startups to financial media, with teams in Brazil, Canada and the US. From front-end in 2013 to applied AI in production.",
+  },
+  stack: {
+    title: t.stackTitle,
+    lead: pt
+      ? "Full-stack + dados + IA aplicada, operado em produção. " + t.stackIntro
+      : "Full-stack + data + applied AI, operated in production. " + t.stackIntro,
+  },
+  contact: {
+    title: t.contactTitle,
+    lead: t.contactText,
+  },
+}[kind];
+---
+
+<section class="case-hero page-hero">
+  <div class="case-hero-inner">
+    <h1>{head.title}</h1>
+    <p class="case-lead">{head.lead}</p>
+  </div>
+</section>
+
+{kind === "cases" && (
+  <section class="section page-section">
+    <h2 class="page-h2">{pt ? "Casos em produção" : "Cases in production"}</h2>
+    <div class="case-grid page-grid-top">
+      {t.cases.map((c, i) => (
+        <article class={`case-card tone-${tones[i % tones.length]}`}>
+          <div class="case-head">
+            <p class="case-domain">{c.kicker}</p>
+            <p class="case-metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></p>
+          </div>
+          <h3><a href={`${p}/cases/${c.slug}/`}>{c.title}</a></h3>
+          <p class="case-summary">{c.summary}</p>
+          <div class="case-foot">
+            <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
+            <a class="pill pill-small" href={`${p}/cases/${c.slug}/`}>{t.readCase} →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="pg-banner tone-cream">
+      <div>
+        <h2>{pt ? "Tracking, demonstrado ao vivo" : "Tracking, demonstrated live"}</h2>
+        <p>{pt ? "Funil simulado no navegador: dataLayer, consentimento, UTM, GA4 e Meta CAPI com deduplicação por event_id. Nenhum evento real é enviado." : "A simulated funnel in your browser: dataLayer, consent, UTMs, GA4 and Meta CAPI with event_id deduplication. No real event is sent."}</p>
+      </div>
+      <a class="pill pill-dark" href={`${p}/playground/tracking/`}>{pt ? "Abrir a demonstração" : "Open the playground"} →</a>
+    </div>
+  </section>
+)}
+
+{kind === "experience" && (
+  <section class="section page-section">
+    <h2 class="page-h2">{pt ? "2013 → hoje" : "2013 → today"}</h2>
+    <ol class="jobs page-jobs-top">
+      {t.jobs.map((j) => (
+        <li class="job">
+          <p class="job-period">{j.period}</p>
+          <div>
+            <h3>{j.role} <span class="job-org">· {j.org}</span></h3>
+            <p>{j.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <h2 class="section-title page-subtitle">{t.moreTitle}</h2>
+    <div class="more-grid">
+      {t.moreWork.map((w, i) => (
+        <article class={`more-card tone-${tones[(i + 2) % tones.length]}`}>
+          <h3>{w.title}</h3>
+          <p>{w.text}</p>
+          <ul class="tags">{w.tags.map((tag) => <li>{tag}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="page-cta-row"><a class="pill pill-dark" href={`${p}/cv/`}>{pt ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a></p>
+  </section>
+)}
+
+{kind === "stack" && (
+  <section class="section page-section">
+    <h2 class="page-h2">{t.competenciesTitle}</h2>
+    <div class="cap-grid page-grid-top">
+      {t.competencies.map((c, i) => (
+        <article class={`cap-card tone-${tones[i % tones.length]}`}>
+          <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{c.name}</h3>
+          <p>{c.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="stack-grid">
+      {t.stack.map((g) => (
+        <article class="stack-card">
+          <h3>{g.name}</h3>
+          <ul>
+            {g.items.map((item, j) => <li class={j === 0 ? "core" : ""}>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="pg-banner tone-cream">
+      <div>
+        <h2>{pt ? "Tracking, demonstrado ao vivo" : "Tracking, demonstrated live"}</h2>
+        <p>{pt ? "Funil simulado no navegador: dataLayer, consentimento, UTM, GA4 e Meta CAPI com deduplicação por event_id. Nenhum evento real é enviado." : "A simulated funnel in your browser: dataLayer, consent, UTMs, GA4 and Meta CAPI with event_id deduplication. No real event is sent."}</p>
+      </div>
+      <a class="pill pill-dark" href={`${p}/playground/tracking/`}>{pt ? "Abrir a demonstração" : "Open the playground"} →</a>
+    </div>
+  </section>
+)}
+
+{kind === "contact" && (
+  <section class="section page-section">
+    <div class="contact-grid">
+      <article class="contact-card tone-lav">
+        <h2>LinkedIn</h2>
+        <p>{pt ? "A forma mais rápida de falar comigo." : "The fastest way to reach me."}</p>
+        <a class="pill pill-dark" href={LINKEDIN_URL} rel="me noopener">linkedin.com/in/taleshenriquesilva ↗</a>
+      </article>
+      <article class="contact-card tone-cream">
+        <h2>GitHub</h2>
+        <p>{pt ? "Código e projetos públicos." : "Public code and projects."}</p>
+        <a class="pill pill-dark" href={GITHUB_URL} rel="me noopener">github.com/Ths33 ↗</a>
+      </article>
+      <article class="contact-card tone-blue">
+        <h2>CV</h2>
+        <p>{pt ? "Currículo completo, pronto para baixar em PDF." : "Full CV, ready to download as PDF."}</p>
+        <a class="pill pill-dark" href={`${p}/cv/`}>{pt ? "Baixar CV (PDF)" : "Download CV (PDF)"} ↓</a>
+      </article>
+      <article class="contact-card tone-mint">
+        <h2>{pt ? "Base e idiomas" : "Base and languages"}</h2>
+        <p>{pt ? "São Paulo, remoto — Brasil, Canadá e EUA. Português nativo, inglês C1 Advanced (EF SET 69/100), espanhol de trabalho." : "São Paulo, remote — Brazil, Canada and the US. Portuguese native, English C1 Advanced (EF SET 69/100), Spanish working knowledge."}</p>
+        <a class="pill pill-dark" href={`${p}/experience/`}>{t.nav.experience} →</a>
+      </article>
+    </div>
+  </section>
+)}
